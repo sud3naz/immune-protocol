@@ -54,7 +54,7 @@ export async function localRunner(path) {
   for await (const chunk of createReadStream(path)) h.update(chunk);
   if (h.digest("hex") !== weights) throw Error("GGUF mismatch");
   const { getLlama, LlamaChatSession } = await import("node-llama-cpp");
-  const llama = await getLlama({ gpu: false });
+  const llama = await getLlama({ gpu: false, build: "never" });
   const model = await llama.loadModel({ modelPath: path });
   return {
     dispose: () => llama.dispose(),

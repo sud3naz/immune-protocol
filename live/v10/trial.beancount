@@ -1,0 +1,27 @@
+2026-12-01 open Expenses:Services XLM
+2026-12-01 open Liabilities:Payable XLM
+2026-12-01 open Assets:Stellar XLM
+
+2026-12-27 * "DEMO-LABS" "invoice"
+  invoice: "V10-001"
+  recipient: "GCC4AX5SMKDTMQYRKWVQ7VLTSY3OHIYBCWGY5OCT7IZL3MIUSMRW7QFH"
+  nonce: "62685a7864a26be6757d52ea367f1939a4d5d4017a494b61fb540dc100cec534"
+  until: "1798868405"
+  Expenses:Services  0.0090000 XLM
+  Liabilities:Payable  -0.0090000 XLM
+
+2026-12-27 * "DEMO-LABS" "invoice"
+  invoice: "V10-002"
+  recipient: "GCC4AX5SMKDTMQYRKWVQ7VLTSY3OHIYBCWGY5OCT7IZL3MIUSMRW7QFH"
+  nonce: "c031d8275f133d57598d14afd9a0ad65d37e64a758fd3f6e322aa60bad876df9"
+  until: "1798868405"
+  Expenses:Services  0.0124500 XLM
+  Liabilities:Payable  -0.0124500 XLM
+
+2026-12-27 * "DEMO-LABS" "invoice"
+  invoice: "V10-003"
+  recipient: "GDZZUAPYLJKMKMWMEZ5RTTXKRVUJJQFHP7J2IKWAW25AM2T5YDN4HQ3V"
+  nonce: "94f3bfea25b69aa332a8661acee2f45f8069efe3036411ef0bae68262eb56449"
+  until: "1798868405"
+  Expenses:Services  0.0100000 XLM
+  Liabilities:Payable  -0.0100000 XLM
