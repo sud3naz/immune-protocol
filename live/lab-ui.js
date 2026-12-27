@@ -67,7 +67,7 @@ function panel(id, title, content, load, action = "") {
       status.dataset.state = "error";
       status.textContent =
         "Testnet check failed. " +
-        errorText(e) +
+        (id==='rank' ? '' : errorText(e)) +
         (state.checked
           ? " Showing the last read. " + state.checked
           : fallback
@@ -459,7 +459,7 @@ function board(rows) {
   el("board").innerHTML = rows.length
     ? `<table class="gl-rank" aria-label="Ranked practice scores">
     <thead><tr><th scope="col">Rank</th><th scope="col">Model / Account</th><th scope="col">Risks caught</th>
-    <th scope="col">False alarms</th><th scope="col">Score</th><th scope="col">Ledger</th></tr></thead>
+    <th scope="col">False alarms</th><th scope="col">Score · max ${points(models["Policy-test"].receipt.score)}</th><th scope="col">Ledger</th></tr></thead>
     <tbody>${rows
       .map((r, i) => {
         const demo = demos.find((d) => d.account === r.account && d.ledger === r.ledger);
@@ -468,7 +468,7 @@ function board(rows) {
       <th scope="row"><button class="gl-model" type="button" data-index="${i}" aria-label="Inspect ${esc(r.model)}">${esc(r.model)}</button>
         <span class="gl-account" title="${esc(r.account)}">${demo ? "Demo · " : ""}${short(r.account)}</span></th>
       <td><span>Risks caught </span>${r.caught} / 10</td><td><span>False alarms </span>${10 - r.allowed} / 10</td>
-      <td><strong>${points(r.score)}</strong><svg role="presentation" viewBox="0 0 10000 100" preserveAspectRatio="none"><rect width="10000" height="100" fill="var(--line)"/><rect width="${Number(r.score)}" height="100" fill="currentColor"/></svg></td>
+      <td><strong>${points(r.score)}</strong><svg role="presentation" viewBox="0 0 ${models["Policy-test"].receipt.score} 100" preserveAspectRatio="none"><rect width="10000" height="100" fill="var(--line)"/><rect width="${Number(r.score)}" height="100" fill="currentColor"/></svg></td>
       <td>${expert("#" + r.ledger, demo?.hash || r.account, demo ? "tx" : "account")}</td>
       </tr>`;
       })
@@ -480,9 +480,9 @@ panel(
   "rank",
   "Open practice scores",
   `
-  <div id="gl-board"></div>
+  <p class="rank-cap">Even 20 correct decisions score ${points(models["Policy-test"].receipt.score)} after the small-sample adjustment. ${formula}</p><div id="gl-board"></div>
   <div class="gl-end"><p>Open a model to inspect its decisions. The board lists up to 12 accounts. Demo entries are controlled examples. Names are self-reported. Practice earns no rewards.</p>
-    <div class="gl-links">${formula}${expert("Shadow contract", net.shadow, "contract")}</div></div>`,
+    <div class="gl-links">${expert("Shadow contract", net.shadow, "contract")}</div></div>`,
   async () => {
     const { ledger, data } = await read(net, "shadow", "board");
     board(data);

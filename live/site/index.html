@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f7f2" />
+    <meta name="theme-color" content="#0c0e12" />
     <title>IMMUNE · Payment checks on Stellar</title>
     <meta
       name="description"
@@ -12,6 +12,10 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="simulator.css" />
+    <link rel="stylesheet" href="review.css" />
+    <link rel="preload" href="pip.webp" as="image" />
+    <script type="module" src="flight.js"></script>
     <script type="module" src="desk.js"></script>
   </head>
   <body>
@@ -31,52 +35,56 @@
             <path d="M3 15A10 10 0 0 1 20 6M4 18A10 10 0 0 0 21 9M1 16 23 4M1 20 23 8" /></svg
           >Stellar Testnet</span
         >
-        <a class="btn top-action" href="#demo">Try demo <span>→</span></a>
+        <div class="behavior">
+          <label for="mode">Pip</label
+          ><select id="mode" aria-label="Pip motion">
+            <option value="interactive">Interactive</option>
+            <option value="calm">Calm</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </div>
       </div>
     </header>
+    <div id="flyer" hidden aria-hidden="true"><canvas width="640" height="640"></canvas></div>
     <main id="content" tabindex="-1">
       <div data-view="home">
         <section class="hero">
           <div class="bound">
             <div class="pitch">
-              <div class="eyebrow"><i class="stripes"></i> AI payment controls</div>
+              <div class="eyebrow"><i></i> AI payment security</div>
               <h1>Three signed <br />invoices.<br /><em>One payment.</em></h1>
               <p>
-                IMMUNE checks payments before funds move. The AI accepted all three notes, but the Stellar
-                vault caught a price jump and a new wallet.
+                The AI accepted all three notes. IMMUNE’s Stellar vault held two payments for a price jump and
+                a new wallet.
               </p>
               <div class="links">
-                <a class="primary" href="#demo/2">Replay invoice 02 <span>→</span></a
-                ><a href="#how" class="plain">How it works <span>↓</span></a>
+                <a class="primary" href="#demo/2">View invoice 02 <span>↗</span></a
+                ><a href="#lab/2" class="btn">Try simulator <span>→</span></a>
               </div>
               <p class="hint">Synthetic invoices · Stellar Testnet · No wallet needed</p>
             </div>
             <div class="scene">
-              <div class="orbit"></div>
-              <img
-                class="pilot"
-                src="pip.webp"
-                width="900"
-                height="900"
-                fetchpriority="high"
-                alt="Pip, the orange IMMUNE guide, checking an invoice"
-              />
-              <img class="device" src="scanner.webp" width="1100" height="733" alt="" />
-              <a class="annotation" href="#demo/2"><small>02 · AI allowed</small>Vault held <span>↗</span></a>
+              <div class="machine">
+                <div class="dial" aria-hidden="true"></div>
+                <div data-perch="vault" data-priority="2"></div>
+              </div>
+              <a id="outcome" href="#demo/2" hidden></a>
             </div>
           </div>
         </section>
         <section class="queue bound">
           <div class="section-line">
-            <h2>Pick an invoice</h2>
-            <span>One supplier · Three recorded requests</span>
+            <h2>Inspect a payment</h2>
+            <div data-perch="inspect"></div>
+            <a href="#how">How it works ↓</a>
           </div>
           <div class="cases" data-queue></div>
         </section>
         <section id="guide" class="bound">
           <div>
-            <div class="eyebrow"><i class="stripes"></i> How it works</div>
-            <h2>Who decides<br />what gets paid?</h2>
+            <div data-perch="guide"></div>
+            <div class="eyebrow">How it works</div>
+            <h2>Who decides <br />what gets paid?</h2>
             <p>The AI reads the note. The vault enforces the rules.</p>
             <a href="#lab" class="btn">Try your own amount <span>→</span></a>
           </div>
@@ -130,12 +138,12 @@
         <nav id="tabs" class="tabs" aria-label="Workspace"></nav>
         <select id="mobileTabs" aria-label="Workspace section"></select>
         <div class="workhead">
-          <img src="pip.webp" alt="Pip" width="98" height="98" />
           <div>
             <div class="eyebrow" id="group"></div>
             <h1 id="workTitle"></h1>
             <p id="lead"></p>
           </div>
+          <div data-perch="heading"></div>
         </div>
         <div id="lab-content" hidden></div>
         <div id="models-content" hidden></div>
@@ -243,6 +251,7 @@ python3 python/example.py</pre>
         ><a href="#records">Records</a><a href="#archive">Research archive</a>
       </nav>
       <span>Stellar Testnet</span>
+      <div data-perch="end"></div>
     </footer>
     <noscript>This demo needs JavaScript. <a href="audit10.json">Download the recorded audit</a>.</noscript>
   </body>

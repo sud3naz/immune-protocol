@@ -1,3 +1,4 @@
+import { icon } from "./navigation.js";
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
@@ -193,7 +194,9 @@ document.addEventListener("click", (e) => {
 });
 const tabs = (group, key) => {
   const tab = $("tabs");
-  const names = group.map((id) => '<a href="#' + id + '">' + (pages[id]?.[0] || "Index") + "</a>").join("");
+  const names = group
+    .map((id) => '<a href="#' + id + '">' + icon(id) + (pages[id]?.[0] || "Index") + "</a>")
+    .join("");
   if (tab.dataset.names !== names) {
     tab.innerHTML = names;
     tab.dataset.names = names;

@@ -1,0 +1,661 @@
+#lab-content {
+  container: lab / inline-size;
+}
+.sim {
+  --pad: clamp(16px, 2cqw, 26px);
+  display: grid;
+  grid-template-columns: minmax(315px, 35%) minmax(0, 1fr);
+  gap: 16px;
+  font-size: 15px;
+}
+.sim > * {
+  min-width: 0;
+}
+.sim > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+.sim .inputs,
+.sim #prediction,
+.sim-policy {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.sim .inputs {
+  padding: var(--pad);
+}
+.sim .presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 10px 0 22px;
+}
+.sim button {
+  border-radius: 9px;
+  font-size: 14px;
+  padding: 8px;
+}
+.sim .presets button {
+  min-height: 56px;
+  text-wrap: balance;
+}
+.sim button[aria-pressed="true"] {
+  color: var(--warn);
+  background: #30231f;
+  border-color: var(--accent);
+}
+.sim button:hover {
+  border-color: var(--muted);
+  background: var(--wash);
+}
+.sim label,
+.sim .threshold > div {
+  display: block;
+  font-weight: 550;
+}
+.sim-amount {
+  position: relative;
+  margin-top: 7px;
+}
+.sim #quantity,
+.sim #destination {
+  width: 100%;
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 10px 13px;
+  border: 1px solid #414854;
+}
+.sim #quantity {
+  font: 550 clamp(28px, 3cqw, 36px)/1.2 var(--mono);
+  letter-spacing: -0.055em;
+  padding-right: 58px;
+}
+.sim #quantity[aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.sim-amount > span {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 500 15px var(--mono);
+  color: var(--muted);
+  pointer-events: none;
+}
+.sim #adjust {
+  appearance: none;
+  cursor: pointer;
+  height: 36px;
+  width: 100%;
+  margin: 4px 0 0;
+  display: block;
+  background: transparent;
+  --track: linear-gradient(to right, var(--accent) var(--fill), #424956 var(--fill));
+}
+.sim #adjust::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--track);
+}
+.sim #adjust::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--track);
+}
+.sim #adjust::-webkit-slider-thumb {
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 5px solid var(--accent);
+  margin-top: -7px;
+}
+.sim #adjust::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 5px solid var(--accent);
+}
+.sim-scale,
+.sim-legend,
+.sim-chart-head,
+.sim-footer,
+.sim .more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.sim-scale,
+.sim-legend,
+.sim #base,
+.simrow small {
+  font: 12px/1.45 var(--mono);
+  color: var(--muted);
+}
+.sim-scale {
+  margin: -3px 0 16px;
+}
+.sim #destination {
+  font-size: 16px;
+  margin-top: 7px;
+  min-height: 46px;
+}
+.sim-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sim #instant {
+  display: none;
+  font-size: 14px;
+  color: var(--warn);
+  font-weight: 550;
+}
+.sim #instant.release {
+  color: var(--good);
+}
+.sim .sim-invalid #instant {
+  display: block;
+}
+.sim .sim-invalid .sim-amount + input {
+  opacity: 0.6;
+}
+.sim .threshold {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 21px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 8px;
+}
+.sim .threshold :is(div, small) {
+  grid-column: 1 / -1;
+}
+.sim .threshold small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sim .threshold button {
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 3px;
+}
+.sim .threshold span {
+  font: 500 clamp(14px, 1.5cqw, 17px) var(--mono);
+}
+.sim .threshold em,
+.sim-request em {
+  font-style: normal;
+  font-weight: 650;
+  display: inline-block;
+  font-size: 1.18em;
+  line-height: 1.2;
+  padding-inline: 2px;
+  margin-left: 1px;
+  border-radius: 3px;
+  color: var(--paper);
+  background: var(--good);
+}
+.sim #above em {
+  background: var(--warn);
+}
+.sim .sim-request em {
+  background: var(--result);
+}
+.sim #prediction {
+  --result: var(--warn);
+  padding: 0 var(--pad) 15px;
+}
+.sim #prediction.release {
+  --result: var(--good);
+}
+.sim-strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sim-strip [data-perch] {
+  width: clamp(85px, 9.6cqw, 118px);
+  aspect-ratio: 1;
+}
+.sim-verdict {
+  padding-block: 5px;
+  text-wrap: balance;
+}
+.sim-verdict p {
+  text-wrap: balance;
+}
+.sim-verdict h2 {
+  color: var(--result);
+  font-size: clamp(26px, 3.2cqw, 40px);
+}
+.sim-verdict p {
+  color: var(--ink);
+  font-size: 15px;
+  margin: 5px auto 0;
+  line-height: 1.4;
+}
+.sim-chart-head {
+  padding: 14px 0 9px;
+}
+.sim-chart-head strong {
+  font-size: 17px;
+  font-weight: 580;
+  letter-spacing: -0.03em;
+}
+.sim-chart-head > div {
+  display: flex;
+  padding: 3px;
+  background: var(--paper);
+  border-radius: 9px;
+}
+.sim .sim-chart-head button {
+  min-height: 32px;
+  border: 0;
+  padding: 5px 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sim .sim-chart-head button[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--ink);
+  border-radius: 7px;
+}
+.sim-plot {
+  position: relative;
+  height: clamp(154px, 15cqw, 192px);
+  font: 12px var(--mono);
+}
+.sim-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.sim-plot svg * {
+  vector-effect: non-scaling-stroke;
+}
+.sim-point,
+.sim-dot,
+.sim-point::before {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.sim-point {
+  width: 24px;
+  height: 24px;
+}
+.sim-point::before,
+.sim-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--ink);
+}
+.sim-point::before {
+  content: "";
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+}
+.sim-point span {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  white-space: nowrap;
+  padding: 4px 6px;
+}
+.sim-point:nth-of-type(-n + 3) span {
+  transform: translateX(-12%);
+}
+.sim-point:hover {
+  z-index: 2;
+}
+.sim-point:hover::before {
+  background: var(--ink);
+}
+.sim-point:hover span {
+  display: block;
+}
+.sim-dot {
+  left: 97%;
+  top: var(--request);
+  width: 13px;
+  height: 13px;
+  border-color: var(--white);
+  background: var(--result);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--result) 18%, transparent);
+}
+.sim-limit,
+.sim-request,
+.sim-zoom {
+  position: absolute;
+}
+.sim-limit {
+  left: 0;
+  top: var(--ceiling);
+  transform: translateY(-135%);
+  color: var(--warn);
+}
+.sim-request {
+  right: 0;
+  top: 0;
+  color: var(--result);
+}
+.sim-zoom {
+  right: 0;
+  top: calc(var(--request) + 15px);
+  color: var(--result);
+  background: var(--white);
+}
+.sim-legend {
+  margin-bottom: 12px;
+}
+.sim-legend span:last-child {
+  color: var(--ink);
+}
+.sim table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sim :is(th, td) {
+  padding: 7px 0;
+  text-align: right;
+  font: 13px/1.35 var(--mono);
+}
+.sim th {
+  color: var(--muted);
+  font:
+    14px/1.35 Geist,
+    sans-serif;
+}
+.sim th small {
+  display: block;
+  font: 12px/1.4 var(--mono);
+}
+.sim thead th {
+  vertical-align: bottom;
+}
+.sim th:first-child {
+  text-align: left;
+}
+.sim [data-hit="true"] :is(th, strong),
+.sim [data-over="true"] {
+  color: var(--warn);
+}
+.sim .sim-rule {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.sim .sim-rule b {
+  color: var(--ink);
+}
+.sim-policy {
+  padding: 0 var(--pad);
+}
+.sim-checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 17px 0;
+}
+.simrow {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--pad);
+  border-left: 1px solid var(--line);
+}
+.simrow:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.simrow span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.simrow strong {
+  font-weight: 560;
+  color: var(--good);
+  font-size: 16px;
+}
+.sim summary {
+  padding: 13px 0;
+  font-size: 14px;
+}
+.sim-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  font-size: 14px;
+}
+.sim-detail p + p {
+  margin-top: 10px;
+}
+.sim-detail code {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 13px;
+}
+.sim .more,
+.sim-footer {
+  font-size: 14px;
+}
+.sim .more {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+@container lab (max-width: 795px) {
+  .sim #instant {
+    display: block;
+  }
+  .sim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    --pad: 14px;
+  }
+  .sim .presets {
+    margin: 6px 0 12px;
+  }
+  .sim .presets button {
+    padding: 4px;
+    min-height: 46px;
+  }
+  .sim .inputs .micro {
+    letter-spacing: 0.035em;
+  }
+  .sim-amount {
+    margin-top: 4px;
+  }
+  .sim #quantity {
+    padding-block: 7px;
+  }
+  .sim #adjust {
+    margin-top: 0;
+  }
+  .sim-scale {
+    margin: -5px 0 7px;
+  }
+  .sim #destination {
+    margin-top: 4px;
+    padding: 7px;
+    min-height: 42px;
+  }
+  .sim .threshold {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .sim .threshold button {
+    padding-block: 6px;
+  }
+  .sim .threshold small {
+    line-height: 1.35;
+  }
+  .sim-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container lab (min-width: 640px) and (max-width: 795px) {
+  .sim .inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  .sim .presets,
+  .sim .inputs .micro {
+    grid-column: 1 / -1;
+  }
+  .sim .threshold {
+    grid-area: 3 / 2 / 9 / 3;
+    margin: 0;
+    padding: 0 0 0 20px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+@container lab (max-width: 545px) {
+  .sim-ceiling {
+    display: none;
+  }
+  .sim-strip {
+    margin: 0 -10px;
+    padding-bottom: 11px;
+  }
+  .sim-verdict {
+    display: contents;
+  }
+  .sim-verdict h2 {
+    font-size: clamp(22px, 7cqw, 29px);
+  }
+  .sim-verdict p {
+    grid-area: 2 / 1 / auto / -1;
+    margin: 1px 6px;
+    font-size: 14px;
+  }
+  .sim-chart-head {
+    padding-top: 10px;
+  }
+  .sim-chart-head strong {
+    font-size: 15px;
+  }
+  .sim .sim-chart-head button {
+    padding-inline: 6px;
+  }
+  .sim-legend {
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+  .sim :is(th, td),
+  .sim th small {
+    font-size: 12px;
+    letter-spacing: -0.035em;
+  }
+  .sim-checks {
+    grid-template-columns: 1fr;
+    padding: 7px 0;
+  }
+  .simrow,
+  .simrow:first-child {
+    grid-template-columns: auto 1fr;
+    padding: 8px 0;
+    border: 0;
+  }
+  .simrow + .simrow {
+    border-top: 1px solid var(--line);
+  }
+  .simrow strong,
+  .simrow small {
+    text-align: right;
+    font-size: 14px;
+  }
+  .simrow small {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+  .sim-plot {
+    height: 144px;
+  }
+}
+@container lab (max-width: 340px) {
+  .sim {
+    --pad: 11px;
+  }
+  .sim .sim-chart-head strong {
+    width: 100%;
+  }
+  .sim .sim-label {
+    font-size: 14px;
+  }
+}
+.wallet-diff,
+.window-diff {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin: 4px 0 13px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wallet-diff {
+  grid-template-columns: 1fr auto 1fr;
+  padding: 14px 0;
+  background: #301f1b;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+.wallet-diff code,
+.window-diff strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 535;
+}
+.wallet-diff b,
+.wallet-diff div:last-child code,
+.window-diff [data-block="true"] strong {
+  color: var(--warn);
+}
+.window-diff {
+  grid-template-columns: 1fr 1fr;
+}
+.window-diff > div {
+  padding: 7px 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.window-diff [data-show="true"] {
+  background: var(--wash);
+  border-color: #575e6a;
+}
+#prediction:has(.wallet-diff:not([hidden])) .sim-plot {
+  height: 142px;
+}
+@container lab (max-width:545px) {
+  .wallet-diff,
+  .window-diff,
+  .wallet-diff code {
+    font-size: clamp(10px, 3.41cqw, 13px);
+  }
+  .sim-chart-head strong {
+    font-size: 14px;
+  }
+  .sim .sim-chart-head button {
+    font-size: 13px;
+    min-height: 42px;
+  }
+}
