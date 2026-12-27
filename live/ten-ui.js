@@ -5,11 +5,15 @@ import { bytes, verifyStatements } from "./src/seven.ts";
 import { Keypair } from "@stellar/stellar-sdk";
 import { journal, reconcile, checkEnvelope } from "./src/books.ts";
 import { xdr } from "@stellar/stellar-sdk";
-function legacy(){
- if (location.hash && location.hash !== "#ten") location.replace("lab.html" + location.hash);
+function legacy() {
+  if (
+    location.hash &&
+    !["#ten", "#payments", "#receipt", "#policy"].includes(location.hash)
+  )
+    location.replace("lab.html" + location.hash);
 }
 legacy();
-window.addEventListener("hashchange",legacy);
+window.addEventListener("hashchange", legacy);
 const $ = (id) => document.getElementById(id);
 const put = (id, value) => ($(id).textContent = value);
 const xlm = (n) => (Number(n) / 10000000).toFixed(5) + " XLM";
@@ -30,11 +34,7 @@ const [n, c, bills, h, records, tx, a] = await Promise.all(
     "archive10",
   ].map(read),
 );
-const labels = [
-  "A regular payment",
-  "A subtle price increase",
-  "A different account",
-];
+const labels = ["Routine payment", "Price increase", "New recipient"];
 let current = 0,
   epoch = 0;
 const p = await read("plan10");
@@ -130,31 +130,58 @@ for (const [id, b] of bills.entries()) {
   }
   cases.push(info);
   const button = document.createElement("button");
+  button.dataset.result = info.paid ? "paid" : "held";
+  button.setAttribute("aria-controls", "receipt");
   button.innerHTML =
-    '<span class="row"><small></small><small></small></span><span class="amount"></span>';
-  button.querySelector("small").textContent = b.invoice;
-  button.querySelectorAll("small")[1].textContent = info.paid ? "PAID" : "HELD";
-  button.lastChild.textContent = xlm(b.amount);
+    '<span class="row"><span class="invoice-id"><svg><use href="#file"/></svg></span><span class="state"><svg><use/></svg></span></span><span class="amount"></span><span class="caption"><span></span><svg><use href="#arrow"/></svg></span>';
+  button.querySelector(".invoice-id").append(b.invoice);
+  button
+    .querySelector(".state use")
+    .setAttribute("href", info.paid ? "#ok" : "#hold");
+  button.querySelector(".state").append(info.paid ? "Paid" : "Held");
+  const unit = document.createElement("small");
+  unit.textContent = "XLM";
+  button.querySelector(".amount").append(xlm(b.amount).split(" ")[0], unit);
+  button.querySelector(".caption span").textContent = labels[id];
   button.onclick = () => choose(id);
   $("invoices").append(button);
+}
+const list = [...$("invoices").children];
+const filters = [...document.querySelectorAll("[data-filter]")];
+for (const filter of filters) {
+  const matches = (el) =>
+    filter.dataset.filter === "all" ||
+    el.dataset.result === filter.dataset.filter;
+  filter.querySelector("span").textContent = list.filter(matches).length;
+  filter.onclick = () => {
+    filters.forEach((el) =>
+      el.setAttribute("aria-pressed", String(el === filter)),
+    );
+    list.forEach((el) => (el.hidden = !matches(el)));
+    if (list[current].hidden) choose(list.findIndex(matches));
+  };
 }
 function choose(id) {
   current = id;
   epoch++;
+  $("report").dataset.check = "archive";
   const { risk, paid, row, b, old } = cases[id];
   [...$("invoices").children].forEach((el, i) =>
     el.setAttribute("aria-pressed", String(id === i)),
   );
-  put("ticket", b.invoice + " / ARCHIVED RECEIPT");
+  put("ticket", b.invoice + "  /  " + b.supplier);
   put("stamp", paid ? "TRANSFER CONFIRMED" : "NO TRANSFER");
   $("stamp").classList.toggle("held", !paid);
-  put("headline", labels[id]);
+  put(
+    "headline",
+    ["Payment released", "Amount above limit", "Recipient mismatch"][id],
+  );
   const pct = (m) =>
     ((Number(b.amount) / Number(m) - 1) * 100).toFixed(1) + "%";
   put(
     "why",
     [
-      "The payee matches. Paying 90,000 stroops replaces the oldest entry of 104,000. The median falls from 100,000 to 99,000.",
+      "The recipient matches the approved wallet. This payment replaces the oldest entry and shifts the median from 100,000 to 99,000 stroops.",
       "Up " +
         pct(old.median) +
         " against the starting median, but " +
@@ -211,13 +238,14 @@ function choose(id) {
       ". Run a live check to confirm inclusion.",
   );
   $("verify").disabled = false;
-  put("verify", "Verify on Stellar →");
+  put("verify", "Verify on Stellar");
 }
 $("verify").onclick = async () => {
   const id = current,
     version = ++epoch;
   $("verify").disabled = true;
   put("verify", "Checking Stellar…");
+  $("report").dataset.check = "checking";
   put(
     "report",
     "Reading the vault, checking invoice signatures, guardian evidence and the settlement event…",
@@ -240,6 +268,7 @@ $("verify").onclick = async () => {
           " votes · 6 witness signatures · " +
           (result.paid ? "1 XLM transfer event" : "0 XLM transfer events"),
       );
+      $("report").dataset.check = "pass";
       put("verify", "Verified ✓");
     }
   } catch (err) {
@@ -248,6 +277,7 @@ $("verify").onclick = async () => {
         "report",
         "Live check incomplete. RPC data may have expired or evidence may differ. Showing archived results only.",
       );
+      $("report").dataset.check = "error";
       put("verify", "Retry live check");
       console.error(err);
     }
@@ -256,3 +286,6 @@ $("verify").onclick = async () => {
   }
 };
 choose(0);
+$("desk").hidden = false;
+$("init").hidden = true;
+document.querySelector(".filters").hidden = false;

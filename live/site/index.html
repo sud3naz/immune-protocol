@@ -2,119 +2,295 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>IMMUNE / Stellar treasury controls</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>IMMUNE — Stellar payment vault</title>
+    <meta
+      name="description"
+      content="Explore three signed invoices and verify which payments the IMMUNE vault released on Stellar Testnet."
+    />
     <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="ten.css" />
-    <script src="ten-app.js" type="module"></script>
+    <script src="controls.js" defer></script>
   </head>
-  <body>
+  <body id="ten">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-8-8 8 8-8 8" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v18m-8-8 8 8 8-8" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4" />
+      </symbol>
+      <symbol id="ok" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="hold" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M10 9v6m4-6v6" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M2 8h20M2 16h20" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </symbol>
+    </svg>
     <header>
-      <nav>
-        <a class="logo" href="/"
-          ><img src="mark.svg" width="31" alt="" /> IMMUNE</a
-        ><span class="tag">STELLAR TESTNET</span
-        ><a href="demo.mp4">Watch demo ↗</a><a href="lab.html">Guardian lab</a
-        ><a class="kit" href="guardian-kit.zip">Get SDK ↓</a>
+      <nav class="wrap" aria-label="Main">
+        <a class="logo" href="#ten"
+          ><img src="mark.svg" width="34" height="36" alt="" />IMMUNE</a
+        >
+        <div id="links">
+          <a href="#ten" aria-current="location">Overview</a>
+          <a href="#payments">Payments</a>
+          <a href="lab.html"
+            >Guardian Lab <svg><use href="#external" /></svg
+          ></a>
+          <details id="resources">
+            <summary>
+              Resources <svg><use href="#chevron" /></svg>
+            </summary>
+            <div>
+              <a href="guardian-kit.zip" download
+                >Guardian SDK<svg><use href="#download" /></svg></a
+              ><a href="lab.html#arena">Blind arena</a
+              ><a href="lab.html#premium">Reward tests</a
+              ><a href="journal.txt">Accounting journal</a
+              ><a href="ten.json">Vault manifest</a
+              ><a href="ten-records.json">Signed reports</a
+              ><a href="archive10.json">Archived XDR</a
+              ><a href="audit10.json">Audit export</a
+              ><a href="demo.mp4"
+                >V10 walkthrough <svg><use href="#external" /></svg
+              ></a>
+            </div>
+          </details>
+        </div>
+        <div class="nav-end">
+          <span class="network"><i></i>Stellar Testnet</span
+          ><a class="kit" href="guardian-kit.zip" download
+            >Get SDK <svg><use href="#download" /></svg
+          ></a>
+          <button
+            class="mobile"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            <svg><use href="#menu" /></svg>
+          </button>
+        </div>
       </nav>
     </header>
     <main>
-      <section class="intro">
-        <div>
-          <small>01 / ACCOUNTS PAYABLE &nbsp; · &nbsp; V10</small>
-          <h1>Three signed invoices.<br />One payment.</h1>
-        </div>
-        <p>
-          IMMUNE checks each payment against what a company actually paid.
-          Follow a Stellar vault as it learns from a transfer and holds two
-          unusual requests.
-        </p>
-      </section>
-      <div class="desk">
-        <aside>
-          <div class="title">BEANCOUNT <span>3 BILLS</span></div>
-          <div id="invoices"></div>
-          <p>
-            Each demo invoice carries two valid signatures. All three have the
-            same approval note.
-          </p>
-        </aside>
-        <article aria-live="polite">
-          <div class="title">
-            <span id="ticket"></span><span id="stamp"></span>
+      <section class="intro" aria-labelledby="main-title">
+        <div class="wrap hero">
+          <div class="device" aria-hidden="true">
+            <img
+              src="vault.webp"
+              width="2240"
+              height="1612"
+              fetchpriority="high"
+              alt=""
+            />
           </div>
-          <h2 id="headline"></h2>
-          <p id="why"></p>
-          <div class="chart">
-            <div class="title">
-              PAYMENT MEMORY <span>STROOPS · 10⁻⁷ XLM</span>
+          <div class="copy">
+            <div class="eyebrow">
+              <span class="signal"></span>Stellar treasury protection
             </div>
-            <div id="bars"></div>
-            <div class="axis">
-              <span>Oldest</span><span>Last paid</span><span>Request</span>
+            <h1 id="main-title">A vault that<br /><span>remembers.</span></h1>
+            <p>
+              IMMUNE checks signed invoices against your payment history and
+              stops unusual transfers before funds leave your vault.
+            </p>
+            <div class="ctas">
+              <a href="#payments" class="primary"
+                >Explore payments <svg><use href="#down" /></svg
+              ></a>
+              <button id="learn">
+                <svg><use href="#layers" /></svg>How it works
+              </button>
             </div>
           </div>
-          <div class="facts">
-            <div>Median<b id="median"></b></div>
-            <div>Book signatures<b>2 of 2</b></div>
-            <div>Qwen note check<b id="llm"></b></div>
-            <div>Vault transfer<b id="transfer"></b></div>
-          </div>
-          <div class="actions">
-            <button id="verify">Verify on Stellar →</button
-            ><a id="tx" target="_blank" rel="noopener">Settlement ↗</a>
-          </div>
-          <div id="report" role="status"></div>
-        </article>
-      </div>
-      <section class="details">
-        <div>
-          <small>02 / WITNESSES</small>
-          <h3>Three separate machines</h3>
-          <p>
-            Each Ubuntu VM checks the books, reads Stellar, runs Qwen locally
-            and signs two reports. Three guardians submit paired reports to
-            Soroban. The machines share one GitHub administrator.
-          </p>
-          <div id="machines"></div>
-        </div>
-        <div>
-          <small>03 / RECONCILIATION</small>
-          <h3>Follow the money</h3>
-          <p>
-            Only a confirmed XLM transfer updates the nine-payment window and
-            posts a settlement to the journal. A hold leaves the payable open.
-          </p>
-          <div id="post"></div>
-          <a href="journal.txt">Read the journal ↗</a>
         </div>
       </section>
-      <details>
-        <summary>Inspect the rule and its limits</summary>
-        <p>
-          The vault checks the signed starting profile and the current nine
-          payments. An upward deviation must exceed both 25% of the median and a
-          modified Z score of 3.5. Other controls include a fixed limit, a total
-          budget and the approved recipient. The contract rechecks the current
-          policy before transferring.
-        </p>
-        <p>
-          One vendor profile, synthetic bills and Testnet XLM. The seed is nine
-          payment operations in one transaction. All machines run the same Qwen
-          model on the approval note. The deterministic rules explain both
-          holds. Boot IDs and model outputs are signed claims. There is no
-          hardware attestation, independent corporate custody or verified loss
-          in this trial.
-        </p>
-      </details>
-      <footer>
-        <a href="ten.json">Vault manifest</a
-        ><a href="ten-records.json">Signed reports</a
-        ><a href="archive10.json">Archived XDR</a
-        ><a href="audit10.json">Audit export</a
-        ><a href="lab.html#arena">Blind arena</a
-        ><a href="lab.html#premium">Reward tests</a>
-      </footer>
+      <section id="payments" class="wrap">
+        <div class="section-head">
+          <h2>Payment explorer</h2>
+          <div class="filters" hidden role="group" aria-label="Filter payments">
+            <button data-filter="all" aria-pressed="true">
+              All <span></span>
+            </button>
+            <button data-filter="paid" aria-pressed="false">
+              Paid <span></span>
+            </button>
+            <button data-filter="held" aria-pressed="false">
+              Held <span></span>
+            </button>
+          </div>
+        </div>
+        <div id="init" role="status">Checking the signed Testnet records…</div>
+        <noscript
+          >Enable JavaScript to verify receipts.
+          <a href="audit10.json">Open the audit export</a>.</noscript
+        >
+        <div id="desk" hidden>
+          <div
+            id="invoices"
+            role="group"
+            aria-label="Select a signed invoice"
+          ></div>
+          <article id="receipt" aria-label="Selected payment">
+            <div class="explain" aria-live="polite">
+              <div class="eyebrow" id="ticket"></div>
+              <h3 id="headline"></h3>
+              <p id="why"></p>
+              <div class="facts">
+                <div>Book signatures<b>2 of 2</b></div>
+                <div>Qwen note check<b id="llm"></b></div>
+                <div>Vault transfer<b id="transfer"></b></div>
+              </div>
+            </div>
+            <figure class="chart">
+              <figcaption>
+                Payment history <span>Stroops · 10⁻⁷ XLM</span>
+              </figcaption>
+              <div id="bars"></div>
+              <div class="axis">
+                <span>Oldest</span><span>Last paid</span><span>Request</span>
+              </div>
+              <div class="baseline">
+                Median <b id="median"></b><span id="stamp"></span>
+              </div>
+            </figure>
+            <div class="actions">
+              <button id="verify" class="primary" disabled>
+                Verify on Stellar
+              </button>
+              <div id="report" role="status"></div>
+              <a id="tx" target="_blank" rel="noopener"
+                >View transaction <svg><use href="#external" /></svg
+              ></a>
+            </div>
+          </article>
+          <details class="evidence">
+            <summary>
+              Witnesses &amp; accounting <svg><use href="#chevron" /></svg>
+            </summary>
+            <div class="details">
+              <div>
+                <h3>Three witness machines</h3>
+                <p>
+                  Each Ubuntu VM reads Stellar, checks the books, runs Qwen
+                  locally and signs two reports. The three machines share a
+                  GitHub administrator.
+                </p>
+                <div id="machines"></div>
+              </div>
+              <div>
+                <h3>Settlement journal</h3>
+                <p>
+                  Only a confirmed transfer updates the nine-payment window and
+                  posts a settlement. A hold leaves the invoice open.
+                </p>
+                <div id="post"></div>
+                <a href="journal.txt"
+                  >Read the journal <svg><use href="#external" /></svg
+                ></a>
+              </div>
+            </div>
+          </details>
+        </div>
+        <details class="evidence" id="policy">
+          <summary>
+            Vault policy &amp; demo limits <svg><use href="#chevron" /></svg>
+          </summary>
+          <div class="details">
+            <p>
+              The vault checks both the signed starting profile and the latest
+              nine payments. An increase triggers the amount rule if it exceeds
+              25% of the median and its modified Z-score exceeds 3.5. The
+              contract also checks a fixed limit, total budget and approved
+              recipient before transferring.
+            </p>
+            <p>
+              This Testnet trial uses one vendor, three synthetic invoices and
+              nine initial payment operations in one transaction. All machines
+              use the same Qwen model. Contract rules explain both holds.
+              Machine IDs and model outputs are signed claims. The trial
+              provides no hardware attestation, independent custody or verified
+              loss estimate.
+            </p>
+          </div>
+        </details>
+      </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#ten"
+          ><img src="mark.svg" alt="" width="24" height="26" />IMMUNE</a
+        ><span>V10 · Stellar Testnet</span><a href="lab.html">Guardian Lab</a
+        ><a href="ten-records.json">Signed reports</a
+        ><a href="audit10.json">Audit export</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="how-title">
+      <button class="close" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div class="eyebrow">Inside the vault</div>
+      <h2 id="how-title">How it works</h2>
+      <ol>
+        <li>
+          <strong>Read the invoice</strong>
+          <p>
+            All three sample invoices have two valid signatures. Qwen reads the
+            same approval note on each and returns “allow” every time.
+          </p>
+        </li>
+        <li>
+          <strong>Check the payment history</strong>
+          <p>
+            Three guardians send paired witness reports to the Soroban contract.
+            It checks the recipient and amount against the supplier’s history
+            and the vault’s limits.
+          </p>
+        </li>
+        <li>
+          <strong>Verify the outcome</strong>
+          <p>
+            Only one payment clears. Select an invoice and verify its votes,
+            signatures and XLM transfer events on Stellar Testnet. No wallet
+            required.
+          </p>
+        </li>
+      </ol>
+      <a class="primary" href="#payments"
+        >Explore payments <svg><use href="#arrow" /></svg
+      ></a>
+    </dialog>
   </body>
 </html>
