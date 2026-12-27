@@ -1,9 +1,9 @@
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
-  lab: ["Simulator", "Payment simulator", "Local simulation. No AI call, signature or transfer."],
-  models: ["Model practice", "Model practice", "Score 20 public cases before entering a blind round."],
-  arena: ["Arena", "Blind challenge arena", "Compare recorded results on Stellar Testnet."],
+  lab: ["Simulator", "Payment simulator", "Local simulation. No funds move."],
+  models: ["Model practice", "Model practice", "Test a model on 20 public payment requests."],
+  arena: ["Arena", "Blind arena", "Compare sealed decisions after the answer key opens."],
   rank: ["Leaderboard", "Leaderboard", "Public practice scores do not grant voting rights."],
   proof: [
     "Voting rights",
@@ -14,7 +14,11 @@ const pages = {
   connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
   stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
   mcp: ["MCP integration", "MCP integration", "Give your AI client read-only access over local stdio."],
-  records: ["Evidence library", "Evidence library", "Inspect or download the original Testnet records."],
+  records: [
+    "Evidence library",
+    "Evidence library",
+    "Inspect the saved files behind all three Testnet invoices.",
+  ],
   archive: [
     "Research archive",
     "Research archive",
@@ -46,89 +50,15 @@ const aliases = {
   docs: "developers",
   content: "home",
 };
-const files = [
-  [
-    "bills10.json",
-    "Invoices",
-    "Synthetic invoices V10-001, V10-002 and V10-003. Amounts are in stroops. V10-002 requests 124500 stroops (0.01245 XLM).",
-  ],
-  ["history10.json", "Starting payments", "Nine payment operations in a single Testnet transaction."],
-  ["plan10.json", "Payment policy", "Approved wallet, initial amounts and operator identifiers."],
-  [
-    "ten-records.json",
-    "Witness reports",
-    "Six signed statements for each invoice, grouped by guardian seat.",
-  ],
-  ["ten.json", "Vault manifest", "Contract address, code hash and public keys."],
-  [
-    "archive10.json",
-    "Settlement evidence",
-    "Invoice approvals, signed envelopes and transaction metadata in XDR.",
-  ],
-  ["audit10.json", "Audit export", "Derived decisions, votes and ledger references."],
-  ["journal.txt", "Accounting journal", "Synthetic supplier invoices in Beancount format."],
-];
-const filesBox = $("records-content");
-function directory() {
-  filesBox.innerHTML = files
-    .map(
-      ([file, title, desc], i) =>
-        "<details><summary>" +
-        title +
-        "</summary><p>" +
-        desc +
-        '</p><a href="' +
-        file +
-        '" download>Download ' +
-        file +
-        ' ↓</a><pre tabindex="0" aria-label="' +
-        title +
-        '"></pre></details>',
-    )
-    .join("");
-  filesBox.querySelectorAll("details").forEach(
-    (el, i) =>
-      (el.ontoggle = async () => {
-        const pre = el.querySelector("pre");
-        if (!el.open || pre.dataset.loaded) return;
-        pre.textContent = "Reading file…";
-        try {
-          const res = await fetch(files[i][0]);
-          if (!res.ok) throw Error();
-          pre.textContent = await res.text();
-          pre.dataset.loaded = "true";
-        } catch {
-          pre.textContent = "Could not read the file. Close and reopen to retry.";
-        }
-      }),
-  );
-}
-directory();
-const search = document.createElement("input");
-search.type = "search";
-search.placeholder = "Find an invoice ID, name or file type";
-search.setAttribute("aria-label", "Find evidence");
-const empty = document.createElement("p");
-empty.textContent = "No matching files.";
-empty.hidden = true;
-filesBox.prepend(search, empty);
-const rows = [...filesBox.querySelectorAll("details")];
-rows.forEach((el, i) => {
-  const meta = document.createElement("small");
-  meta.textContent = files[i][0];
-  el.querySelector("summary").append(meta);
-  if (i === 0)
-    el.querySelector("p").insertAdjacentHTML(
-      "beforeend",
-      ' <a href="#demo/2/rules">Check the rule</a> · <a href="#demo/2/proof">Verify receipt</a>',
-    );
-});
-search.oninput = () => {
-  rows.forEach(
-    (el, i) => (el.hidden = !files[i].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())),
-  );
-  empty.hidden = rows.some((el) => !el.hidden);
-};
+const groupLinks = (title, ids) =>
+  "<strong>" +
+  title +
+  "</strong>" +
+  ids.map((id) => '<a href="#' + id + '">' + pages[id][0] + "</a>").join("");
+$("directory").innerHTML =
+  groupLinks("Guardian Lab", lab) +
+  groupLinks("Developers", docs.slice(0, -1)) +
+  groupLinks("Research", ["archive", ...experiments]);
 function preferences(open) {
   $("prefs").setAttribute("aria-expanded", String(open));
   $("prefBox").hidden = !open;
@@ -144,28 +74,50 @@ document.addEventListener("keydown", (e) => {
     $("prefs").focus();
   }
 });
-$("archive-index").innerHTML =
-  experiments
-    .map(
-      (route, i) =>
-        '<a class="experiment" href="#' +
-        route +
-        '"><span class="micro">0' +
-        (i + 1) +
-        "</span><strong>" +
-        pages[route][0] +
-        "</strong><span>" +
-        [
-          "Compare a request with a fixed spending history.",
-          "Check why a second payment for one invoice failed.",
-          "Inspect signed model responses and test a modified copy.",
-          "Recalculate 40 decisions and change a model weight.",
-          "Trace the 3% reward calculation in two controlled cases.",
-        ][i] +
-        "</span><span>→</span></a>",
-    )
-    .join("") +
-  '<a class="experiment" href="demo.mp4"><span class="micro">MP4</span><strong>Original walkthrough</strong><span>Recorded with a previous interface.</span><span>↗</span></a>';
+const research = [
+  [
+    "Fixed history",
+    "Can a signed invoice still break the spending pattern?",
+    "A new wallet and a price jump each stopped a payment against the same nine transfers.",
+    "Compare the median and deviation against a fixed profile.",
+  ],
+  [
+    "Invoice reuse",
+    "Can an approved bill be paid twice?",
+    "The first transfer settled. The second request for the same bill was held.",
+    "Match the invoice reference against prior transfers.",
+  ],
+  [
+    "Signed reviews",
+    "Can a model response be edited unnoticed?",
+    "Changing the signed response invalidates both witness signatures.",
+    "Edit a local copy and verify the original signatures against it.",
+  ],
+  [
+    "Decision replay",
+    "Can you reproduce a model’s vote?",
+    "The recorded weights let you reconstruct the votes and see which would change.",
+    "Replay 40 decisions, then adjust a weight locally.",
+  ],
+  [
+    "Loss accounting",
+    "Does every hold earn a reward?",
+    "Only demonstrated net loss qualifies for the capped 3% reward.",
+    "Compare the simulated loss, offsets and payout across two cases.",
+  ],
+  [
+    "Video · MP4",
+    "How did the prototype work?",
+    "The original recording shows an earlier interface and workflow.",
+    "Watch the archived walkthrough.",
+  ],
+];
+$("archive-index").innerHTML = research
+  .map(([method, q, result, test], i) => {
+    const route = experiments[i];
+    return `<article class="study"><h2><a href="${route ? "#" + route : "demo.mp4"}">${pages[route]?.[0] || "Original walkthrough"} ${route ? "→" : "↗"}</a></h2><div><p>${result}</p><details><summary>Study method</summary><h3>${q}</h3><p>${test}</p></details></div></article>`;
+  })
+  .join("");
 const menu = (open) => {
   $("menu").setAttribute("aria-expanded", String(open));
   $("global").classList.toggle("open", open);
@@ -229,26 +181,11 @@ const tabs = (group, key) => {
       tab.querySelectorAll("a")[i].before(label);
     }
   }
-  const select = $("mobileTabs");
-  select.innerHTML = group
-    .map(
-      (id) =>
-        '<option value="' +
-        id +
-        '">' +
-        (lab.includes(id) ? "Lab" : experiments.includes(id) ? "Archive" : "Docs") +
-        "  /  " +
-        pages[id][0] +
-        "</option>",
-    )
-    .join("");
-  select.value = key;
-  select.onchange = () => (location.hash = select.value);
 };
 async function render() {
   const turn = ++revision;
   const hash = location.hash.slice(1);
-  let [key, num, action] = (aliases[hash] || hash || "home").split("/");
+  let [key, num, action] = (Object.hasOwn(aliases, hash) ? aliases[hash] : hash || "home").split("/");
   if (!Object.hasOwn(pages, key) && !["demo", "home", "how"].includes(key)) key = "home";
   const group = lab.includes(key)
     ? "lab"
@@ -259,12 +196,23 @@ async function render() {
         : "home";
   const view = group === "lab" || group === "developers" ? "work" : group;
   const selection = Number(num) >= 1 && Number(num) <= 3 && Number.isInteger(+num) ? +num : remember;
+  if (
+    previous &&
+    previous !== key &&
+    (["home", "how"].includes(previous) !== (view === "home") || previous === "lab" || key === "lab")
+  ) {
+    const transition = new CustomEvent("immune-leave", { detail: {} });
+    window.dispatchEvent(transition);
+    if (transition.detail.done) await transition.detail.done;
+    if (turn !== revision) return;
+  }
   if (key === "demo") remember = selection;
   document.body.dataset.route = key;
   document.body.dataset.area = group;
   preferences(false);
   menu(false);
   mark("global", group);
+  mark("directory", key);
   document.querySelectorAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== view));
   document.title =
     (key === "demo" ? "Payment replay" : pages[key]?.[0] || "Payment checks on Stellar") + " · IMMUNE";
@@ -278,15 +226,33 @@ async function render() {
   if (view === "home") {
     if (key === "how") {
       $("guide").scrollIntoView();
-      $("guide").querySelector("a").focus({ preventScroll: true });
+      $("guide").querySelector("h2").tabIndex = -1;
+      $("guide").querySelector("h2").focus({ preventScroll: true });
     }
     const root = document.querySelector(".queue [data-queue]");
     if (!root.children.length || root.querySelector(".pending")) {
       root.innerHTML = pending;
       try {
-        queue(root, await evidence());
+        const db = await evidence();
+        if (turn !== revision) return;
+        queue(root, db);
+        try {
+          const scene = await import("./home.js");
+          scene.setupHome(db, root);
+        } catch (error) {
+          console.error(error);
+          $("invoiceSlip").innerHTML = '<a href="#demo/2">View invoice 02 →</a>';
+          $("invoiceSlip").removeAttribute("aria-busy");
+          $("stepResult").innerHTML = "<p>Interactive review unavailable. Open the signed record below.</p>";
+        }
+        if (key === "how") $("guide").scrollIntoView();
       } catch {
+        if (turn !== revision) return;
         root.innerHTML = failure;
+        $("stepResult").innerHTML = failure;
+        $("oneStroop").innerHTML = failure;
+        $("invoiceSlip").innerHTML = "<span>Invoice unavailable</span>";
+        $("invoiceSlip").removeAttribute("aria-busy");
       }
     }
     return;
@@ -318,9 +284,7 @@ async function render() {
   const root = $(part);
   tabs(group === "lab" ? lab : isExperiment ? ["archive", ...experiments] : docs, key);
   $("workTitle").textContent = isExperiment ? pages[key][0] : pages[key][1];
-  $("lead").textContent = isExperiment
-    ? "Earlier Testnet experiment · Separate from the current payment replay."
-    : pages[key][2];
+  $("lead").textContent = isExperiment ? "Earlier Testnet experiment · Separate policy." : pages[key][2];
   window.dispatchEvent(new CustomEvent("immune-route", { detail: key }));
   if (key === "lab") {
     if (!num && root.querySelector("#quantity")) return;
@@ -330,6 +294,23 @@ async function render() {
       if (turn === revision) sandbox(root, db, selection - 1);
     } catch {
       root.innerHTML = failure;
+    }
+  } else if (docs.includes(key) && key !== "archive") {
+    style("guide");
+    if (!root.children.length)
+      root.innerHTML =
+        '<p class="pending" role="status">Loading ' +
+        (key === "records" ? "evidence library" : "documentation") +
+        "…</p>";
+    try {
+      const guide = await import("./guide.js");
+      if (turn !== revision) return;
+      root.querySelector(":scope > .pending")?.remove();
+      await guide.renderGuide(key, num, action);
+    } catch (error) {
+      console.error(error);
+      if (turn === revision)
+        root.innerHTML = '<p role="alert">Guide unavailable. <button data-retry>Retry</button></p>';
     }
   } else if (isExperiment || group === "lab") {
     style(isExperiment ? "archive" : "lab");
@@ -344,61 +325,18 @@ async function render() {
     }
   }
 }
-document.querySelectorAll("[data-lang]").forEach(
-  (tab) =>
-    (tab.onclick = () => {
-      for (const el of document.querySelectorAll("[data-lang]")) {
-        el.setAttribute("aria-pressed", String(el === tab));
-        $(el.dataset.lang).hidden = el !== tab;
-      }
-    }),
-);
-document.querySelectorAll(".article pre").forEach((pre) => {
-  const code = pre.textContent.trim();
-  const box = document.createElement("div"),
-    button = document.createElement("button"),
-    notice = document.createElement("span");
-  box.className = "snippet";
-  button.setAttribute("aria-label", "Copy code");
-  button.innerHTML =
-    '<svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H2V2h10v2"/></svg>';
-  notice.setAttribute("role", "status");
-  pre.before(box);
-  box.append(pre, button, notice);
-  pre.tabIndex = 0;
-  pre.replaceChildren();
-  for (const part of code.split(/("[^"]*"|^npm|^node|^python3|--[a-z-]+|MODEL_NAME|\b\d+\b)/gm)) {
-    if (!part) continue;
-    if (/^("|npm$|node$|python3$|--|MODEL_NAME$|\d+$)/.test(part)) {
-      const token = document.createElement(part.startsWith('"') || part.startsWith("-") ? "i" : "b");
-      token.textContent = part;
-      pre.append(token);
-    } else pre.append(part);
-  }
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      notice.textContent = "Copied";
-    } catch {
-      const r = document.createRange();
-      r.selectNodeContents(pre);
-      getSelection().removeAllRanges();
-      getSelection().addRange(r);
-      notice.textContent = "Selected";
-    }
-    setTimeout(() => (notice.textContent = ""), 1550);
-  };
-});
 history.scrollRestoration = "manual";
 window.addEventListener("hashchange", render);
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a");
   if (!a) return;
+  if (a.closest("#global")) menu(false);
   if (a.classList.contains("skip")) {
     e.preventDefault();
     $("content").focus();
     return;
   }
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.hash && location.hash === a.hash && a.origin === location.origin) {
     e.preventDefault();
     if (a.hash === "#how") $("guide").scrollIntoView();

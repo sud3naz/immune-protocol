@@ -193,6 +193,7 @@ export function createPip(canvas) {
   }
   cable(head, seam, 0.84, shadow, true);
   const arms = [],
+    wrists = [],
     ears = [];
   for (const s of [-1, 1]) {
     const ear = link(head, s * 116, 96, -5);
@@ -282,11 +283,14 @@ export function createPip(canvas) {
     guard.scale.set(27, 38, 29);
     ball(arm, 0, 9, 28, 3, 3, 2.5, metal);
     ball(arm, 0, -59, 0, 21, 21, 21, black);
-    ball(arm, 0, -62, 0, 25, 21, 24, ivory);
-    ball(arm, 0, -75, 6, 20, 14, 16, black);
-    ball(arm, s * 2, -78, 7, 20, 13, 16, ivory);
-    ball(arm, -s * 15, -66, 15, 10, 11, 12, black);
-    ball(arm, -s * 17, -67, 19, 9, 9, 10, ivory);
+    // Rotate the glove around the existing ball joint, preserving the rest geometry.
+    const wrist = link(arm, 0, -59, 0);
+    wrists.push(wrist);
+    ball(wrist, 0, -3, 0, 25, 21, 24, ivory);
+    ball(wrist, 0, -16, 6, 20, 14, 16, black);
+    ball(wrist, s * 2, -19, 7, 20, 13, 16, ivory);
+    ball(wrist, -s * 15, -7, 15, 10, 11, 12, black);
+    ball(wrist, -s * 17, -8, 19, 9, 9, 10, ivory);
   }
   disk(rig, -7, 35, 35, 42, black);
   disk(rig, -16, 37, 37, 6, metal);
@@ -377,6 +381,7 @@ export function createPip(canvas) {
         s * (0.48 + p.spread + (p.side === s ? p.wave : 0)) + p.drag,
         "ZXY",
       );
+      wrists[i].rotation.z = p.wrist * (p.side === s ? s : -s * 0.32);
       ears[i].rotation.z = -s * (0.05 + p.ears * (s === p.side ? 1 : 0.48));
     }
     jet.scale.y = 0.6 + p.power * 0.55;

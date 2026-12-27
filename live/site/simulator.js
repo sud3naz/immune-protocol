@@ -28,8 +28,12 @@ function historyCheck({ median, mad }, value) {
       (delta > 0n ? "+" : "") +
       change.toFixed(delta * 4n !== median && change.toFixed(2) === "25.00" ? 4 : 2) +
       "%",
-    score: score.toFixed(score.toFixed(2) === "3.50" ? 4 : 2),
+    score: mad === 0n ? "undefined" : score.toFixed(score.toFixed(2) === "3.50" ? 4 : 2),
   };
+}
+
+function priceChecks(info, value) {
+  return [info.old, info.risk].map((r) => historyCheck(r, value));
 }
 
 function explainHistory([original, latest]) {
@@ -47,19 +51,23 @@ function explainHistory([original, latest]) {
 }
 
 function reasonFor(risk, value, remaining, checks) {
-  if (value > cap) return `The request exceeds the ${compact(cap)} XLM cap and the remaining budget.`;
+  if (risk.changed) {
+    const other = risk.budget
+      ? "Also over budget."
+      : risk.high ? "The price check also failed." : "The amount passes.";
+    return `The recipient differs from the approved wallet. ${other}`;
+  }
+  if (value > cap) return `Over the ${compact(cap)} XLM payment cap and the remaining budget.`;
   if (risk.budget) return `Only ${compact(remaining)} XLM remains in the budget.`;
   const [original, latest] = checks;
-  const c = original.hit && !latest.hit ? original : latest;
-  const which = c === latest ? "latest" : "original";
-  if (c.hit)
-    return `The request exceeds the ${which} median by ${c.change.slice(1)} (limit 25%). The modified Z-score is ${c.score} (limit 3.5).`;
-  if (value === ceiling(c.median))
-    return "Exactly 25% above the median is allowed. One more stroop would trigger a hold.";
-  if (c.over) return `The increase exceeds 25%, but the modified Z-score is ${c.score} (limit 3.5).`;
-  if (c.unusual)
-    return `The modified Z-score exceeds 3.5, but the increase of ${c.change.slice(1)} is within 25%.`;
-  return "The wallet matches. The amount is within the 25% limit and the remaining budget.";
+  const active = original.hit && !latest.hit ? original : latest;
+  const gap = value - ceiling(active.median);
+  if (active.hit)
+    return `${gapText(gap)} the ${active === latest ? "latest" : "original"} 25% limit, with a modified Z-score of ${active.score} (limit 3.5).`;
+  if (gap === 0n) return "Exactly at the 25% limit. One more stroop would stop this payment.";
+  if (active.over) return "The increase exceeds 25%, but the modified Z-score is within 3.5.";
+  if (active.unusual) return "The Z-score exceeds 3.5, but the increase is within 25%.";
+  return "The wallet matches and the amount is within the spending limits.";
 }
 
 function gapText(gap) {
@@ -75,72 +83,44 @@ function magnify(value) {
   return digits.slice(0, -1) + "<em>" + digits.slice(-1) + "</em>";
 }
 
-function renderChart(el, samples, check, value) {
-  const paid = samples.map(Number);
-  const lo = Math.min(...paid),
-    hi = Math.max(...paid);
-  const limit = ceiling(check.median);
-  // Keep a common scale when switching histories or stepping across the line.
-  const top = Math.max(127000, Number(limit), Number(value));
-  const bottom = Math.min(88000, lo, Number(value ?? lo));
-  const y = (n) => 17 + (69 * (top - Number(n))) / (top - bottom);
-  const x = (i) => 2 + 9 * i;
-  const last = paid.length - 1;
-  const gap = value === null ? null : value - limit;
-  const labelY = Math.min(y(value), y(hi));
-  const close = gap !== null && gap >= -1n && gap <= 1n;
-  el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none">
-    <rect x="0" y="${y(hi)}" width="100" height="${y(lo) - y(hi)}" fill="var(--wash)"/>
-    <path d="M0 ${y(check.median)}H100" stroke="var(--muted)" stroke-dasharray="2 5" opacity=".65"/>
-    <path d="M0 ${y(limit)}H100" stroke="var(--warn)" stroke-dasharray="5 4"/>
-    <polyline points="${paid.map((n, i) => x(i) + "," + y(n)).join(" ")}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
-    ${
-      value
-        ? `<path d="M98 ${labelY}V${y(value)}" stroke="var(--result)" stroke-dasharray="2 3"/>
-    <path d="M${x(last)} ${y(paid[last])}L98 ${y(value)}" stroke="var(--result)" stroke-width="2" stroke-dasharray="5 4"/>`
-        : ""
-    }
-    </svg>
-    <span class="sim-limit" style="top:${y(limit)}%">25% limit · ${xlm(limit)}</span>
-    ${paid.map((n, i) => `<span class="sim-point" style="left:${x(i)}%;top:${y(n)}%"><span>${i + 1} · ${xlm(n)}</span></span>`).join("")}
-    ${
-      value
-        ? `<span class="sim-dot" style="top:${y(value)}%"></span>
-      <span class="sim-request" style="top:${labelY}%">Request · ${close ? magnify(value) : xlm(value)}</span>`
-        : ""
-    }`;
-  el.setAttribute(
-    "aria-label",
-    "Nine payments in XLM, oldest first: " +
-      samples.map(xlm).join(", ") +
-      ". Limit " +
-      xlm(limit) +
-      (value ? ". Request " + xlm(value) : "") +
-      ".",
-  );
+// Both rows share a zoomed XLM axis. Never inflate a one-stroop gap for visibility.
+function renderChart(chart, checks, value, selected) {
+  const limits = checks.map((c) => ceiling(c.median));
+  const points = [...limits, value].map(Number);
+  const low = Math.min(...points);
+  const high = Math.max(...points);
+  const span = Math.max(2400, (high - low) * 1.25);
+  const center = (low + high) / 2;
+  const position = (n) => 50 + (100 * (Number(n) - center)) / span + "%";
+  chart.style.setProperty("--request", position(value));
+  chart.querySelectorAll("[data-window]").forEach((button, i) => {
+    const gap = value - limits[i];
+    button.style.setProperty("--limit", position(limits[i]));
+    button.setAttribute("aria-pressed", String(i === selected));
+    button.classList.toggle("trigger", checks[i].hit);
+    button.querySelector(".sim-gap").textContent = gapText(gap);
+    button.querySelector(".sim-price").textContent = xlm(limits[i]);
+  });
+  const c = checks[selected];
+  chart.querySelector(".sim-legend").textContent =
+    `${selected ? "Latest" : "Original"} median ${compact(c.median)} XLM · ${c.change} · ${c.hit ? "Price check failed" : "Price check passed"}`;
 }
 
 export function sandbox(root, db, id) {
   const wallets = [db.h.to, db.bills[2].to];
   root.innerHTML = `<div class="sandbox sim">
     <div class="sim-presets" role="group" aria-label="Starting invoice">
-      ${names.map((name, i) => `<button type="button" data-preset="${i}">${name}</button>`).join("")}
-      <a class="sim-replay"></a>
+      ${names.map((name, i) => `<button type="button" data-preset="${i}"><span>0${i + 1}</span><span>${name}</span></button>`).join("")}
     </div>
     <div class="sim-inputs">
-      <label for="quantity">Payment amount</label>
-      <div class="sim-amount"><input id="quantity" aria-label="Payment amount in XLM" type="text" autocomplete="off" inputmode="decimal" maxlength="14"><span>XLM</span></div>
-      <input aria-label="Adjust amount in XLM" id="adjust" type="range" min="1" max="1000000" step="1">
-      <div class="sim-scale"><span>1 stroop</span><span>0.1 XLM</span></div>
-      <div class="sim-wallet">
-        <label for="destination">Recipient</label>
-        <select id="destination">${wallets.map((address, i) => `<option value="${i}">${i ? "Different" : "Approved"} · ${short(address)}</option>`).join("")}</select>
+      <div class="sim-label"><label for="quantity">Payment amount</label><button type="button" class="sim-reset">Reset</button></div>
+      <div class="sim-amount">
+        <input id="quantity" aria-label="Payment amount in XLM" type="text" autocomplete="off" inputmode="decimal" spellcheck="false">
+        <span>XLM</span>
+        <button type="button" data-step="-1" aria-label="Subtract one stroop" title="Subtract one stroop">−</button>
+        <button type="button" data-step="1" aria-label="Add one stroop" title="Add one stroop">+</button>
       </div>
-    </div>
-    <div class="sim-tests" role="group" aria-label="Test the latest amount limit">
-      <button id="boundary" type="button">At latest limit <span></span></button>
-      <button id="above" type="button">1 stroop above <span></span></button>
-      <small>Tests use the latest nine payments.</small>
+      <input aria-label="Adjust amount in XLM" id="adjust" type="range" min="1" max="1000000" step="1">
     </div>
     <section id="prediction">
       <div data-perch="sim-wallet" hidden></div>
@@ -148,34 +128,57 @@ export function sandbox(root, db, id) {
       <div class="sim-verdict" aria-live="polite" aria-atomic="true">
         <h2></h2><p id="sim-reason"></p>
       </div>
-      <div class="sim-history">
-        <p class="sim-window-note">Both histories count. Select one to plot.</p><div class="sim-chart-head" role="group" aria-label="Choose which nine payments to plot. Both histories count toward the decision.">
-          ${["Original", "Latest"].map((name, i) => `<button type="button" data-window="${i}">${name} 9 <span></span><small></small></button>`).join("")}
-        </div>
-        <div class="sim-plot" role="img"></div>
-        <div class="sim-legend"><span></span><span></span></div>
-      </div>
     </section>
+    <div class="sim-controls">
+      <div class="sim-shortcuts">
+        <div class="sim-tests" role="group" aria-label="Try the latest price limit">
+          <button id="boundary" type="button">At latest limit <span></span></button>
+          <button id="above" type="button">1 stroop above <span></span></button>
+        </div>
+        <p class="sim-unit">1 stroop = 0.0000001 XLM</p>
+      </div>
+      <div class="sim-wallet">
+        <label for="destination">Recipient wallet</label>
+        <select id="destination">${wallets.map((address, i) => `<option value="${i}">${i ? "Different" : "Approved"} · ${short(address)}</option>`).join("")}</select>
+      </div>
+    </div>
+    <div class="sim-history">
+      <div class="sim-key"><span>Request</span><span>25% limit (XLM)</span></div>
+      <div class="sim-chart-head" role="group" aria-label="Compare price limits. Select a history to inspect its median. Both count toward the decision.">
+        ${["Original", "Latest"].map((name, i) => `<button type="button" data-window="${i}" aria-controls="sim-comparison">
+          <span>${name} 9</span><span class="sim-price"></span><span class="sim-gap"></span>
+          <span class="sim-plot" aria-hidden="true"><i></i></span>
+        </button>`).join("")}
+      </div>
+      <p class="sim-legend" id="sim-comparison"></p>
+      <p class="sim-window-note"></p>
+    </div>
     <details class="sim-policy">
-      <summary>Decision details</summary>
+      <summary><span>Detailed calculations</span><span class="sim-compliance"></span></summary>
       <div class="sim-checks"></div>
-      <table aria-label="History checks in XLM"><thead><tr><th>History</th><th>Median</th><th>25% limit</th><th>Change</th><th>Modified Z</th></tr></thead><tbody></tbody></table>
+      <table aria-label="History checks in XLM"><thead><tr><th>Price check</th><th>Original 9</th><th>Latest 9</th></tr></thead><tbody></tbody></table>
       <p class="sim-rule"></p>
       <div class="sim-detail"></div>
       <p id="base"></p>
       <div class="sim-links"><a href="#eight">Duplicate payments →</a><a href="#models">Score your model →</a></div>
     </details>
+    <a class="sim-replay"></a>
   </div>`;
   const $ = (sel) => root.querySelector(sel);
   const amount = $("#quantity"),
     range = $("#adjust"),
     select = $("#destination");
   const prediction = $("#prediction");
+  const policy = $(".sim-policy");
   const shortcuts = [$("#boundary"), $("#above")];
-  let baseline,
+  let lastReaction,
+    baseline,
     windowIndex = 1;
   function react(mood, wallet, notify) {
     const target = wallet ? "sim-wallet" : "sim-threshold";
+    const reaction = mood + "/" + target;
+    if (lastReaction === reaction) return;
+    lastReaction = reaction;
     root.querySelectorAll("[data-perch]").forEach((el) => {
       el.dataset.priority = el.dataset.perch === target ? "3" : "1";
     });
@@ -187,36 +190,21 @@ export function sandbox(root, db, id) {
     const to = wallets[Number(select.value)];
     const limit = ceiling(info.risk.median);
     const edited = value !== BigInt(info.b.amount) || to !== info.b.to;
-    root.querySelectorAll("[data-preset]").forEach((el, i) => {
-      el.setAttribute("aria-pressed", String(!edited && i === baseline));
-      el.classList.toggle("sim-source", i === baseline);
+    $(".sim-reset").disabled = !edited;
+    root.querySelectorAll("[data-step]").forEach((el) => {
+      const next = value === null ? 0n : value + BigInt(el.dataset.step);
+      el.disabled = next < 1n || next > 1000000n;
     });
     shortcuts.forEach((button, i) => {
       const target = limit + BigInt(i);
       button.setAttribute("aria-pressed", String(value === target));
     });
     amount.setAttribute("aria-invalid", String(!value));
-    $(".sim-policy").hidden = !value;
+    policy.hidden = !value;
     if (!value) amount.setAttribute("aria-describedby", "sim-reason");
     else amount.removeAttribute("aria-describedby");
-    const samples = windowIndex ? info.samples : db.anchor.samples;
-    const active = windowIndex ? info.risk : info.old;
-    const checks = value ? [info.old, info.risk].map((r) => historyCheck(r, value)) : [];
-    root.querySelectorAll("[data-window]").forEach((b, i) => {
-      b.setAttribute("aria-pressed", String(windowIndex === i));
-      const check = checks[i];
-      b.querySelector("span").textContent = check?.change ?? "";
-      b.querySelector("small").textContent = check ? gapText(value - ceiling(check.median)) : "";
-      b.classList.toggle("trigger", !!check?.hit);
-    });
-    $(".sim-plot").classList.toggle("trigger", !!checks[windowIndex]?.hit);
-    renderChart($(".sim-plot"), samples, active, value);
-    $(".sim-legend span").textContent = "Median " + compact(active.median) + " XLM";
-    $(".sim-legend span:last-child").textContent = !value
-      ? ""
-      : checks[windowIndex].hit
-        ? "Triggers a hold"
-        : "No hold from this history";
+    $(".sim-history").hidden = !value;
+    range.disabled = !value;
     if (!value) {
       prediction.className = "sim-error";
       $(".sim-verdict h2").textContent = "Enter an amount";
@@ -224,24 +212,40 @@ export function sandbox(root, db, id) {
       react("error", false, notify);
       return;
     }
+    const checks = priceChecks(info, value);
+    renderChart($(".sim-history"), checks, value, windowIndex);
     range.value = String(value);
+    range.style.setProperty("--progress", ((Number(value) - 1) / 999999) * 100 + "%");
     range.setAttribute("aria-valuetext", compact(value) + " XLM");
     const risk = db.rolling(db.anchor, info.samples, to, value, info.risk.spent);
     const held = risk.changed || risk.high || risk.budget;
     const remaining = 3n * info.old.median - risk.spent;
     prediction.className = held ? "hold" : "release";
     $(".sim-verdict h2").textContent = held ? "Would hold" : "Passes policy";
-    $(".sim-verdict p").textContent = risk.changed
-      ? `The recipient ${short(to)} doesn’t match the approved wallet ${short(wallets[0])}.`
-      : reasonFor(risk, value, remaining, checks);
+    $(".sim-verdict p").textContent = reasonFor(risk, value, remaining, checks);
+    $(".sim-compliance").textContent = [
+      risk.changed ? "Wallet mismatch" : "Wallet matched",
+      risk.budget ? "Over budget" : "Within budget",
+      value > cap ? "Over cap" : "Within cap",
+    ].join(" · ");
+    react(held ? "held" : "approved", risk.changed, notify);
+    if (policy.open) renderDetails(value, to, checks, risk, remaining);
+  }
+  policy.ontoggle = () => {
+    if (policy.open) refresh(false);
+  };
+  function renderDetails(value, to, checks, risk, remaining) {
     $(".sim-rule").innerHTML = explainHistory(checks);
-    $(".sim-policy tbody").innerHTML = checks
-      .map(
-        (c, i) => `<tr data-hit="${c.hit}">
-      <th scope="row">${i ? "Latest" : "Original"}${c.hit ? " ↑" : ""}</th><td>${compact(c.median)}</td><td>${xlm(ceiling(c.median))}</td>
-      <td data-over="${c.over}">${c.change}</td><td data-over="${c.unusual}">${c.score}</td></tr>`,
-      )
-      .join("");
+    const metric = (name, format, flag) =>
+      `<tr><th scope="row">${name}</th>${checks
+        .map((c) => `<td data-over="${!!c[flag]}">${format(c)}</td>`)
+        .join("")}</tr>`;
+    $(".sim-policy tbody").innerHTML =
+      metric("Median", (c) => compact(c.median)) +
+      metric("25% limit", (c) => xlm(ceiling(c.median))) +
+      metric("Increase", (c) => c.change, "over") +
+      metric("Modified Z", (c) => c.score, "unusual") +
+      metric("Price check", (c) => c.hit ? "Hold" : "Pass", "hit");
     const row = (label, fail, status, detail) =>
       `<div class="simrow" data-hit="${fail}"><span>${label}</span><strong>${fail ? "×" : "✓"} ${status}</strong><small>${detail}</small></div>`;
     $(".sim-checks").innerHTML =
@@ -254,16 +258,24 @@ export function sandbox(root, db, id) {
       ) +
       row("Payment cap", value > cap, value > cap ? "Over cap" : "Within cap", compact(cap) + " XLM");
     $(".sim-requested").textContent = to;
-    react(held ? "held" : "approved", risk.changed, notify);
   }
   function reset(i, notify = true) {
+    if (baseline !== i) lastReaction = undefined;
     baseline = i;
+    // Keep the wallet in place even when switching recipients changes the verdict.
+    $(".sim").classList.toggle("sim-recipient", i === 2);
+    root.querySelectorAll("[data-preset]").forEach((el, index) => {
+      el.setAttribute("aria-pressed", String(index === baseline));
+    });
     windowIndex = 1;
     const info = db.cases[i];
+    $(".sim-window-note").textContent = info.old.median > info.risk.median
+      ? "Invoice 01 lowered the median. Both histories count."
+      : "Both histories start with the same nine payments.";
     $(".sim-detail").innerHTML =
       `<table><thead><tr><th>Paid</th><th>Original (XLM)</th><th>Latest (XLM)</th></tr></thead>
       <tbody>${db.anchor.samples.map((n, i) => `<tr><th>${i + 1}</th><td>${xlm(n)}</td><td>${xlm(info.samples[i])}</td></tr>`).join("")}</tbody></table>
-      <div><p>One stroop is 0.0000001 XLM. The latest nine payments range from ${compact(Math.min(...info.samples.map(Number)))} to ${compact(Math.max(...info.samples.map(Number)))} XLM.</p>
+      <div><p>The latest nine payments range from ${compact(Math.min(...info.samples.map(Number)))} to ${compact(Math.max(...info.samples.map(Number)))} XLM.</p>
       <p>Modified Z = 0.6745 × (request − median) / median absolute deviation. The deviations are ${xlm(info.old.mad)} XLM (original) and ${xlm(info.risk.mad)} XLM (latest).</p>
       <p>The budget is three times the original median, or ${compact(3n * info.old.median)} XLM. Real payments also need signatures and guardian votes.</p>
       <p>Approved wallet<code>${wallets[0]}</code></p><p>Requested wallet<code class="sim-requested"></code></p></div>`;
@@ -278,6 +290,15 @@ export function sandbox(root, db, id) {
     select.value = db.cases[i].risk.changed ? "1" : "0";
     refresh(notify);
   }
+  $(".sim-reset").onclick = () => reset(baseline);
+  root.querySelectorAll("[data-step]").forEach((button) => {
+    button.onclick = () => {
+      const current = parseAmount(amount.value);
+      if (current === null) return;
+      amount.value = xlm(current + BigInt(button.dataset.step));
+      refresh();
+    };
+  });
   shortcuts.forEach(
     (button, i) =>
       (button.onclick = () => {
@@ -285,16 +306,52 @@ export function sandbox(root, db, id) {
         refresh();
       }),
   );
-  root.querySelectorAll("[data-preset]").forEach((el, i) => (el.onclick = () => reset(i)));
+  root.querySelectorAll("[data-preset]").forEach((el, i) => {
+    el.onclick = () => {
+      // Keep the starting invoice shareable without adding entries for local edits.
+      if (/^#lab(?:\/[123])?$/.test(location.hash))
+        history.replaceState(history.state, "", "#lab/" + (i + 1));
+      reset(i);
+    };
+  });
   root.querySelectorAll("[data-window]").forEach(
     (el, i) =>
       (el.onclick = () => {
         windowIndex = i;
-        refresh();
+        const value = parseAmount(amount.value);
+        if (value) {
+          const info = db.cases[baseline];
+          const checks = priceChecks(info, value);
+          renderChart($(".sim-history"), checks, value, i);
+        }
       }),
   );
-  amount.oninput = select.onchange = () => refresh();
+  // A software keyboard can shrink the visual viewport without resizing the page.
+  // Scroll only while editing, and only if the verdict would otherwise be obscured.
+  function revealVerdict() {
+    if (document.activeElement !== amount || innerWidth > 840) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? innerHeight);
+    const field = amount.getBoundingClientRect();
+    const verdict = prediction.getBoundingClientRect();
+    const start = Math.min(field.top, verdict.top) - top - 12;
+    const overflow = Math.max(field.bottom, verdict.bottom) - bottom + 12;
+    // When the keyboard leaves too little room for both, keep the input visible.
+    const scroll = Math.max(field.bottom - bottom + 12, Math.min(start, Math.max(0, overflow)));
+    if (scroll) window.scrollBy(0, scroll);
+  }
+  amount.onfocus = () => {
+    window.visualViewport?.addEventListener("resize", revealVerdict);
+    revealVerdict();
+  };
+  amount.oninput = () => {
+    refresh();
+    revealVerdict();
+  };
+  select.onchange = () => refresh();
   amount.onblur = () => {
+    window.visualViewport?.removeEventListener("resize", revealVerdict);
     const value = parseAmount(amount.value);
     if (value) amount.value = xlm(value);
   };

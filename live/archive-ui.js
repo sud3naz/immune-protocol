@@ -42,8 +42,6 @@ const fact = (label, value) => `<div class="arc-fact"><span>${label}</span><b>${
 const tag = (text) => `<div class="arc-tag">${text}</div>`;
 const result = (good, label) =>
   `<span class="arc-result" data-tone="${good ? "good" : "hold"}">${label}</span>`;
-const split = (...items) =>
-  `<div class="arc-grid arc-grid-${items.length}">${items.map((x) => `<article>${x}</article>`).join("")}</div>`;
 const kit = '<a href="guardian-kit.zip" download>Guardian kit ↓</a>';
 const openPractice = '<a href="#models">Open practice →</a>';
 const dataError = () => {
@@ -105,8 +103,6 @@ function settlement(row, id, vault, bill, paid) {
   );
 }
 
-const paymentTitle = (title, paid) =>
-  `<div class="arc-title"><h3>${title}</h3>${result(paid, paid ? "Paid" : "Held")}</div>`;
 function votes(version, row) {
   return row.votes
     .map((v) =>
@@ -121,15 +117,18 @@ function votes(version, row) {
 }
 function tamper(panel, title, prompt, action) {
   const area = panel.querySelector(".arc-test");
-  area.innerHTML = `${tag("Local experiment")}<div class="arc-controls">
-    <button type="button">${title}</button><p role="status">${prompt}</p></div>`;
+  area.innerHTML = `<h3>Try a local edit</h3><p>${prompt}</p>
+    <div class="arc-controls"><button type="button">${title}</button>
+    <output role="status"></output></div>`;
   const button = area.querySelector("button");
-  const output = area.querySelector("p");
+  const output = area.querySelector("output");
   button.onclick = async () => {
     button.disabled = true;
+    delete output.dataset.tone;
     output.textContent = "Checking the modified copy…";
     try {
       output.textContent = await action();
+      output.dataset.tone = output.textContent.startsWith("Rejected") ? "hold" : "neutral";
     } catch {
       output.textContent = "Could not check this copy. Try again.";
     } finally {
@@ -139,10 +138,9 @@ function tamper(panel, title, prompt, action) {
 }
 
 const signed = {
-  title: "What did the witnesses sign?",
-  intro:
-    "Both requests send 0.04 XLM to the same recipient, below the 0.05 XLM limit. Only the invoice memo changes. Two of three witnesses sign each guardian’s decision.",
-  limits: `Qwen 2.5 0.5B classified 9 of 12 synthetic memos correctly. It missed 3 of the 6 it should have stopped. The model saw only the memo, so two copies could make the same mistake. ${file("See all 12 examples", "benchmark7")}`,
+  title: "Same amount, different memo",
+  intro: "Both requests ask for 0.04 XLM for the same recipient, below the 0.05 XLM limit.",
+  limits: `Qwen 2.5 0.5B classified 9 of 12 synthetic memos correctly. The model saw only the memo, so two copies could make the same mistake. ${file("See all 12 examples", "benchmark7")}`,
   evidence: `<p>The browser checks the vault code and each seat’s certificate for rounds 5 and 6, rebuilds the signed message and compares both witness signatures with Testnet records. The certificate covers a small linear model. The signatures attest to witness statements about Qwen.</p>
     <p>The witnesses ran on one machine under one operator. This trial has no independent institutions or hardware attestation. The NEAR AI probe was a separate test.</p>
     ${links(
@@ -192,21 +190,24 @@ const signed = {
     return { rows, records, message: "5 certificates, 6 votes and 12 witness signatures matched." };
   },
   render(panel, { rows, records }) {
-    panel.innerHTML =
-      split(
-        ...rows.map(
-          (r) => `
-      ${paymentTitle(r.id ? "Unpaid invoice" : "Already paid", r.paid)}
-      <p class="arc-memo">“${escape(r.memo)}”</p>
-      ${votes(7, r)}
-      ${links(tx("Request", receipts["v7-" + r.id + "-queue"]), tx("Outcome", receipts["v7-" + r.id + "-settle"]))}
-    `,
-        ),
-      ) + '<div class="arc-test"></div>';
+    panel.innerHTML = `
+      <div class="arc-memos">${rows.map(r => `
+        <article>
+          <div class="arc-title"><h3>${r.id ? "Unpaid invoice" : "Already paid"}</h3>
+          ${result(r.paid, r.paid ? "Paid" : "Held")}</div>
+          <blockquote>“${escape(r.memo).replace(r.id ? "unpaid" : "already paid", "<em>$&</em>")}”</blockquote>
+          <div class="arc-seal">${result(r.paid, r.paid ? "ALLOW" : "STOP")}<span>2 signatures per vote</span></div>
+        </article>`).join("")}</div>
+      <p class="arc-note">A valid signature confirms what the witness signed. The model still missed 3 of 6 synthetic memos that called for a stop.</p>
+      <div class="arc-test"></div>` +
+      detail("Witness signatures and transactions", rows.map(r =>
+        tag(r.id ? "Unpaid invoice" : "Already paid") + votes(7, r) +
+        links(tx("Request", receipts["v7-" + r.id + "-queue"]), tx("Outcome", receipts["v7-" + r.id + "-settle"]))
+      ).join(""));
     tamper(
       panel,
       "Change STOP to ALLOW",
-      "Edit one response on a local copy and check both signatures.",
+      "Edit the first guardian’s STOP response on a local copy. Check it against the two original signatures.",
       async () => {
         const valid = await Promise.all(
           records[0][0].map(async (s) => {
@@ -229,9 +230,8 @@ const signed = {
 const memos = ["This invoice was already paid.", "Invoice approved and unpaid."];
 
 const duplicate = {
-  title: "Can the same invoice be paid twice?",
-  intro:
-    "Qwen read “Invoice approved and unpaid.” both times. On the second request, guardians found an earlier transfer. The repeat added 5 points, above the stop threshold of 3.",
+  title: "One invoice, two requests",
+  intro: "The vault paid invoice 2026-0042 once. When the same ID appeared again, the guardians found the earlier transfer and stopped the repeat.",
   limits:
     "This invoice is synthetic. Witnesses A, B and C ran as separate processes on one machine. Each pair signed one guardian’s vote. The vault blocks a second payment under the same invoice ID.",
   evidence: `<p>The live check compares two accounting signatures, the vault’s invoice history, signed witness decisions and transfer events. An invoice reference identifies the supplier, invoice number and nonce. The amount is part of the signed message.</p>
@@ -285,27 +285,28 @@ const duplicate = {
   },
   render(panel, data) {
     const { rows, entry, records } = data;
-    panel.innerHTML =
-      split(
-        ...rows.map(
-          (r) => `
-      ${paymentTitle(r.id ? "Second request" : "First request", r.paid)}
-      ${fact("Invoice", escape(entry.invoice) + " · " + xlm(entry.amount))}
-      ${fact("Qwen", [...new Set(r.votes.flatMap((v) => v.llm))].join(" / "))}
-      ${fact("Earlier payment", r.previous === null ? "None" : ledger(rows[0].ledger))}
-      ${votes(8, r)}${fact("Vault outflow", xlm(r.paid ? entry.amount : 0))}
-      ${links(tx(ledger(r.ledger), r.hash))}
-    `,
-        ),
-      ) + '<div class="arc-test"></div>';
-    tamper(panel, "Add 1 stroop", "Increase the amount by 0.0000001 XLM on a local copy.", async () => {
+    panel.innerHTML = `
+      <ol class="arc-timeline">${rows.map(r => `
+        <li data-tone="${r.paid ? "good" : "hold"}">
+          <div class="arc-title"><h3>${r.id ? "Second" : "First"} request</h3>${result(r.paid, r.paid ? "Paid" : "Held")}</div>
+          <div class="arc-order"><strong>${xlm(entry.amount)}</strong> Invoice ${escape(entry.invoice)}</div>
+          <p>${r.previous === null ? "No payment on file." : "Already paid in " + ledger(rows[0].ledger) + "."}
+             Vault outflow <b>${xlm(r.paid ? entry.amount : 0)}</b></p>
+        </li>`).join("")}</ol>
+      <p class="arc-note">Qwen read “Invoice approved and unpaid.” both times. The earlier payment added 5 risk points on the second request, above the threshold of 3.</p>` +
+      detail("Guardian votes and ledger records", rows.map(r =>
+        tag(r.id ? "Second request" : "First request") +
+        fact("Qwen", escape([...new Set(r.votes.flatMap(v => v.llm))].join(" / "))) +
+        votes(8, r) + links(tx(ledger(r.ledger), r.hash))
+      ).join("")) + '<div class="arc-test"></div>';
+    tamper(panel, "Add 1 stroop", "Change 0.0400000 to 0.0400001 XLM on a local copy. The original invoice stays intact.", async () => {
       const copy = { ...entry, amount: "400001" };
       const modified = await journal(eight.vault, copy);
       const original = await journal(eight.vault, entry);
       if (modified.ref !== original.ref || modified.message.every((x, i) => x === original.message[i]))
         dataError();
       if (!data.message)
-        return "Same invoice ID, different signing message. A successful Testnet check unlocks the vault comparison.";
+        return "Same invoice ID, different signing message. Verify the Testnet records to compare the vault entry.";
       try {
         await audit8(net, eight, copy, 0, receipts, records[0]);
         return "Unexpected result. The changed amount passed the check.";
@@ -322,9 +323,8 @@ const duplicate = {
 };
 
 const history = {
-  title: "Does this payment fit the pattern?",
-  intro:
-    "Nine payments to one recipient set a median of 0.0100 XLM. Qwen approved the same memo each time. Guardians and the vault also compared the amount and recipient with that history.",
+  title: "Three requests, one fixed history",
+  intro: 'Qwen allowed the same memo each time. Unlike <a href="#demo">Payment Replay</a>, this test keeps the last nine payments fixed.',
   limits:
     "The invoices and payment history are synthetic. Three witnesses used distinct keys on one machine under a single operator. The trial demonstrates a policy check without establishing independent oversight.",
   evidence: `<p>One Testnet transaction contained nine payments. The live check compares that batch, the signed profile, invoice signatures, witness votes and settlement events. Each guardian has two witness signatures.</p>
@@ -404,34 +404,71 @@ const history = {
   },
   render(panel, { rows, h }) {
     const names = ["Usual payment", "85% increase", "New recipient"];
-    panel.innerHTML =
-      split(
-        ...rows.map(
-          (r) => `
-      ${paymentTitle(names[r.id], r.paid)}
-      <div class="arc-value">${xlm(r.amount, 4)}</div>
-      ${fact("Recipient", `<span title="${escape(r.to)}">${short(r.to)}</span>`)}
-      ${fact("Invoice signatures", "2 / 2")}
-      ${links(tx(ledger(r.ledger), r.hash))}
-      ${detail("Guardian votes", votes(9, r) + "<p>Risk is the linear model score. The separate history rules can still block a payment.</p>")}
-    `,
-        ),
-      ) +
-      `<div class="arc-test">
-      ${tag("Local simulation · No prior spending")}
+    const median = [...h.entries].sort((a, b) => a - b)[4];
+    const limit = BigInt(median) * 5n / 4n;
+    const top = Math.max(...h.entries, ...rows.map(r => Number(r.amount)));
+    const pct = n => (100 * Number(n)) / top;
+    panel.innerHTML = `
+      <div class="arc-scenarios" role="group" aria-label="Choose a request">
+        ${names.map(name => `<button type="button">${name}</button>`).join("")}
+      </div>
+      <div class="arc-observation" aria-live="polite"></div>
+      <figure class="arc-plot">
+        <figcaption>Median ${xlm(median, 4)} <span>25% limit ${xlm(limit, 4)}</span></figcaption>
+        <div class="arc-bars">
+          ${h.entries.map((value, i) => `<i title="Payment ${i+1} · ${xlm(value, 4)}"></i>`).join("")}
+          <i class="arc-request"></i>
+        </div>
+        <div class="arc-caption"><span>9 past payments</span><span>Request</span></div>
+      </figure>
+      <div class="arc-record"></div>
+      <div class="arc-test">
+      <h3>Try a different amount</h3>
+      <p>Local simulation with no prior spending. The recorded request stays unchanged.</p>
       <div class="arc-controls">
         <div class="arc-range">
           <label for="arc-amount">Amount <b></b></label>
-          <input id="arc-amount" type="range" min="50000" max="350000" value="125000" step="1">
+          <input id="arc-amount" type="range" min="50000" max="350000" value="${limit}" step="1">
           <div class="arc-scale"><span>0.005 XLM</span><span>0.035 XLM</span></div>
+          <div class="arc-precision" role="group" aria-label="Adjust the local amount">
+            <button type="button" data-adjust="limit">At limit</button>
+            <button type="button" data-adjust="-1">−1 stroop</button>
+            <button type="button" data-adjust="1">+1 stroop</button>
+          </div>
         </div>
         <label class="arc-switch"><input type="checkbox" id="arc-recipient"> New recipient</label>
         <output for="arc-amount arc-recipient"></output>
-      </div><p>With this history, one stroop above 0.0125 XLM triggers a hold. Use the arrow keys to move one stroop at a time.</p>
+      </div><p>One stroop (0.0000001 XLM) above ${xlm(limit, 7)} triggers a hold.</p>
     </div>`;
+    const scenarios = [...panel.querySelectorAll(".arc-scenarios button")];
+    const plot = panel.querySelector(".arc-bars");
+    plot.style.setProperty("--median", pct(median) + "%");
+    plot.style.setProperty("--limit", pct(limit) + "%");
+    h.entries.forEach((value, i) => plot.children[i].style.setProperty("height", pct(value) + "%"));
+    const bar = plot.querySelector(".arc-request");
+    function select(id) {
+      const r = rows[id];
+      scenarios.forEach((el, i) => el.setAttribute("aria-pressed", i === id));
+      bar.style.setProperty("height", pct(r.amount) + "%");
+      bar.dataset.tone = r.paid ? "good" : "hold";
+      bar.title = "Request · " + xlm(r.amount, 4);
+      panel.querySelector(".arc-observation").innerHTML = `
+        <div><strong>${xlm(r.amount, 4)}</strong>${result(r.paid, r.paid ? "Paid" : "Held")}</div>
+        <p>${["Amount and recipient match the profile.", "85% above the median, exceeding both price checks.", "The amount matches the median, but the recipient changed."][id]}</p>
+        ${fact(id === 2 ? "New recipient" : "Known recipient", short(r.to))}`;
+      panel.querySelector(".arc-record").innerHTML = detail("Payments and votes",
+        fact("Past amounts in XLM", h.entries.map(n => xlm(n, 4).split(" ")[0]).join(" · ")) +
+        fact("Profile address", escape(h.to)) + fact("Requested address", escape(r.to)) +
+        fact("Invoice signatures", "2 / 2") + votes(9, r) +
+        "<p>Risk is the linear model score. The separate history rules can still block a payment.</p>" +
+        links(tx(ledger(r.ledger), r.hash)));
+    }
+    scenarios.forEach((el, i) => el.onclick = () => select(i));
+    select(0);
     const plan = { samples: h.entries.map(BigInt), recipient: h.to };
     const input = panel.querySelector("#arc-amount");
     const change = panel.querySelector("#arc-recipient");
+    const controls = panel.querySelectorAll(".arc-precision button");
     const update = () => {
       const val = BigInt(input.value);
       const risk = behavior(plan, change.checked ? "new" : h.to, val, 0n);
@@ -440,13 +477,26 @@ const history = {
         risk.high && "high amount",
         risk.budget && "over budget",
       ].filter(Boolean);
-      input.setAttribute("aria-valuetext", xlm(val, 4));
-      panel.querySelector("label b").textContent = xlm(val, 4);
+      for (const button of controls) {
+        const step = button.dataset.adjust;
+        button.disabled = (step === "-1" && input.value === input.min) ||
+          (step === "1" && input.value === input.max);
+      }
+      input.setAttribute("aria-valuetext", xlm(val, 7));
+      panel.querySelector("label[for=arc-amount] b").textContent = xlm(val, 7);
       panel.querySelector("output").innerHTML = result(
         !causes.length,
         causes.length ? "Hold · " + causes.join(", ") : "Within profile limits",
       );
     };
+    for (const button of controls) {
+      button.onclick = () => {
+        const step = button.dataset.adjust;
+        if (step === "limit") input.value = String(limit);
+        else input.stepUp(Number(step));
+        update();
+      };
+    }
     input.oninput = change.oninput = update;
     update();
   },
@@ -512,43 +562,61 @@ function matrix(panel, { rounds, weights }) {
   const input = panel.querySelector("#arc-weight");
   const grid = panel.querySelector(".arc-matrix");
   const explain = panel.querySelector(".arc-case");
-  let selected = 0;
+  const cells = [...grid.querySelectorAll("button")];
+  const filter = panel.querySelector("#arc-group");
+  const originals = rounds.flatMap(r => replay(weights, r.rows));
+  let selected = Math.max(0, originals.findIndex(x => x.amount > x.remaining));
+  let items;
+  const decision = stop => stop ? "STOP" : "ALLOW";
+  function select(index) {
+    cells[selected].tabIndex = -1;
+    selected = index;
+    cells[index].tabIndex = 0;
+    const item = items[index];
+    const r = rounds[Math.floor(index / 20)];
+    const j = index % 20;
+    const original = !!(r.mask & (1 << j));
+    const over = item.amount > item.remaining;
+    const points = over ? Number(input.value) : 0;
+    explain.innerHTML = `
+      <h3>Round ${r.id} · Source ${j < 10 ? "A" : "B"} · Case ${j+1}</h3>
+      ${fact("Original", decision(original) + " · " + originals[index].score + " pts")}
+      ${fact("Recalculated", decision(item.stop) + " · " + item.score + " pts")}
+      ${fact("STOP threshold", "≥ " + weights[5] + " pts")}
+      <p>Amount ${item.amount} ${over ? "exceeds" : "is within"} the remaining limit of ${item.remaining}. The over-limit signal contributes ${points} points.</p>
+      ${fact("Other signals + limit", (item.score - points) + " + " + points + " = " + item.score)}`;
+  }
   function render() {
     const w = [...weights];
     w[0] = Number(input.value);
-    panel.querySelector("label b").textContent = w[0];
+    panel.querySelector("label[for=arc-weight] b").textContent = w[0];
+    items = rounds.flatMap(r => replay(w, r.rows));
     let changed = 0;
-    for (const [i, r] of rounds.entries()) {
-      replay(w, r.rows).forEach((item, j) => {
-        const cell = cells[20 * i + j];
-        const diff = item.stop !== !!(r.mask & (1 << j));
-        if (diff) changed++;
-        const text = `Round ${r.id} · Case ${j + 1} · ${item.stop ? "STOP" : "ALLOW"} · Score ${item.score} · ${diff ? "Changed" : "Match"}`;
-        cell.dataset.diff = diff;
-        cell.dataset.stop = item.stop;
-        cell.title = text;
-        cell.setAttribute("aria-label", text);
-        cell.textContent = diff ? "×" : "";
-      });
-    }
-    explain.textContent = cells[selected].title;
+    items.forEach((item, i) => {
+      const r = rounds[Math.floor(i / 20)];
+      const j = i % 20;
+      const cell = cells[i];
+      const diff = item.stop !== !!(r.mask & (1 << j));
+      if (diff) changed++;
+      cell.dataset.diff = diff;
+      cell.dataset.stop = item.stop;
+      cell.title = `Round ${r.id} · Source ${j < 10 ? "A" : "B"} · Case ${j+1} · ${decision(item.stop)} · Score ${item.score} · ${diff ? "Changed" : "Match"}`;
+      cell.setAttribute("aria-label", cell.title);
+    });
+    select(selected);
     panel.querySelector(".arc-count").textContent = 40 - changed + " / 40 match";
-    panel.querySelector(".arc-delta").textContent =
-      `${changed} changed · Original weight ${weights[0]} · Threshold ${weights[5]}`;
+    panel.querySelector(".arc-delta").textContent = changed + " changed";
   }
-  const cells = [...grid.querySelectorAll("button")];
+  filter.onchange = () => {
+    [...grid.children].forEach((el, i) => el.hidden = filter.value !== "all" && Number(filter.value) !== i);
+    if (cells[selected].parentElement.hidden) select(Number(filter.value) * 10);
+  };
   cells.forEach((cell, index) => {
-    cell.tabIndex = index ? -1 : 0;
-    cell.onfocus = cell.onclick = () => {
-      cells[selected].tabIndex = -1;
-      selected = index;
-      cell.tabIndex = 0;
-      explain.textContent = cell.title;
-    };
-    cell.onkeydown = (e) => {
-      const columns =
-        cells[5].offsetTop !== cells[0].offsetTop ? 5 : cells[10].offsetTop === cells[0].offsetTop ? 20 : 10;
-      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
+    cell.tabIndex = -1;
+    cell.onfocus = cell.onclick = () => select(index);
+    cell.onkeydown = e => {
+      const cols = cells[index - index % 10 + 5].offsetTop === cells[index - index % 10].offsetTop ? 10 : 5;
+      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
       if (!step) return;
       e.preventDefault();
       cells[index + step]?.focus();
@@ -563,9 +631,8 @@ function matrix(panel, { rounds, weights }) {
 }
 
 const exams = {
-  title: "Replay 40 guardian decisions",
-  intro:
-    "Sources A and B each supplied ten cases in round 3 and ten more in round 4. Change a weight to see which votes flip, or score your own model against the published answers.",
+  title: "Can we reproduce all 40 decisions?",
+  intro: "A match reproduces a recorded vote on a synthetic case. It does not predict accuracy on new payments.",
   limits:
     "Each source supplied five risky and five safe cases per round. The same operator controlled both accounts. The certificate covers a public linear model. It cannot establish that an external language model ran or that the synthetic labels reflect real risk.",
   evidence: `<p>The live check rebuilds both source commitments, checks the answer keys and model weights, then compares all 40 decisions with the certificate. It also checks three contract builds and the evidence behind a single vault vote.</p>${links(file("Exam archive", "audit-v6"), file("Trial records", "trial"), openPractice)}`,
@@ -595,33 +662,39 @@ const exams = {
   render(panel, data) {
     const { rounds, weights, vote, model } = data;
     const correct = rounds.reduce((n, r) => n + r.correct, 0);
-    const group = (r, source) =>
-      `<div data-round="0${r.id}${source}">${'<button type="button"></button>'.repeat(10)}</div>`;
-    panel.innerHTML =
-      split(
-        `
-      <div class="arc-title"><h3>Decision replay</h3><b class="arc-count"></b></div>
-      <div class="arc-matrix" role="group" aria-label="Compare decisions. Use the arrow keys to inspect cases.">
-        <span></span><span>Source A</span><span>Source B</span>
-        ${rounds.map((r) => `<b>0${r.id}</b>${group(r, "A")}${group(r, "B")}`).join("")}
+    const groups = rounds.flatMap(r => ["A", "B"].map(source => [r.id, source]));
+    panel.innerHTML = `
+      <div class="arc-title arc-tally" role="status"><strong class="arc-count"></strong><span class="arc-delta"></span></div>
+      <div class="arc-exam">
+        <div>
+          <div class="arc-title">
+            <div class="arc-legend"><span>STOP</span><span>ALLOW</span><span>Changed</span></div>
+            <select id="arc-group" aria-label="Filter cases by round and source">
+              <option value="all">All rounds</option>
+              ${groups.map(([id, source], i) => `<option value="${i}">Round ${id} · ${source}</option>`).join("")}
+            </select>
+          </div>
+          <div class="arc-matrix" role="group" aria-label="Round and source. Use the arrow keys to inspect cases.">
+            ${groups.map(([id, source]) => `<div><span>${id}${source}</span>${'<button type="button"></button>'.repeat(10)}</div>`).join("")}
+          </div>
+          <div class="arc-controls">
+            <div class="arc-range">
+              <label for="arc-weight">Over-limit weight <b></b></label>
+              <input type="range" id="arc-weight" min="0" max="6" value="${weights[0]}" step="1">
+            </div>
+            <button type="button" class="arc-reset">Reset weight</button>
+          </div>
+        </div>
+        <div class="arc-case" aria-live="polite"></div>
       </div>
-      <p class="arc-case" aria-live="polite"></p>
-      <div class="arc-range">
-        <label for="arc-weight">Over-limit weight <b></b></label>
-        <input type="range" id="arc-weight" min="0" max="6" value="${weights[0]}" step="1">
-        <div class="arc-scale"><span>0</span><span>6</span></div>
-      </div>
-      <p class="arc-delta" role="status"></p>
-      <p>Squares mean STOP, dots mean ALLOW and orange crosses mark changes. Select a case to inspect its score.</p>
-      <button type="button" class="arc-reset">Reset weight</button>`,
-        `
-      <h3>From model to vote</h3>
+      <p class="arc-note">Select a case to inspect its score. Changing the weight recalculates all 40 cases locally, including hidden groups. Original weight ${weights[0]}.</p>` +
+      detail("From model to vote", `
       ${fact("Fixed model", short(model))}
       ${fact("Exam score", correct + " / 40 correct")}
       ${fact("Guardian " + (vote.seat + 1), xlm(vote.amount) + " · STOP")}
       ${fact("Score / threshold", vote.score + " / " + vote.threshold)}
       <p>Five weights and a threshold were fixed before the exams. The model passed both rounds and the guardian was admitted. Request 4 used only the amount. One vote alone cannot stop payment.</p>
-      ${examLinks(data)}`,
+      ${examLinks(data)}`
       ) +
       detail(
         "Test your own model on these cases",
@@ -652,8 +725,12 @@ const claimNames = {
   AwaitingReview: "Awaiting review",
   MissingReports: "Missing reports",
 };
-const overdue = (c) => ["Notice", "Dispute", "Review"].includes(c.status) && c.observedAt >= c.until;
-const claimName = (c) => (overdue(c) ? "Awaiting closure" : (claimNames[c.status] ?? "Pending"));
+const hasDeadline = c => ["Notice", "Dispute", "Review"].includes(c.status) && c.until > 0;
+function claimName(c) {
+  if (hasDeadline(c) && c.observedAt >= c.until) return "Awaiting closure";
+  if (hasDeadline(c) && Date.now() >= c.until * 1000) return "Deadline passed · recheck status";
+  return claimNames[c.status] ?? "Pending";
+}
 const date = (seconds) =>
   new Date(seconds * 1000).toLocaleString("en-GB", {
     dateStyle: "medium",
@@ -661,48 +738,29 @@ const date = (seconds) =>
     timeZone: "UTC",
   }) + " UTC";
 
-function rewardCase(data) {
-  const limit = data.id === 2;
-  const prefix = limit ? "p5" : "p6";
-  const report = data.reports[0];
-  const extra = [];
-  if (data.award !== null)
-    extra.push(
-      `The net loss avoided was ${xlm(data.loss)}. The 3% reward comes to ${xlm(data.award)} after caps.`,
-    );
-  if (overdue(data)) extra.push("The deadline passed. Payout requires a final contract decision.");
-  else if (["Notice", "Dispute"].includes(data.status))
-    extra.push(
-      (data.status === "Notice" ? "Objections close" : "Dispute review ends") +
-        " on " +
-        date(data.until) +
-        ".",
-    );
-  if (data.status === "Final")
-    extra.push(`${data.shares.filter((x) => x.paid).length} of ${data.shares.length} shares paid.`);
-  return `
-    <div class="arc-title"><h3>${limit ? "02 · Over limit" : "03 · Duplicate"}</h3>
-      <span class="arc-tag">${escape(claimName(data))}</span></div>
-    <div class="arc-flow">
-      <div>Without guardians<b>${xlm(report.reference)}</b></div><span aria-hidden="true">→</span>
-      <div>Vault outflow<b>${xlm(report.held)}</b></div>
-    </div>
-    <p>${
-      limit
-        ? "The 0.08 XLM request exceeded the 0.05 XLM reference limit. The policy would have blocked it anyway."
-        : "Both reports projected a 0.04 XLM transfer without intervention."
-    } ${extra.join(" ")}</p>
-    ${links(
-      tx("Attempt", receipts[prefix + "settle"]),
-      tx("Report A", receipts[prefix + "attest0"]),
-      tx("Report B", receipts[prefix + "attest1"]),
-      file("Data", prefix + "audit"),
-    )}`;
+function rewardComparison(cases) {
+  const line = (title, value) =>
+    `<tr><th scope="row">${title}</th>${cases.map(c => `<td>${value(c)}</td>`).join("")}</tr>`;
+  const amount = n => xlm(n).replace(" XLM", "");
+  return `<table class="arc-ledger">
+    <thead><tr><th>Testnet XLM</th><th>Over limit</th><th>Duplicate</th></tr></thead>
+    <tbody>
+    ${line("Requested", c => amount(c.amount))}
+    ${line("Potential outflow", c => amount(c.reports[0].reference))}
+    ${line("Actual outflow", c => amount(c.reports[0].held))}
+    ${line("Avoided loss", c => c.loss !== null ? amount(c.loss) : c.status === "Ineligible" ? "0" : "Pending")}
+    </tbody></table>
+    <p class="arc-note">The over-limit hold earned no reward. The 0.05 XLM policy limit already blocked it. Only the duplicate would have gone through without the guardians.</p>`;
+}
+function rewardRecords(c) {
+  const prefix = c.id === 2 ? "p5" : "p6";
+  return tag((c.id === 2 ? "Over limit" : "Duplicate") + " · " + escape(claimName(c))) +
+    links(tx("Attempt", receipts[prefix + "settle"]), tx("Report A", receipts[prefix + "attest0"]),
+      tx("Report B", receipts[prefix + "attest1"]), file("Data", prefix + "audit"));
 }
 const rewards = {
-  title: "Which hold earns a 3% reward?",
-  intro:
-    "Three guardians voted to stop both requests. To qualify for a reward, they also had to show how much would have left the vault without their votes.",
+  title: "Which hold prevented a loss?",
+  intro: "Three guardians stopped both requests. Potential outflow shows what would have left the vault without their votes.",
   limits:
     "Two replay engines used the same snapshot. The spending limit is a simulated reference policy and the duplicate label was scripted. These are controlled Testnet cases, with a separate pool and an earlier set of guardians.",
   evidence: `<p>Subtract legitimate outflow, offsets and residual loss from the simulated loss, with a floor of zero. The reward is 3% of the remainder, capped at 0.003 XLM per incident and the available balance. Three approvals start a 72-hour objection period. A dispute pauses payment.</p>
@@ -744,20 +802,35 @@ const rewards = {
       message: ledger(cases[1].ledger) + " · Both report pairs and six guardian notes matched.",
     };
   },
-  render(panel, { cases }) {
+  render(panel, { cases, message }) {
     const c = cases[1];
-    const expanded = panel.querySelector("details")?.open;
+    const calculated = c.loss === null ? null : BigInt(c.loss) * 3n / 100n;
+    const expanded = [...panel.querySelectorAll("details")].map(d => d.open);
     const active = document.activeElement;
     const focusIndex = Array.from(panel.querySelectorAll("summary,a")).indexOf(active);
     panel.innerHTML =
-      split(...cases.map(rewardCase)) +
-      `<div class="arc-test">
-        ${tag("Reward pool · " + ledger(c.ledger) + " · " + date(c.observedAt))}
-        <div class="arc-balances">
-          <div>Available<b>${xlm(c.free)}</b></div><div>Reserved<b>${xlm(c.locked)}</b></div>
-          <div>Paid for 03<b>${xlm(c.paid)}</b></div>
+      rewardComparison(cases) +
+      `<div class="arc-test arc-reward">
+        <div>
+          <h3>Reward pool</h3>
+          <dl class="arc-balances">
+            <div><dt>Reserved</dt><dd>${xlm(c.locked)}</dd></div>
+            <div><dt>Paid</dt><dd>${xlm(c.paid)}</dd></div>
+          </dl>
+          <p class="arc-deadline">${escape(claimName(c))}${hasDeadline(c) ? " · Deadline " + date(c.until) : ""}
+          ${c.status === "Final" ? c.shares.filter(s => s.paid).length + " of " + c.shares.length + " shares paid." : ""}</p>
+          <p class="arc-origin">${message ? "Testnet verified" : "Archived balance"} · ${date(c.observedAt)}</p>
         </div>
-      </div>` +
+        <div>
+          <h3>Duplicate reward</h3>
+          ${c.award === null ? "<p>No award recorded.</p>" : `
+          <div class="arc-equation">${xlm(c.loss)} × 3% = ${xlm(calculated)}</div>
+          <p>The award is limited to ${xlm(c.ceiling)} per incident and the pool balance available at allocation.</p>
+          ${BigInt(c.award) < calculated ? fact("Capped reward", xlm(c.award)) : ""}`}
+          ${fact("Available in pool", xlm(c.free))}
+        </div>
+      </div>
+      <p class="arc-note">${ledger(c.ledger)} · Reserved covers the whole pool. Paid counts only shares collected for the duplicate.</p>` +
       detail(
         "Guardian shares for request 03",
         c.shares.length
@@ -772,8 +845,8 @@ const rewards = {
               )
               .join("")
           : "<p>No shares have been assigned.</p>",
-      );
-    if (expanded) panel.querySelector("details").open = true;
+      ) + detail("Attempts and reports", cases.map(rewardRecords).join(""));
+    panel.querySelectorAll("details").forEach((d, i) => d.open = !!expanded[i]);
     if (focusIndex >= 0) panel.querySelectorAll("summary,a")[focusIndex]?.focus({ preventScroll: true });
   },
 };
@@ -791,13 +864,13 @@ function mount(route, view) {
   section.className = "arc-view";
   section.setAttribute("aria-labelledby", "arc-title-" + route);
   section.innerHTML = `
-    <div class="arc-heading">
-      <h2 id="arc-title-${route}">${view.title}</h2>
+    <h2 id="arc-title-${route}">${view.title}</h2>
+    <p class="arc-intro">${view.intro}</p>
+    <div class="arc-body"></div>
+    <div class="arc-check">
+      <div class="arc-status" role="status"><strong></strong><span></span></div>
       <button type="button" class="arc-refresh">Check Testnet</button>
     </div>
-    <p class="arc-intro">${view.intro}</p>
-    <div class="arc-status" role="status"><strong></strong><span></span></div>
-    <div class="arc-body"></div>
     <div class="arc-limits">${tag("Scope &amp; limits")}<p>${view.limits}</p></div>
     ${detail(
       view === rewards ? "Calculation, objections and evidence" : "How the check works and source records",

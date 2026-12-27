@@ -6,7 +6,8 @@ export async function createPip(canvas) {
   atlas.src = new URL("./pip-angles.webp", import.meta.url);
   await atlas.decode();
   canvas.width = canvas.height = 320;
-  let angle = 4;
+  let angle = 4,
+    previous;
   return {
     draw(p) {
       const next = Math.max(0, Math.min(8, 4 + (p.yaw + p.turn) / 0.22));
@@ -23,10 +24,15 @@ export async function createPip(canvas) {
                 : p.pitch < -0.14
                   ? 5
                   : 0;
+      // The atlas is discrete. Skip identical projected poses between angle changes.
+      const roll = Math.round((0.62 * p.bank + 0.5 * p.tilt + (angle - 4) * 0.015) * 500);
+      const frame = (row * 9 + angle) * 10000 + roll;
+      if (previous === frame) return;
+      previous = frame;
       g.clearRect(0, 0, 320, 320);
       g.save();
       g.translate(160, 160);
-      g.rotate(0.62 * p.bank + 0.5 * p.tilt + (angle - 4) * 0.015);
+      g.rotate(roll / 500);
       g.drawImage(atlas, 256 * angle, 256 * row, 256, 256, -156, -156, 312, 312);
       g.restore();
     },

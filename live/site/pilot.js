@@ -32,9 +32,9 @@ export class Pilot {
     this.nextLook = 3.8;
     this.blinkAt = random(2.3, 5.2);
     this.duration = 0.153;
-    this.focusAt = this.contact = this.reaction = this.woke = this.moved = this.scrollAt = -100;
+    this.focusAt = this.contact = this.reaction = this.woke = this.moved = -100;
     this.glance = [0, 0];
-    this.history = [];
+    this.readingSlip = false;
     this.expression = "idle";
   }
   engage() {
@@ -62,7 +62,20 @@ export class Pilot {
   aim(to, still = false) {
     if (!to) return;
     const { x, y, size } = to;
-    if (!this.to || still) {
+    if (to.entry && !still) {
+      const { entry } = to;
+      const distance = Math.hypot(entry.x - x, entry.y - y);
+      this.travel = { ...entry, duration: clamp(0.26 + distance / 1850, 0.26, 0.56) };
+      this.wait = entry.fade ? 0 : 0.075;
+      this.run = this.clock + this.wait;
+      this.moved = this.clock;
+      this.dir = Math.sign(x - entry.x);
+      this.changeDepth = false;
+      this.arc = 0;
+      this.span = x - entry.x;
+      this.startX = entry.x;
+    } else if (!this.to || still) {
+      this.travel = null;
       this.X = axis(x);
       this.Y = axis(y);
       this.S = axis(size);
@@ -92,25 +105,43 @@ export class Pilot {
     }
     this.to = to;
   }
+  // Attention has its own timeline. A new invoice supersedes any unfinished gesture.
+  resetAttention() {
+    this.mood = this.key = this.cursor = this.over = undefined;
+    this.contact = this.reaction = this.focusAt = this.woke = -100;
+    this.nextLook = this.clock + random(4, 7);
+    this.last = this.clock;
+  }
   glanceAtRest() {
     const t = this.clock;
-    if (t < this.nextLook) return;
-    const quiet = t - this.last > 24;
-    const actions = quiet ? ["still", "low", "front"] : ["still", "read", "front", "ear", "low", "edge"];
-    const options = actions.filter((a) => !this.history.includes(a));
-    const action = options[Math.floor(Math.random() * options.length)] || "still";
-    this.history = [action, this.history[0]];
+    if (t < this.nextLook || t - this.last > 20 || t - this.reaction < 2.6) return;
     this.focusAt = t;
-    this.nextLook = t + random(quiet ? 7 : 3.2, quiet ? 15 : 8.5);
-    const s = this.to.inward;
-    this.glance = {
-      still: [0, 0],
-      front: [0, 0],
-      low: [s * 0.24, 0.46],
-      edge: [-s * 0.47, -0.25],
-      ear: [s * 0.5, -0.38],
-      read: [s * 0.58, 0.36],
-    }[action];
+    this.nextLook = t + random(5.4, 10.8);
+    this.readingSlip = !this.readingSlip;
+    this.glance = this.readingSlip ? [this.to.inward * 0.64, 0.27] : [0, 0];
+  }
+  restFor() {
+    const t = this.clock;
+    if (this.state === "sleep" && this.p.blink > 0.999) return Infinity;
+    if (
+      this.travel ||
+      (this.cursor && t - this.cursor.time < 4.4) ||
+      t < 3.3 ||
+      t - this.contact < 2.2 ||
+      t - this.reaction < 2.9 ||
+      t - this.moved < 2.1 ||
+      t - this.focusAt < 3.1 ||
+      t - this.last < 1.2 ||
+      Math.abs(this.springs.scrollFollow?.value || 0) > 0.001 ||
+      this.p.blink > 0
+    )
+      return 0;
+    const quiet = t - this.last;
+    const rest = this.to.mobile ? 12 : 22;
+    if (!this.to.reading && quiet > rest && quiet < rest + 1.1) return 0;
+    const nextLook = this.to.name === "vault" && quiet < rest && t < this.nextLook ? this.nextLook : Infinity;
+    const change = this.to.reading ? Infinity : this.last + (quiet < rest ? rest : 55);
+    return Math.min(this.blinkAt, nextLook, change) - t - 0.025;
   }
   step(h, still = false) {
     this.clock += h;
@@ -127,9 +158,29 @@ export class Pilot {
     if (near) this.over ??= t;
     else this.over = undefined;
     const hover = near && t - this.over > 0.54 && t - this.over < 3.6;
-    const rest = quiet > 29,
-      sleep = quiet > 55,
+    const rest = to.reading || quiet > (to.mobile ? 12 : 22),
+      sleep = !to.reading && quiet > 55,
       wake = t - this.woke;
+    // A single progress parameter keeps the silhouette on the collision-tested path.
+    const travel = this.travel;
+    this.opacity = 1;
+    if (travel) {
+      const u = clamp((t - this.run) / travel.duration);
+      const progress = u * u * (3 - 2 * u);
+      const speed = (6 * u * (1 - u)) / travel.duration;
+      for (const [axis, key] of [
+        [X, "x"],
+        [Y, "y"],
+        [S, "size"],
+      ]) {
+        const delta = to[key] - travel[key];
+        axis.value = travel[key] + delta * progress;
+        axis.v = speed * delta;
+        axis.a = 0;
+      }
+      if (travel.fade) this.opacity = clamp(u * 2.1);
+      if (u === 1) this.travel = null;
+    }
     const dx = to.x - X.value,
       dy = to.y - Y.value,
       d = Math.hypot(dx, dy);
@@ -137,9 +188,9 @@ export class Pilot {
     const charge = preparing ? bump(t - this.moved, this.wait * 1.22) : 0;
     const cap = to.size < 75 ? 456 : 895;
     const speed = Math.hypot(X.v, Y.v);
-    const flying = speed > 42 || d > 18;
+    const flying = !!travel || speed > 42 || d > 18;
     const moving = flying || speed > 3 || d > 1;
-    if (!still) {
+    if (!still && !travel) {
       if (!preparing) {
         steer(X, to.x, cap, h);
         steer(Y, to.y, Math.min(935, cap), h);
@@ -177,32 +228,41 @@ export class Pilot {
                 : hover
                   ? "curious"
                   : "observe";
-    if (!moving && !sleep && !still) this.glanceAtRest();
-    const recent = this.cursor && t - this.cursor.time < 2.4;
+    if (!moving && !rest && !still && to.name === "vault") this.glanceAtRest();
     if (!flying && this.shown == null) this.shown = t;
     const beat = t - (this.shown ?? t);
-    const held = beat < 1.54 && ["held", "error"].includes(this.mood);
-    const approved = beat < 1.01 && ["approved", "success"].includes(this.mood);
-    const think = age < 1.6 && this.mood === "thinking";
-    let gx = to.inward * (to.name === "vault" ? 0.71 : 0.48),
+    const home = to.name === "vault";
+    const active = !rest && !still && !flying && age < 3;
+    const inspecting = active && beat < (to.compare ? 0.76 : 0.36) && (home || to.invoice);
+    const held = active && beat < 1.72 && ["held", "error"].includes(this.mood);
+    const approved = active && beat < 1.12 && ["approved", "success"].includes(this.mood);
+    const think = active && age < 1.6 && this.mood === "thinking";
+    const curiosity = active && home && beat < 0.32;
+    const greeting = home && t < 0.55 && age > 3;
+    let gx = to.inward * (home ? 0.54 : 0.31),
       gy = 0.055;
-    const curiosity = this.history[0] === "ear" && t - this.focusAt < 1.32;
-    if (t - this.focusAt < 1.76 && !rest) [gx, gy] = this.glance;
-    if (recent && !sleep) {
-      gx = Math.tanh((this.cursor.x - X.value) / (S.value * 0.95 + 60));
-      gy = Math.tanh((this.cursor.y - Y.value - (this.scrollOffset || 0)) / (S.value * 0.99 + 60));
-    }
-    if (((beat < 1.48 && age < 4) || (to.name === "reading" && !rest)) && to.focus) {
+    if (greeting) gx = 0;
+    else if (t - this.focusAt < 1.42 && !rest && age > 2.5) [gx, gy] = this.glance;
+    else if (!rest && ((active && beat < 1.85) || (home && age > 3 && t < 2.5))) {
       const aim =
-        held && to.compare?.[0] && to.compare[1]
-          ? to.compare[beat > 0.61 ? 1 : 0]
-          : beat > 0.34 && to.next
+        to.compare && beat < 1.55
+          ? to.compare[beat < 0.44 ? 0 : 1]
+          : beat > 0.38 && to.next
             ? to.next
             : to.focus;
-      gx = Math.tanh((aim.x - X.value) / 145);
-      gy = Math.tanh((aim.y - Y.value) / 148);
+      if (aim) {
+        const dx = aim.x - X.value,
+          dy = aim.y - Y.value;
+        const distance = Math.max(95, Math.hypot(dx, dy));
+        gx = clamp((dx / distance) * 1.25, -0.91, 0.91);
+        gy = clamp(dy / distance, -0.66, 0.8);
+        if (to.compare && beat < 1.55) {
+          // Small vertical accents keep a threshold crossing legible even at mast size.
+          gy += (beat < 0.44 ? -1 : 1) * (to.invoice === 2 ? 0.19 : 0.07);
+        }
+      }
     }
-    if (social < 1.45 || hover || wake < 0.65) {
+    if (social < 1.45 || (hover && !active) || wake < 0.65) {
       gx = 0;
       gy = 0;
     }
@@ -214,7 +274,7 @@ export class Pilot {
       gx = clamp((dx / Math.max(55, d)) * 1.32, -1, 1);
       gy = clamp(dy / Math.max(60, d), -0.82, 0.82);
       // Break the held profile with a glance down at the approaching berth.
-      if (to.lane && Math.abs(this.span) > 180) {
+      if (!travel && to.lane && Math.abs(this.span) > 180) {
         gy += 0.28 * bump(along - 0.32, 0.61);
         gx *= 1 - 0.49 * clamp((along - 0.68) / 0.32);
       }
@@ -234,17 +294,21 @@ export class Pilot {
       vertical = springTo("vertical", gy, 48, 0.94);
     const see = springTo("see", eyes, 17),
       follow = springTo("follow", see, 11, 0.79);
-    const attention = !still && (hover || social < 1.25 || curiosity || think);
-    const smile = approved && !flying && !still && !sleep && social > 1.45;
-    const nod = smile ? 0.173 * bump(beat - 0.1, 0.52) : 0.19 * bump(social - 0.075, 0.49);
-    const alert = held && social > 1.45 && !flying && !still;
+    const attention = !still && !rest && (hover || social < 1.25 || curiosity || think || inspecting);
+    const approach = home && held ? bump(beat - 0.12, 1.45) : 0;
+    const delay = to.invoice ? (to.compare ? 0.76 : 0.36) : home ? 0.45 : 0;
+    const reacting = beat >= delay && beat < delay + 0.22 && (held || approved);
+    const smile = approved && beat >= delay && social > 1.45;
+    const nod = smile ? 0.15 * bump(beat - delay, 0.49) : 0.19 * bump(social - 0.075, 0.49);
+    const alert = held && beat >= delay && social > 1.45;
     if (!still && t > this.blinkAt + this.duration) {
       const twice = !this.double && !rest && Math.random() < 0.135;
       this.double = twice;
       this.blinkAt = t + (twice ? 0.11 : random(2.8, 7.55));
       this.duration = twice ? 0.13 : random(0.13, 0.215);
     }
-    if ((flying || smile) && this.blinkAt > t && this.blinkAt < t + 0.2) this.blinkAt = t + 0.43;
+    if ((flying || smile || inspecting) && this.blinkAt > t && this.blinkAt < t + 0.2)
+      this.blinkAt = t + 0.43;
     const shut = clamp((t - this.blinkAt) / this.duration);
     const blink = shut < 0.38 ? shut / 0.38 : 1 - (shut - 0.38) / 0.62;
     const wave = this.wave && !still ? bump(social - 0.08, 0.88) : 0;
@@ -259,11 +323,15 @@ export class Pilot {
       17,
       0.7,
     );
-    p.lean = springTo("lean", 0.14 * run + (0.08 * Y.v) / cap - 0.06, 11, 0.69);
+    p.lean = springTo("lean", 0.09 * approach + 0.14 * run + (0.08 * Y.v) / cap - 0.06, 11, 0.69);
     p.bank = springTo("bank", drive * 0.29 + force * 0.185 - 0.092 * this.dir * charge, 13, 0.69);
     p.tilt = springTo(
       "tilt",
-      -side * attentionTilt - 0.14 * see - 0.32 * p.bank + (sleep ? side * 0.12 : 0),
+      -side * attentionTilt +
+        (alert && to.invoice === 3 ? 0.16 : 0) -
+        0.14 * see -
+        0.32 * p.bank +
+        (sleep ? side * 0.12 : 0),
       14,
       0.76,
     );
@@ -276,7 +344,13 @@ export class Pilot {
     );
     p.drag = springTo("drag", -0.21 * drive - 0.21 * force, 8.8, 0.61);
     p.wave = springTo("wave", wave * 1.53 + 0.2 * bump(social - 0.32, 0.28), 19, 0.75);
-    p.reach = springTo("reach", wave * 0.22 + (think ? 0.36 : 0) + (alert ? 0.16 : 0), 13, 0.73);
+    p.reach = springTo(
+      "reach",
+      wave * 0.22 + approach * 0.23 + (think ? 0.24 : 0) + (alert ? 0.16 : 0),
+      13,
+      0.73,
+    );
+    p.wrist = springTo("wrist", 0.19 * p.wave - 0.36 * p.reach - 0.23 * p.drag, 10, 0.68);
     p.blink = still ? 0 : clamp(Math.max(blink, springTo("sleep", sleep ? 1 : 0, 10, 1)));
     p.smile = clamp(springTo("happy", +smile, 19));
     p.alert = clamp(springTo("alarm", +alert, 17));
@@ -299,19 +373,44 @@ export class Pilot {
               : attention
                 ? "thinking"
                 : "idle";
-    const float =
-      still || moving || rest ? 0 : bump(t - this.focusAt, 2.3) * (this.history[0] === "still" ? 0 : 1);
-    this.x = X.value + springTo("prep", -(this.dir || 0) * charge * 4 + side * float * 1.8, 27);
+    // Keep the acting intent separate from the physical flight phase.
+    this.behavior = still
+      ? "Idle"
+      : moving
+        ? "Transitioning"
+        : rest
+          ? "Resting"
+          : think
+            ? "Thinking"
+            : reacting
+              ? "Reacting"
+              : approach > 0.5
+                ? "Approaching"
+                : alert
+                  ? "Concerned"
+                  : smile
+                    ? "Satisfied"
+                    : curiosity || hover || social < 1.45
+                      ? "Curious"
+                      : inspecting
+                        ? "Inspecting"
+                        : active || greeting || t - this.focusAt < 1.42
+                          ? "Observing"
+                          : "Idle";
+    const float = still || moving || rest || age < 3 ? 0 : bump(t - this.focusAt, 2.3);
+    this.x =
+      X.value +
+      springTo("prep", -(this.dir || 0) * charge * 4 + side * (float * 1.5 + approach * (to.reach ?? 0)), 27);
     this.y =
       Y.value +
       springTo(
         "lift",
         charge * 4 -
           lift -
-          (smile ? bump(beat, 0.62) * 4 : 0) -
+          (greeting && !still ? bump(t, 0.55) * 2 : 0) -
           float * 2.7 +
-          (sleep ? 4 : 0) -
-          bump(wake, 0.74) * 5,
+          (sleep && !still ? 2 : 0) -
+          (still ? 0 : bump(wake, 0.74) * 2),
         21,
         0.76,
       );

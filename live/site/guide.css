@@ -1,0 +1,410 @@
+/* The guide fits the space left by the workspace navigation. */
+.gd {
+  container: guide / inline-size;
+  --gd-body: #c7c9ce;
+  --gd-link: #ff9968;
+  overflow-wrap: anywhere;
+}
+.gd .gd-text {
+  max-width: 680px;
+  min-width: 0;
+}
+.gd .gd-text section + section {
+  margin-top: 40px;
+}
+.gd h2 {
+  font-size: 23px;
+  font-weight: 550;
+  margin-bottom: 12px;
+}
+.gd h2,
+.gd h3 {
+  scroll-margin-top: 16px;
+}
+.gd p {
+  line-height: 1.65;
+  color: var(--gd-body);
+}
+.gd p + p,
+.gd .primary,
+.gd table,
+.gd table + p {
+  margin-top: 16px;
+}
+.gd .primary {
+  min-height: 44px;
+  padding-inline: 18px;
+}
+.gd p a {
+  color: var(--ink);
+  text-decoration-color: #81848a;
+}
+.gd a:not(.primary):hover {
+  color: var(--gd-link);
+  text-decoration-color: currentColor;
+}
+.gd p code {
+  color: #e5e6ea;
+  font-size: 0.91em;
+}
+.gd p strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.gd .gd-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+.gd .gd-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.gd samp {
+  display: block;
+  font: 14px/1.7 var(--mono);
+  padding-left: 16px;
+  border-left: 2px solid var(--good);
+  margin-bottom: 16px;
+}
+.gd details {
+  margin-top: 16px;
+  border: 0;
+  padding: 0;
+}
+.gd details + p {
+  margin-top: 16px;
+}
+.gd summary {
+  justify-content: flex-start;
+  gap: 12px;
+  width: fit-content;
+  min-height: 40px;
+  padding: 4px 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+.gd summary::after {
+  font-size: 16px;
+}
+.gd details p {
+  font-size: 15px;
+}
+.gd th,
+.gd td {
+  padding: 12px 12px 12px 0;
+  font-size: 15px;
+}
+.gd td:nth-child(2) {
+  font: 14px var(--mono);
+}
+.gd td a {
+  padding: 8px 12px 8px 0;
+  text-decoration-color: var(--accent);
+}
+.gd .gd-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 14px;
+}
+.gd .gd-next a {
+  color: var(--gd-link);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 11px 0;
+}
+.gd .gd-next a:hover {
+  text-decoration: underline;
+}
+.gd .gd-toc {
+  display: none;
+}
+@container guide (min-width: 816px) {
+  .gd-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 176px;
+    column-gap: 56px;
+  }
+  .gd .gd-text {
+    grid-area: 1 / 1;
+  }
+  .gd .gd-toc {
+    grid-area: 1 / 2;
+    display: grid;
+    gap: 2px;
+    align-self: start;
+    position: sticky;
+    top: 32px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .gd-toc strong {
+    font-weight: 530;
+    margin: 4px 0 10px;
+  }
+  .gd-toc a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 7px;
+  }
+  .gd-toc [aria-current] {
+    color: var(--ink);
+  }
+}
+
+/* Copy controls stay visible when long commands or XDR values scroll. */
+.gd .gd-source {
+  background: var(--white);
+  border-radius: 8px;
+  margin: 18px 0;
+  min-width: 0;
+}
+.gd .gd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 1px 8px 1px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.gd .gd-bar button {
+  background: transparent;
+  color: var(--gd-body);
+  padding: 6px 10px;
+  min-height: 40px;
+  border: 0;
+  font-weight: 480;
+  font-size: 14px;
+  gap: 7px;
+}
+.gd .gd-bar button:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+.gd .gd-bar svg {
+  flex: none;
+}
+.gd .gd-source pre {
+  padding: 16px 20px 18px;
+  white-space: pre;
+  overflow: auto;
+  overflow-wrap: normal;
+  background: transparent;
+  color: #e0e2e6;
+  font: 14px/1.8 var(--mono);
+  scrollbar-color: #686d76 transparent;
+  tab-size: 2;
+}
+.gd pre code {
+  font: inherit;
+  overflow-wrap: normal;
+}
+/* Wrap the guide visually while keeping copied commands and JSON intact. */
+.gd .gd-text .gd-source pre,
+.gd .gd-text .gd-source pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gd .gd-key {
+  color: #accaf4;
+}
+.gd .gd-string {
+  color: #9fd9c2;
+}
+.gd .gd-literal {
+  color: #e1bafa;
+}
+.gd .gd-replace {
+  color: #ffab7a;
+}
+.gd .gd-langs {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gd .gd-langs button {
+  padding: 10px 0;
+  min-height: 44px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.gd .gd-langs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.gd .gd-langs button:hover {
+  color: var(--ink);
+}
+
+/* Evidence index */
+.gd .gd-search,
+.gd .gd-meta,
+.gd .gd-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gd .gd-search {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gd .gd-search input[type="search"] {
+  width: min(100%, 420px);
+  min-height: 44px;
+  border-color: #696c74;
+}
+.gd .gd-search input::placeholder {
+  color: var(--muted);
+}
+.gd .gd-search span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.gd .gd-empty {
+  margin-block: 24px;
+}
+.gd .gd-library section {
+  margin-top: 36px;
+}
+.gd .gd-library h2 {
+  font-size: 20px;
+}
+.gd .gd-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+.gd .gd-info h3 {
+  font-size: 17px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.gd .gd-info p {
+  font-size: 15px;
+  margin-block: 6px;
+}
+.gd .gd-meta {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gd .gd-meta code {
+  font-size: 13px;
+}
+.gd .gd-actions {
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.gd .gd-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.gd .gd-actions a:first-child {
+  color: var(--gd-link);
+}
+.gd .gd-actions a:hover {
+  text-decoration: underline;
+}
+.gd .gd-preview {
+  grid-column: 1/-1;
+  min-width: 0;
+  margin-top: 16px;
+}
+.gd .gd-preview .gd-source {
+  margin: 0;
+}
+.gd .gd-preview pre {
+  max-height: min(420px, 52dvh);
+}
+.gd .gd-preview [role="alert"] {
+  color: var(--error);
+  margin-bottom: 12px;
+}
+.gd .gd-library .gd-next {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@container guide (max-width: 640px) {
+  .gd .gd-file {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0 8px;
+  }
+  .gd .gd-preview {
+    margin: 2px 0 12px;
+  }
+  .gd .gd-info p {
+    line-height: 1.5;
+  }
+  .gd .gd-text section + section {
+    margin-top: 30px;
+  }
+  .gd .gd-source pre {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .gd .gd-bar {
+    padding-left: 14px;
+  }
+  .gd .gd-search input[type="search"] {
+    flex: 1 1 275px;
+    font-size: 16px;
+  }
+  .gd h2 {
+    font-size: 21px;
+  }
+  .gd p {
+    font-size: 15.5px;
+  }
+  .gd .gd-next {
+    gap: 0 18px;
+  }
+  .gd td,
+  .gd th {
+    font-size: 14px;
+    padding-right: 8px;
+  }
+}
+@container guide (max-width: 340px) {
+  .gd .gd-bar {
+    padding-inline: 10px 4px;
+    font-size: 13px;
+  }
+  .gd .gd-bar button {
+    padding-inline: 6px;
+  }
+  .gd .gd-search input[type="search"]::placeholder {
+    font-size: 14px;
+  }
+}
+.gd :is(h2, h3)[tabindex]:focus-visible {
+  outline: none;
+  position: relative;
+}
+.gd :is(h2, h3)[tabindex]:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -10px;
+  border-left: 2px solid var(--accent);
+}
+.gd .gd-toc [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+}
