@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "model": "b136a2edb8b639edf8b64e965226345ee3f629e1879828919adc017eda99f698",
+  "account": "GBWSCYTIYXOCUNUOVJFQ3K366YCOGOBMYAEGVZKV4HSBT2Y4QBUGF5FH",
+  "seal": {
+    "account": "GBWSCYTIYXOCUNUOVJFQ3K366YCOGOBMYAEGVZKV4HSBT2Y4QBUGF5FH",
+    "hash": "c7352d02d6122119f7ee1d6cc6af1457c9be711aac535f7504d4951852f253ba",
+    "ledger": 6463625,
+    "receipt": null,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/c7352d02d6122119f7ee1d6cc6af1457c9be711aac535f7504d4951852f253ba",
+    "digest": "daaed1b7c6c55d6f2a44af30f3ff385347decce29275ada47bbcddc38cb6c4df"
+  },
+  "open": {
+    "account": "GBWSCYTIYXOCUNUOVJFQ3K366YCOGOBMYAEGVZKV4HSBT2Y4QBUGF5FH",
+    "hash": "56c40b4795c63dd137df74e1b71dbc83fac5d6a0a8a6d641ecb5e687509d87d4",
+    "ledger": 6463637,
+    "receipt": {
+      "digest": "daaed1b7c6c55d6f2a44af30f3ff385347decce29275ada47bbcddc38cb6c4df",
+      "mask": 670044,
+      "model": "b136a2edb8b639edf8b64e965226345ee3f629e1879828919adc017eda99f698",
+      "passed": true,
+      "tn": 9,
+      "tp": 9
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/56c40b4795c63dd137df74e1b71dbc83fac5d6a0a8a6d641ecb5e687509d87d4"
+  }
+}

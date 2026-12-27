@@ -1,0 +1,12 @@
+[package]
+name = "immune-shadow"
+version = "0.4.0"
+edition = "2021"
+publish = false
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+soroban-sdk = "=26.1.0"
+[dev-dependencies]
+immune-pilot = { path = ".." }
+soroban-sdk = { version = "=26.1.0", features = ["testutils"] }

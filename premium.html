@@ -1,0 +1,52 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMMUNE · Prim incelemesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#122e35;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}main{max-width:1040px;padding:22px;margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #b8c7c2;padding-bottom:16px}header strong{letter-spacing:3px;font-size:20px}header strong:before{content:"◈";color:#008362;margin-right:7px}a{color:#09614f}small,footer{font-size:13px}h1{font-size:clamp(32px,4.5vw,52px);letter-spacing:-.05em;margin:30px 0 12px;line-height:1.1}p{margin:0 0 18px}nav{justify-content:flex-start}button{font:600 14px system-ui;padding:11px 15px;border-radius:7px;border:1px solid #bccbc4;background:#fff;color:#123840;cursor:pointer}button:hover{outline:2px solid #47ab9a}button[aria-pressed=true]{background:#11343d;color:#fff}article{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}section{background:#fff;border:1px solid #d8dfda;padding:24px;border-radius:14px}section+section{color:white;background:#103841;display:flex;flex-direction:column}h2{margin:0 0 12px;letter-spacing:-.03em;font-size:21px}.line{border-top:1px solid #dee4df;padding:10px 0}.line:last-of-type{font-size:18px;color:#08644c;font-weight:700}#amount{font-size:48px;font-weight:730;color:#82edc2;letter-spacing:-.03em}#phase{margin:12px 0;font-weight:bold}#actions{margin-top:auto}#actions button:first-child{background:#9aefd1;border-color:transparent}#details{margin:0 0 22px;color:#e0eeee}footer{color:#435e61}footer a{display:inline-block;margin:5px 12px 0 0}#why{margin-top:14px;color:#465b60} @media(max-width:740px){article{grid-template-columns:1fr}main{padding:14px}section{padding:17px}button{padding:9px;font-size:13px}.line{font-size:14px}header{gap:4px}}
+</style><main>
+<header><strong>IMMUNE</strong><a href="demo.html">Deney kayıtları</a><small>STELLAR &nbsp; / &nbsp; Çevrimdışı simülasyon</small><a href="guardians.html">Kasa oylaması ↗</a></header>
+<h1>Bu müdahale prim hak ediyor mu?</h1>
+<p>İki raporun uyuştuğu ve risk etiketinin verildiği örnekte 300.000 birimlik ödemeyi üç koruyucu durdurdu. Kasa bakiyesi 1.000.000 test birimi. Dosyanın sonucunu sen belirle.</p>
+<nav id="scenarios"></nav><article>
+<section><h2>01 &nbsp; Kayıp hesabı</h2>
+<div class="line">Durdurulan emir<b>300.000</b></div><div class="line">Meşru ödeme<b>−50.000</b></div><div class="line">Geri alınabilecek tutar<b>−30.000</b></div><div class="line">Olayda kalan zarar<b>−20.000</b></div><div class="line">Aday net tutar<b>200.000</b></div>
+<p id="why"></p><small id="limits"></small></section>
+<section aria-live="polite"><h2>02 &nbsp; Prim kararı</h2><small id="label"></small><div id="amount"></div><small id="funds"></small><div id="phase"></div><p id="details"></p><nav id="actions"></nav></section>
+</article>
+<footer>Tarayıcı bu örnekte imzaları, kurul kararlarını ve süreleri canlandırır. Sözleşme testleri ayrı çalışır. Ekrandaki tutarlar test birimidir. <br><a href="test.log">37 testin sonuçları</a><a href="RESEARCH.md">Araştırma ve kanıt şartları</a><a href="rewards/src/lib.rs">Soroban kaynak kodu</a></footer>
+</main><script>
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('tr-TR'),keys=['Örnek dosya','Bağlantılı alıcı','Mükerrer olay','Eksik rezerv','Yetersiz kanıt']
+let k,s,approval
+function reset(i){k=i;approval=0;s=k===2?'duplicate':'review';render()}
+function button(place,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;el(place).append(b);return b}
+keys.forEach((x,i)=>button('scenarios',x,()=>reset(i)))
+function render(){
+const budget=k===3?2500:10000,award=Math.min(6000,budget),locked=['notice','appeal','upheld','final'].includes(s)?award:0,paid=s==='paid'?award:0
+Array.from(el('scenarios').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+el('why').textContent=['İki raportör aynı kanıt paketini sundu. Beş inceleyici, ödemenin diğer kontrollerden geçip geçmeyeceğini değerlendiriyor.','Örnekte alıcı koruyucuyla aynı kişi tarafından yönetiliyor. Adresler farklı olduğu için bu ilişkiyi kurulun belgelemesi gerekiyor.','Aynı olay kimliği daha önce kaydedildi. Sözleşme yeni başvuruyu reddediyor.','Prim hesabı 6.000 veriyor. Rezervde yalnızca 2.500 serbest birim var.','Kasa kaydı var. Önceki onaylar ve bağımsız yürütme kaydı eksik.'][k]
+el('limits').textContent='Oran %3 · Olay tavanı 7.500 · Başlangıç rezervi '+fmt(budget)
+el('label').textContent=paid?'Ödenen prim':locked?'Ayrılan prim':'Ödenen prim'
+el('funds').textContent='Serbest rezerv '+fmt(budget-locked-paid)+'  ·  Kasadan çıkan 0'
+el('amount').textContent=fmt(locked+paid)
+el('actions').replaceChildren()
+function step(text,state){button('actions',text,()=>{s=state;render()})}
+let [p,d]=({
+review:['İnceleme · '+approval+'/5 onay','Üç onay gerekir. Prim alamayan ayrı kurul her oy için kendi raporunu imzalar.'],
+duplicate:['Kayıt reddedildi','Aynı olay için ikinci kez ödeme yapılamaz.'],
+notice:['72 saatlik itiraz süresi','Prim rezervde bekliyor. Bu sürede imzalı karşı kanıt sunulabilir.'],
+appeal:['İtiraz · 7 günlük inceleme','Ayrı üç kişilik kurul inceler. İki üye ilk kararı desteklemezse prim iptal olur.'],
+upheld:['İlk karar korundu · 2/3','Süre tamamlanana dek ödeme yapılamaz.'],
+denied:['Prim reddedildi','Ödeme yok. Ayrılan tutar serbest bırakıldı. Asıl transfer kapalı kaldı.'],
+final:['Kesinleşti','Ödeme yalnızca kayıtlı üç koruyucunun sabit adreslerine yapılabilir.'],
+paid:['Ödeme tamamlandı','Koruyucu 1, 2 ve 4 sırasıyla '+[0,1,2].map(i=>fmt(Math.floor(award/3)+(i<award%3))).join(' / ')+' birim aldı. Kurulların payı sıfır.']
+})[s];el('phase').textContent=p;el('details').textContent=d
+if(s==='review'){
+if(k===1)step('Bağı doğrula · 3 ret','denied')
+else if(k===4)step('7 gün · Yeterli oy yok','denied')
+else {button('actions','Sonraki onay',()=>{if(++approval===3)s='notice';render()});step('3 ret','denied')}
+}else if(s==='notice'){step('72 saat sonra kapat','final');step('İtiraz et','appeal')}
+else if(s==='appeal'){step('2 üye reddetti','denied');step('2 üye onayladı','upheld');step('7 gün · Yanıt yok','denied')}
+else if(s==='upheld')step('Süre sonunda kapat','final')
+else if(s==='final')step('3 payı öde','paid')
+button('actions','Sıfırla',()=>reset(k))
+}reset(0)
+</script></html>

@@ -1,0 +1,656 @@
+{
+  "0": {
+    "0": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "50ccf5b96ca008c01d3d582244fe3fc561ea2233568f3b5fd426c41d2c9831b7",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464791,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "eaf97d3578124554e29205b4cc72813a796ba678750e8b2d7ab57766766293405d7b5e9bb1e2cac6ddd65e2aae2df32f52d019f3d4a39ad82b0885915689bd05",
+        "seat": 0
+      },
+      {
+        "index": 1,
+        "record": {
+          "subject": "50ccf5b96ca008c01d3d582244fe3fc561ea2233568f3b5fd426c41d2c9831b7",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464791,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "ab0d8bfe78fee6c9cde19dc2ade02945b6cc8d8229a4ef93dffa761f73bfa2d519f68d0e7b78cdee2c693e67c2c50460ca6bc86e2514d0b91e9bcd62022fb60e",
+        "seat": 0
+      }
+    ],
+    "1": [
+      {
+        "index": 1,
+        "record": {
+          "subject": "35bdebca0fc40c485b24da29e5edfb1e7cbcdbe2e53f41104f32ef6e8dca8523",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464792,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "031644db95caa75908b236b62dbf7179eb7d2f80d6168b465dc952c330ec02c7ba8307356c80b8467ab705ecdc93f17e70d1002c2b0cded68de64c3d5ae89403",
+        "seat": 1
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "35bdebca0fc40c485b24da29e5edfb1e7cbcdbe2e53f41104f32ef6e8dca8523",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464791,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "881b03a4ddd131a195aedb141d4afa28919fd7ac802bcd90eeae02007efb168ad5120055d52dfd79d609f2120b5d6cc9950669c783712f197207c6b31c19620b",
+        "seat": 1
+      }
+    ],
+    "3": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "a1e66763b394e2e10bf73c5d5e5c041ecb8efa23e98414cad5c327dced0a8139",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464792,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "d8f3eceb3b9a838fe865b881ebabaa342fb6341cebb6bf107b9ef0958604a2e7c78ca7e269392f8dcd8463d3aea09a1459d52f65334488a0a783f01408fdaf06",
+        "seat": 3
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "a1e66763b394e2e10bf73c5d5e5c041ecb8efa23e98414cad5c327dced0a8139",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": false,
+          "ledger": 6464792,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "4cc498116c73a1a6c1ade6715d4b45843ebed5a477a2486c2630a9ec7223c489",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "ff040275fafeb83cdb5eec7cc1090d3e8885462b4d686ecc43e6c68e6e0ec556e10bc6012cec15b851d0881c64a8e49f257b1b18a8bcdea3025c816632a1ad07",
+        "seat": 3
+      }
+    ]
+  },
+  "1": {
+    "0": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "117088bbdd8145504360d3a1fa7fd4cb2f43cd9ed236b001577913bee0999f59",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "ad46d6e52fc0ae1d3b63441e81d08133d20969035511fe78182e0c0062e17de70f2c423decc2e18b0d8143d87069ffbf318c2f3dc8c22af5ba608b5bc00a3600",
+        "seat": 0
+      },
+      {
+        "index": 1,
+        "record": {
+          "subject": "117088bbdd8145504360d3a1fa7fd4cb2f43cd9ed236b001577913bee0999f59",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "db30cfbd3fc3c021d46564a29a927d07208ea0584d4097b4d912ff443f19f8cced566b6a22256a75cdd0d96e810bf1bcabdc0a2f2b4d6f402151e726af6f7805",
+        "seat": 0
+      }
+    ],
+    "1": [
+      {
+        "index": 1,
+        "record": {
+          "subject": "171af829e791890c3849bf7876994260e037348806672b1ba7b21ec65ff66d70",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "ed40c38e8382fc4d1d657aa5fc687958b8c9135c50c563dc5b165f0d670b2471bc2391d731e4605354f7304e9e192031e70df13b07f50dfd483965945b5d2d05",
+        "seat": 1
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "171af829e791890c3849bf7876994260e037348806672b1ba7b21ec65ff66d70",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "ee131755088da8fee1884733f2d19aeced50249e9559ee86911f7a01f67b195530a6e734ea3d5fb38960c052772ab765cc95ca89b45f96433ccd7112e7d85702",
+        "seat": 1
+      }
+    ],
+    "3": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "2483630829ba9a2721c1a1adfc823046a0f181eaa7d9c5259e429a4788972835",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "a98682cd00b1058f867d085f6f6810403981a758d0f4b729bfda624af5d9880c5d2339b772847960194bd7fa5acffb4458695f678aa01554d936c4446d421706",
+        "seat": 3
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "2483630829ba9a2721c1a1adfc823046a0f181eaa7d9c5259e429a4788972835",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464798,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": true,
+              "changed": false,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "e7b7743281d3868fce5b298b6f7919eec3d93e05eab91ce1d836bb479228d03e",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "54f5c3f628898be2370d226212f01773c34122ce75fd4d03d9a2fb066cf79302f3748df896c77f9ba71c90e600acc90bbf214bb173adec6f9a0fc491bb8a1e0b",
+        "seat": 3
+      }
+    ]
+  },
+  "2": {
+    "0": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "64ada8b5e9f2963532e47012dc82037c5446fb0ef709a3bd3e4dd41660718a03",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464804,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "2cbcc1677124d685bbdd9731e075046c79091925cea0a5884c921ae36b0884243b5d9e88c51cd9eed33ce7430c1ae4b27eac750e1f52ff35425e936b6d92eb0f",
+        "seat": 0
+      },
+      {
+        "index": 1,
+        "record": {
+          "subject": "64ada8b5e9f2963532e47012dc82037c5446fb0ef709a3bd3e4dd41660718a03",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464804,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "24ca1fa8cbe1587425893c1b0fb92c91657094248670d761a3c9a2fe4b810c82206568c8fa0efa653f156599cc618f323aea07435c35ca09c68f78cb3e29ed04",
+        "seat": 0
+      }
+    ],
+    "1": [
+      {
+        "index": 1,
+        "record": {
+          "subject": "956b6098b52968e3869cf942f3bf3168fffba10a5da96d8a933cf6d8def18432",
+          "index": 1,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464805,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "62fed4d3a4e3a79ba80698d2233c0418d85cdd0444f7d1b0c9ce5d2cce6c0afeb108a2469333cadf0f084bcd7733ccf2bbf4bcfc8592e5d1701ac9380ba3fa00",
+        "seat": 1
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "956b6098b52968e3869cf942f3bf3168fffba10a5da96d8a933cf6d8def18432",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464804,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "0331127f6b6b709ddf33a569f116de91a8920dd9d9b18393c142569f53a70223",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "aec0c649ca1f5668039a822a2ba3b524b88a536c11c0747a8cbb56c2feef6a0a1c7fb3c110c273aa508c4648ef3b18bf64701b3b99aa840ffb128f1fa88f7505",
+        "seat": 1
+      }
+    ],
+    "3": [
+      {
+        "index": 0,
+        "record": {
+          "subject": "e7fbe04f5f4aaa5e581f245c1cc42cd615f967c08b48f342013d505bc6b42dfa",
+          "index": 0,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464805,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "7eec5e353806e55277f3bb280fe991ef7ca99fd1d038533cf6bf9727e76597bd7669da4b714ce60fe0ccaf5b90cf20c8fe0369624cd9218622224b98af1e9403",
+        "seat": 3
+      },
+      {
+        "index": 2,
+        "record": {
+          "subject": "e7fbe04f5f4aaa5e581f245c1cc42cd615f967c08b48f342013d505bc6b42dfa",
+          "index": 2,
+          "engine": "46c8ae504c104677bd8c9f1afe4b9046e06c4d5eabe8ae8aa841ac6c346885a7",
+          "stop": true,
+          "ledger": 6464805,
+          "checks": {
+            "mandate": "11352dcb9a1b56a8596763f3b4a145d4326707a572d16ad3a7c8135c484b10a0",
+            "risk": {
+              "median": "100000",
+              "mad": "2000",
+              "high": false,
+              "changed": true,
+              "budget": false,
+              "spent": "0"
+            },
+            "ref": "b2f090c1e52c7dc35317f9a24067132ad39f756ce86d5180843c8501f26b13bf",
+            "previous": null,
+            "model": "0b3eeb59dac9195adf7c1017c65b61a7dd9d7fa8df6781749c1f64856d7f1b3c",
+            "score": 0,
+            "threshold": 3,
+            "veto": false
+          },
+          "run": {
+            "kind": "local_replay",
+            "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+            "raw": "ALLOW",
+            "output": "ALLOW"
+          }
+        },
+        "signature": "6f5e9a7427aed81498947e5cbe55f23599ede29b3d39e667deb8e13e47816db59d20f8326931f8ec4d6a79b9451e140eea02912d55f0dae18c6fd39f034ddf0c",
+        "seat": 3
+      }
+    ]
+  }
+}

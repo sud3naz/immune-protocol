@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "version": 1,
+    "arena": "CD4SSW7Y3CFXWVCCW74WXH7OI7RLPASSE5EZNA6YO4LWCB4ML4ZTB4I2",
+    "proof": "CCPTFTKRMM5T26LH2RNFXXMYLGN2JH7H2D4NTJL6S4CUJJ3LL3SGRLGD",
+    "first": 3,
+    "model": "b8fd818c1d855108e58ca7711cf645b370333e2fe049e25ac39751da5f8d3993",
+    "who": "GCKKS6QYPVQBTNVCGKMIPL4ZKB6DN7WIVHDSCWJ6LJUHH7BNQNNDTOYC",
+    "id": 4,
+    "to": "GDZZUAPYLJKMKMWMEZ5RTTXKRVUJJQFHP7J2IKWAW25AM2T5YDN4HQ3V",
+    "ready": 1798343425,
+    "baseline": "17f5ba4e300aa9f14b625fa87e320e11be756c23f18312ec30b5e89b5a27a1d5",
+    "projection": "amount only with neutral defaults",
+    "signal": {
+      "id": 4,
+      "amount": 80,
+      "remaining": 50,
+      "approvals": 2,
+      "ageDays": 30,
+      "outflowPercent": 0,
+      "repeat": false
+    },
+    "stop": true
+  },
+  "digest": "069ea063d4ded8050c7ea4e262f50b302003fe30a72e372b22875f2f8b69abba",
+  "vote": {
+    "id": 4,
+    "seat": 2,
+    "stop": true,
+    "hash": "af5b1aced70553c6f54be70070166401572fcabcdbae48e65bb4be857700e7d2",
+    "ledger": 6463894
+  }
+}

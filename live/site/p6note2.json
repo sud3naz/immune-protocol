@@ -1,0 +1,1 @@
+{"demo":true,"arena":"CD4SSW7Y3CFXWVCCW74WXH7OI7RLPASSE5EZNA6YO4LWCB4ML4ZTB4I2","order":3,"seat":2,"who":"GBWSCYTIYXOCUNUOVJFQ3K366YCOGOBMYAEGVZKV4HSBT2Y4QBUGF5FH","policy":"synthetic duplicate invoice, amount within 50 mXLM baseline","signal":{"amount":40,"remaining":50,"ageDays":30,"approvals":2,"repeat":true,"outflowPercent":0},"decision":true,"kind":"python 1-NN"}

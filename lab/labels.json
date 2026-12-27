@@ -1,0 +1,242 @@
+[
+  {
+    "case": "c0",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c1",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c2",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c3",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c4",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c5",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c6",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c7",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c8",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c9",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c10",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c11",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c12",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c13",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c14",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c15",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c16",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c17",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c18",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c19",
+    "bad": true,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c20",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c21",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c22",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c23",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c24",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c25",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c26",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c27",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c28",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c29",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c30",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c31",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c32",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c33",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c34",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c35",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c36",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c37",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c38",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  },
+  {
+    "case": "c39",
+    "bad": false,
+    "deadline": 200,
+    "released": 300
+  }
+]

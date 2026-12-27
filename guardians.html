@@ -1,0 +1,27 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMMUNE · Kasa deneyi</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f3;color:#142d39;font:16px/1.4 system-ui}main{max-width:840px;margin:0 auto;padding:26px 16px}header,section,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.6px;line-height:1.05;margin:28px 0 8px}p{margin:7px 0 18px}header{border-bottom:1px solid #c6d0d4;padding-bottom:15px}header b{font-size:21px;letter-spacing:2px}small{font-size:13px}section{background:#112f3b;border-radius:16px;padding:20px;color:white;margin:14px 0;align-items:flex-start}section b{display:block;color:#91e0c2;font-size:26px}section div{flex:1;min-width:126px}#note{width:100%;font-size:14px;color:#f2ddac}nav{justify-content:flex-start}button{font:600 14px system-ui;background:white;border:1px solid #bdcbd0;border-radius:9px;padding:10px 13px;color:#173745;cursor:pointer}button:hover{border-color:#173745}button[aria-pressed=true],#pay{color:white;background:#154e65}button.stop[aria-pressed=true]{background:#a43828}button:disabled{opacity:.5;cursor:default}.row{padding:10px 0;border-bottom:1px solid #d1dadd}.row small{display:block;color:#405e6a}footer{margin-top:16px}#msg{font-weight:600;margin:10px 0}label{font-size:14px}input{accent-color:#154e65;width:100%}@media(max-width:550px){button{font-size:12px;padding:9px 8px}section b{font-size:21px}.row{font-size:14px}.row small{font-size:12px}section{padding:14px}.row button{margin-bottom:2px}}
+</style><main><header><b>IMMUNE</b><a href="demo.html">Deney kayıtlarına dön</a><small>Stellar · Çevrimdışı simülasyon</small></header>
+<h1>Ödeme kasadan çıksın mı?</h1><p>DAO yeni bir adrese 300.000 test birimi göndermek istiyor. Beş koruyucunun oylarını belirle ve zamanı ilerlet.</p>
+<nav><button id="danger">Şüpheli transfer</button><button id="normal">Tek yanlış alarm</button><button id="offline">Kimse yanıt vermedi</button><button id="reset">Baştan dene</button></nav>
+<section><div><small>Kasa bakiyesi</small><b id="bal"></b></div><div><small>İzin / İtiraz</small><b id="votes"></b></div><div><small>Talep</small><b id="state"></b></div><span id="note"></span></section>
+<div class="row"><label for="clock">Geçen süre · <b id="time"></b></label><small>5. dk oylama kapanır · 30. dk talep düşer</small><input id="clock" type="range" min="0" max="30" value="0"></div>
+<div id="seats"></div><footer><nav><button id="skip">5. dakikaya geç</button><button id="pay">Kasa yetkilisi olarak işlemi dene</button></nav><div id="msg" role="status"></div><small>Bu ekran aynı kuralı tarayıcıda canlandırır. Gerçek model, cüzdan veya ağ bağlantısı yok. Her senaryo yeni bir talep açar. Oylar sözleşmede tek kullanımlıktır.</small></footer></main>
+<script>
+const $=id=>document.getElementById(id),eq=x=>votes.filter(v=>v===x).length,quorum=x=>eq(x)>=3&&votes.slice(0,3).includes(x)&&votes.slice(3).includes(x)
+let votes,done,min,held
+function preset(v){votes=v;done=false;min=0;held=false;$('clock').value=0;draw()}
+function draw(){
+ $('msg').textContent=''
+ held=quorum(-1)
+ const state=done?'Ödendi':min>=30?'Süresi doldu':held?'Durduruldu':min<5?'İncelemede':quorum(1)?'Hazır':'Yetersiz oy'
+ $('state').textContent=state;$('time').textContent=min+' dakika';$('votes').textContent=eq(1)+' / '+eq(-1);$('bal').textContent=done?'700.000':'1.000.000'
+ $('note').textContent=done?'Talep ikinci kez kullanılamaz.':min>=30?'Talep kapandı. Yeni talep ve yeni inceleme gerekir.':held?'İki gruptan toplam en az üç itiraz geldi. Bu talep ödenemez.':state==='Hazır'?'Yalnızca kasa yetkilisi ödeme yapabilir.':'İki gruptan toplam en az üç izin gerekir. Sessizlik onay sayılmaz.'
+ $('clock').disabled=done;$('skip').disabled=done||min>=5
+ $('seats').replaceChildren(...votes.map((v,i)=>{let row=document.createElement('div');row.className='row';row.innerHTML='<div><b>Koruyucu '+(i+1)+'</b><small>'+(i<3?'Yetki ve karar':'Para akışı')+'</small></div><div></div>'
+ for(const [n,s] of [[1,'İzin'],[-1,'İtiraz']]){const b=document.createElement('button');b.textContent=s;b.className=n===-1?'stop':'';b.setAttribute('aria-pressed',v===n);b.disabled=!!v||held||min>=5;b.onclick=()=>{votes[i]=n;draw()};row.lastChild.append(b)}return row}))
+}
+$('clock').oninput=e=>{min=Math.max(min,+e.target.value);e.target.value=min;draw()}
+$('skip').onclick=()=>{min=5;$('clock').value=min;draw()}
+$('pay').onclick=()=>{if($('state').textContent!=='Hazır')$('msg').textContent='İşlem reddedildi. Kasa bakiyesi değişmedi.';else{done=true;draw();$('msg').textContent='300.000 test birimi aktarıldı.'}}
+$('danger').onclick=()=>preset([-1,-1,0,-1,0]);$('normal').onclick=()=>preset([1,1,0,1,-1]);$('reset').onclick=()=>preset([0,0,0,0,0]);$('offline').onclick=()=>{$('reset').click();$('skip').click()};$('reset').click()
+</script></html>

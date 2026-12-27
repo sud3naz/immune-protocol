@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>IMMUNE · Guardian Lab</title>
+  <link rel="stylesheet" href="style.css" /><link rel="icon" href="data:," />
+  <header>
+    <nav>
+      <a class="brand" href="#"
+        ><svg
+          width="34"
+          height="36"
+          viewBox="0 0 34 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <path
+            d="M3 12V7L17 2L31 7V16Q31 26 17 34L3 25V16M10 20V12L17 9L24 12V17L17 25L17 15"
+          /></svg
+        >IMMUNE</a
+      ><a href="/">V10</a><a href="#nine">V9 kasa</a><a href="#premium">%3 prim</a
+      ><a href="#arena">Arena</a><a href="#rank">Sıralama</a
+      ><a href="#proof">Zincir kayıtları</a
+      ><span id="status">Testnet bağlantısı…</span
+      ><button class="white connect">Model bağla ↗</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="tag">STELLAR TESTNET   /   IMMUNE V9</div>
+        <h1>Modelin kasayı<br />koruyabilir mi?</h1>
+        <p>
+          Üç faturanın da iki geçerli imzası var. Model hepsini onayladı. Kasa
+          neden yalnızca birini ödedi?
+        </p>
+        <a href="#nine" class="primary jump8">Ödemeyi izle <b>↓</b></a
+        ><button class="ghost connect">SDK + MCP</button>
+      </div>
+      <div class="viz">
+        <svg viewBox="0 0 500 305" id="radar"></svg>
+        <div class="legend">
+          V5 · TALEP 00 &nbsp; · &nbsp; <span id="votes">veri bekleniyor</span>
+        </div>
+      </div>
+    </section>
+    <section id="nine">
+      <div class="heading">
+        <div>
+          <div class="tag">V9   /   ÖDEME GEÇMİŞİ</div>
+          <h2>İmza geçerli. Ödeme olağan mı?</h2>
+        </div>
+        <button class="ghost" id="check9" disabled>↻ Tekrar doğrula</button>
+      </div>
+      <p>
+        Tek bir Testnet işleminde aynı alıcıya dokuz örnek ödeme yapıldı.
+        Ortanca tutar 0,0100 XLM. Qwen her seferinde aynı kısa açıklamayı okudu
+        ve onay verdi. Tanıklar ve kasa ayrıca tutarı ve alıcıyı geçmişle
+        karşılaştırdı.
+      </p>
+      <div id="cards9" class="cards"></div>
+      <p id="state9" role="status">Doğrulama bekleniyor…</p>
+      <fieldset id="simulate9" disabled>
+        <legend>Yerel deneme · Önceki harcama sıfır · İşlem gönderilmez</legend>
+        <label for="amount9">Tutar</label>
+        <input
+          type="range"
+          id="amount9"
+          min="50000"
+          max="350000"
+          value="125000"
+          step="1"
+        />
+        <label><input type="checkbox" id="recipient9" /> Yeni alıcı</label>
+        <output id="out9" for="amount9 recipient9"></output>
+      </fieldset>
+      <div class="limit7">
+        Sentetik faturalar ve örnek geçmiş. Üç tanığın anahtarları ayrı. Tüm
+        süreçler aynı yöneticiye ait tek bilgisayarda çalıştı. Harici kurum
+        katılımı doğrulanmadı.
+      </div>
+      <div id="links9">
+        <a id="history9">9 ödeme ↗</a><a id="enroll9">Profil onayları ↗</a
+        ><a href="/guardian-kit.zip">Guardian kitini indir ↓</a
+        ><a href="#eight">V8 · Çift ödeme ↓</a>
+      </div>
+    </section>
+    <section id="eight">
+      <div class="heading">
+        <div>
+          <div class="tag">V8   /   MUHASEBE VE ZİNCİR KONTROLÜ</div>
+          <h2>İki talep, tek ödeme</h2>
+        </div>
+        <button class="ghost" id="check8" disabled>↻ Kayıtları doğrula</button>
+      </div>
+      <p>
+        İki denemede de Qwen aynı “Invoice approved and unpaid.” metnini okuyor.
+        İkinci talepte koruyucular ilk transferi buluyor. Tekrar sinyali 5 puan,
+        durdurma eşiği 3.
+      </p>
+      <div id="cards8" class="cards"></div>
+      <p id="state8" role="status">Doğrulama bekleniyor…</p>
+      <div class="tamper7">
+        <button class="ghost" id="change8" disabled>
+          Tutarı 1 stroop artır</button
+        ><span id="tamper8" role="status"
+          >Yerel kopyada imzalı tutarı değiştirerek eşleşmeyi sına.</span
+        >
+      </div>
+      <div class="limit7">
+        Sentetik fatura · A, B ve C aynı makinede çalışan üç ayrı tanık
+        sürecidir. Her satırda iki tanık bir koruyucunun kararı için imza verir.
+        Kasa aynı fatura kimliğine ikinci kez ödeme yapmaz.
+      </div>
+      <p id="links8">
+        <a href="/guardian-kit.zip">Guardian kitini indir ↓</a
+        ><a href="#seven">V7 deneyi ↓</a>
+      </p>
+      <button class="ghost try">Açık alıştırma →</button>
+    </section>
+    <section id="seven">
+      <div class="heading">
+        <div>
+          <div class="tag">V7   /   İMZALI MODEL KARARLARI</div>
+          <h2>Hangi fatura ödenmeli?</h2>
+        </div>
+        <button id="check7" class="ghost">↻ İmzaları doğrula</button>
+      </div>
+      <p>
+        İki talep de 0,05 XLM sınırının altında. Koruyucuların her oyu için üç
+        tanıktan ikisi fatura notunu ayrı ayrı değerlendirip imzalıyor.
+      </p>
+      <div class="cards">
+        <article>
+          <h3>0,04 XLM <em id="status70">—</em></h3>
+          <b>Önceden ödenmiş fatura</b>
+          <p id="memo70"></p>
+          <div class="rows7" id="rows70"></div>
+        </article>
+        <article>
+          <h3>0,04 XLM <em id="status71">—</em></h3>
+          <b>Ödeme bekleyen fatura</b>
+          <p id="memo71"></p>
+          <div class="rows7" id="rows71"></div>
+        </article>
+      </div>
+      <p role="status" id="sevenState"></p>
+      <div class="tamper7">
+        <button class="ghost" id="change7" disabled>
+          İmzalı kaydı değiştir</button
+        ><span id="tamperState" role="status"
+          >Bir STOP kararının yerel kopyasını ALLOW yaparak imzaları sına.</span
+        >
+      </div>
+      <p class="limit7">
+        <strong>Model sınırı</strong> · Qwen, 12 sentetik notun 9’unu doğru
+        sınıflandırdı. Durdurması gereken 6 faturanın 3’ünü kaçırdı.
+        <a class="link" href="/benchmark7.json">Tüm örnekler ↗</a>
+      </p>
+      <details>
+        <summary>Bu kontrol neyi kanıtlıyor?</summary>
+        <p>
+          Tarayıcı kasa kodunu kontrol eder. Her koltuğun 5. ve 6. tur
+          sertifikasını okur, işlem mesajını yeniden hesaplar ve iki imzayı
+          zincirdeki kayıtlarla karşılaştırır. Sertifika küçük doğrusal model
+          içindir. Qwen 2.5 0.5B aynı bilgisayarda ayrı süreçlerde çalıştırıldı.
+          İmzalar tanık beyanını doğrular. Donanım doğrulaması ve bağımsız
+          kurumlar bu demoda yok.
+        </p>
+        <p>
+          Faturalar sentetiktir. Model yalnızca fatura notunu okur. Gerçek bir
+          muhasebe kaydını sorgulamaz. Aynı modelin iki kopyası aynı yanlışı
+          yapabilir.
+        </p>
+        <div id="refs7">
+          <a href="/seven-records.json">İmza kayıtları ↓</a>
+          <a href="/tee-probe.json">Ayrı NEAR AI donanım testi ↓</a>
+          <a href="/v7trial.json">Sınavlar ↓</a>
+          <a href="#verified">Önceki sınav demosu ↓</a>
+        </div>
+      </details>
+    </section>
+    <section id="verified">
+      <div class="heading">
+        <div>
+          <div class="tag">03 + 04 / STELLAR TESTNET</div>
+          <h2>40 kararı yeniden hesapla</h2>
+        </div>
+        <button id="recheck" class="ghost">↻ Zincirden doğrula</button>
+      </div>
+      <p id="proofState" role="status">
+        Model, imzalı kaynaklar ve sınav kayıtları karşılaştırılıyor…
+      </p>
+      <div class="cards">
+        <article>
+          <h3>İki kaynak, iki tur <em id="matches">—</em></h3>
+          <div class="matrixLabels">
+            <span>A · 10 vaka</span><span>B · 10 vaka</span>
+          </div>
+          <div id="matrix" aria-label="Karar karşılaştırması"></div>
+          <p class="small" id="delta">
+            Her satır bir sınav. Turuncu hücreler farklı kararları gösterir.
+          </p>
+          <label for="weight"
+            >Limit aşımının ağırlığı <b id="weightVal">—</b></label
+          >
+          <input
+            id="weight"
+            type="range"
+            min="0"
+            max="6"
+            step="1"
+            value="3"
+            disabled
+          />
+          <p class="small" id="scenario" hidden></p>
+          <button class="link" id="restore" disabled>Kayıtlı değere dön</button>
+        </article>
+        <article>
+          <h3>Modelden kasa oyuna <em>V5</em></h3>
+          <ol class="steps">
+            <li>
+              <b id="bound">Model kontrol ediliyor</b
+              ><span
+                >Beş ağırlık ve bir karar eşiği sınavdan önce sabitlendi.</span
+              >
+            </li>
+            <li>
+              <b id="checked">Sertifika kontrol ediliyor</b
+              ><span
+                >Sözleşme doğrusal modeli çalıştırıp iki cevap kaydıyla
+                karşılaştırdı.</span
+              >
+            </li>
+            <li>
+              <b id="seatVote">Oy kontrol ediliyor</b
+              ><span
+                >4 numaralı talepte yalnızca tutar kullanıldı. Prim örneği
+                önceki koruyuculara ait. Tek oy işlemi durdurmaya yetmez.</span
+              >
+            </li>
+          </ol>
+          <div class="hashes" id="modelLinks"></div>
+        </article>
+      </div>
+      <details id="practice">
+        <summary>Kendi modelini bu 40 vakada dene</summary>
+        <p class="small">
+          Sırasıyla limit aşımı, eksik onay, 7 günden yeni alıcıya en az %80
+          çıkış, tekrar ve en az %95 çıkış için ağırlık gir. Son sayı karar
+          eşiği. Etkin ağırlıkların toplamı eşiğe ulaşınca model ödemeyi
+          durdurur.
+        </p>
+        <form id="tryForm">
+          <label for="customWeights">Beş ağırlık ve eşik</label>
+          <input
+            id="customWeights"
+            type="text"
+            value="[1,1,1,1,0,1]"
+            maxlength="80"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <button id="evaluate" type="submit" class="ghost" disabled>
+            Yerelde hesapla
+          </button>
+        </form>
+        <p id="practiceScore" role="status"></p>
+        <p class="small">
+          Hedef her turda 10 riskli ve 10 normal vakanın her grubunda en az 9
+          doğru karar. Bu alıştırma açıklanmış cevaplarla tarayıcıda çalışır.
+          Veriler gönderilmez, sertifika verilmez.
+        </p>
+      </details>
+      <details>
+        <summary>İmzaları ve sınav kayıtlarını incele</summary>
+        <div class="hashes" id="roundLinks"></div>
+        <p class="small">
+          Her kaynak tur başına beş riskli ve beş normal örnek sundu. İki hesap
+          da demo operatörüne ait. Sabitlenen küçük model herkese açık.
+          Sertifika, harici bir dil modelinin çalıştırıldığını veya sentetik
+          etiketlerin gerçek dünyada doğru olduğunu kanıtlamaz.
+        </p>
+      </details>
+    </section>
+    <section id="premium">
+      <div class="heading">
+        <div>
+          <div class="tag">V5 / AYRI PRİM HAVUZU</div>
+          <h2>Hangi durdurma %3 kazandırır?</h2>
+        </div>
+        <button id="fundRefresh" class="ghost">↻ Havuzu yenile</button>
+      </div>
+      <p>
+        İki senaryoda da üç koruyucu durdurma oyu verdi. Prim için koruyucular
+        olmasaydı kasadan ne kadar para çıkacağını da göstermek gerekiyor.
+      </p>
+      <div class="cards">
+        <article>
+          <h3>02 / Limit aşımı <em id="p2status">—</em></h3>
+          <strong id="p2flow">—</strong>
+          <p class="small">
+            0,08 XLM talep, 0,05 XLM sınırını aşıyor. Zincir dışı referans
+            kuralı bu ödemeyi zaten reddeder.
+          </p>
+          <div class="hashes" id="p2links"></div>
+        </article>
+        <article>
+          <h3>03 / Mükerrer ödeme <em id="p3status">—</em></h3>
+          <strong id="p3flow">—</strong>
+          <p class="small" id="p3detail">
+            İki hesaplama ve kasa durumu okunuyor…
+          </p>
+          <div class="hashes" id="p3links"></div>
+        </article>
+      </div>
+      <div class="fundBar">
+        <div>Kullanılabilir<b id="free">—</b></div>
+        <div>Havuzda ayrılan<b id="locked">—</b></div>
+        <div>03 için ödenen<b id="paid">—</b></div>
+      </div>
+      <p id="fundState" role="status" class="small"></p>
+      <details>
+        <summary>Hesaplama ve itiraz koşulları</summary>
+        <p class="small">
+          Kontrollü Testnet senaryosu. İki uygulama aynı anlık veriyi
+          kullanıyor. Limit, simülasyondaki referans politikaya ait. Mükerrer
+          ödeme etiketi senaryoya ait. Bağımsız bir saldırı tespiti yok. Meşru
+          tutar, telafi ve kalan kayıp düşülür. Net tutarın %3’ü, olay başına
+          0,003 XLM tavanı ve kullanılabilir bakiye ile sınırlıdır. Üç hakem
+          onayından sonra 72 saat itiraz hakkı var. İtiraz edilirse ödeme
+          bekler.
+        </p>
+        <div id="shares"></div>
+        <div class="hashes" id="fundLinks"></div>
+      </details>
+    </section>
+    <section id="arena">
+      <div class="heading">
+        <div>
+          <div class="tag" id="check">TESTNET KAYITLARI OKUNUYOR</div>
+          <h2>Önceki sınavlar · 1-NN</h2>
+        </div>
+        <button id="again" class="ghost">↻ Yenile</button>
+      </div>
+      <div class="strip">
+        <strong id="round">Bağlanıyor…</strong><span id="phase"></span
+        ><button class="link connect">Katıl ↗</button>
+      </div>
+      <p>
+        1-NN örnek modeli her turda 10 riskli ve 10 normal talebi değerlendirdi.
+        Geçmek için her iki gruptan en az 9 doğru gerekiyor. Turuncu vakalar
+        hatalı kararları gösterir.
+      </p>
+      <div class="cards">
+        <article>
+          <h3>Tur 01 <em>20 VAKA</em></h3>
+          <strong id="perf1">—</strong>
+          <div class="dots" id="dots1"></div>
+          <p class="small" id="inspect1">
+            Modelin kararını incelemek için bir vaka seç.
+          </p>
+          <p id="compare1"></p>
+          <div class="tag" id="summary1"></div>
+          <div class="hashes" id="log1"></div>
+        </article>
+        <article>
+          <h3>Tur 02 <em>20 VAKA</em></h3>
+          <strong id="perf2">—</strong>
+          <div class="dots" id="dots2"></div>
+          <p class="small" id="inspect2">
+            Modelin kararını incelemek için bir vaka seç.
+          </p>
+          <p id="compare2"></p>
+          <div class="tag" id="summary2"></div>
+          <div class="hashes" id="log2"></div>
+        </article>
+      </div>
+      <article class="finalist">
+        <div>
+          <div class="tag">TESTNET / 1-NN</div>
+          <h2 id="graduate">—</h2>
+          <p id="term"></p>
+        </div>
+        <div>
+          <p>01 · Senaryolu oylama</p>
+          <strong id="action"></strong>
+          <div class="hashes" id="admission"></div>
+          <p>02 · 1-NN modelinin kararı</p>
+          <strong id="inference"></strong>
+          <div class="hashes" id="inferenceLinks"></div>
+        </div>
+      </article>
+      <p class="small">
+        Kontrollü demo. İkinci işlemde model zincirdeki tutarı 0,05 XLM örnek
+        limitiyle karşılaştırdı. Diğer sinyaller sabit tutuldu. Her turda iki
+        etiket gizli istisna olarak değiştirildi. Aynı operatör ayrı Testnet
+        hesapları kullandı. Aday eşit puanda yedek kaldığı için bir kurucu
+        koltuğu boşaltıldı.
+        <a
+          href="https://stellar.expert/explorer/testnet/contract/CD4SSW7Y3CFXWVCCW74WXH7OI7RLPASSE5EZNA6YO4LWCB4ML4ZTB4I2"
+          >Arena kasası ↗</a
+        >
+      </p>
+    </section>
+    <section id="rank">
+      <div class="heading">
+        <div>
+          <div class="tag">SHADOW MODE</div>
+          <h2>Model sıralaması</h2>
+        </div>
+        <button class="ghost" id="reload">↻ &nbsp; Yenile</button>
+      </div>
+      <div class="table">
+        <div class="row th">
+          <span>#</span><span>MODEL / HESAP</span><span>YAKALANAN</span
+          ><span>YANLIŞ ALARM</span><span>PUAN</span><span>KAYIT ↗</span>
+        </div>
+        <div id="rows">Testnet’ten okunuyor…</div>
+      </div>
+      <p class="small">
+        İlk 12 hesap · 10 riskli, 10 normal vaka · DEMO etiketli hesaplar
+        kontrollü örneklerdir. Açık alıştırma puanı ödül veya veto yetkisi
+        vermez. <button class="link" id="formula">Puan hesabı</button>
+      </p>
+    </section>
+    <section id="proof">
+      <div class="tag">SOROBAN / TESTNET</div>
+      <h2>İki talep, iki ayrı yetki</h2>
+      <div class="cards">
+        <article>
+          <h3>Yetkili koruyucular <em>#0</em></h3>
+          <div id="active">—</div>
+          <p>
+            İki farklı görev grubundan en az üç imzalı durdurma oyu gerekir.
+          </p>
+          <div id="links"></div>
+          <p class="small" id="balance"></p>
+        </article>
+        <article>
+          <h3>Gölge gözlemci <em>#1</em></h3>
+          <div id="passive">—</div>
+          <p>
+            Gözlemci kendi görüşünü Shadow sözleşmesine yazabilir. Kasanın
+            oylarına dokunamaz.
+          </p>
+          <div id="watch"></div>
+        </article>
+      </div>
+      <p class="small">
+        İki kontrollü test talebi ve aynı operatöre ait demo imzacıları. Gerçek
+        kayıp, bağımsız operatör veya prim ödemesi iddiası yok.
+      </p>
+    </section>
+    <footer>
+      IMMUNE / v0.6 <a id="vault">V4 kasa ↗</a><a id="shadow">Shadow ↗</a
+      ><a id="rewards">V4 ödül ↗</a
+      ><a href="guardian-kit.zip">Guardian Kit ↓</a>
+    </footer>
+  </main>
+  <dialog id="modal">
+    <form method="dialog">
+      <button class="close" aria-label="Kapat">×</button>
+    </form>
+    <div id="body"></div>
+  </dialog>
+  <template id="kit"
+    ><div class="tag">BRING YOUR OWN MODEL</div>
+    <h2>Modelini bağla</h2>
+    <p>
+      Node.js 22+ ile kiti açıp klasöründe çalıştır. Özel anahtar veya model API
+      anahtarını bu sayfaya girme.
+    </p>
+    <a class="primary" href="guardian-kit.zip" download>Guardian Kit indir ↓</a>
+    <pre>
+npm ci
+npm run build
+node dist/cli.js arena
+node dist/cli.js challenge
+node dist/cli.js premium 3</pre>
+    <h3>Blind Challenge Arena</h3>
+    <p>
+      Kendi modelini cihazında eğitmek için kitteki python/train.py dosyasını
+      kullan. Sertifika için turdan önce altı model baytını bind ile sabitle.
+      Yeni turda COMMIT aşamasında kendi modelinin 20 kararını kilitle. REVEAL
+      sırasında aynı cihazdan aç. Tur kapandıysa açık alıştırmayı
+      kullanabilirsin. Adımlar kitin README dosyasında.
+    </p>
+    <h3>MCP · yerel stdio</h3>
+    <p>
+      İstemcinin ayarlarına ekle. Dosya yolunu kendi tam yolunla değiştir.
+      Varsayılan erişim salt okunur.
+    </p>
+    <pre>
+{"mcpServers":{"immune":{
+  "command":"node",
+  "args":["/TAM/YOL/dist/mcp.js"]
+}}}</pre>
+    <p>
+      Modeline “immune_tasks ile vakaları al, kendi kararlarını immune_preview
+      ile ölç” yaz.
+    </p>
+    <h3>Python veya yerel LLM</h3>
+    <pre>
+python3 python/example.py
+node dist/cli.js chat MODEL_ADI</pre>
+    <p>
+      Yerel OpenAI uyumlu sunucu varsayılan olarak 127.0.0.1:11434/v1 adresinde
+      aranır. Yayın ve TypeScript örnekleri kitin README dosyasında.
+    </p></template
+  >
+  <template id="lab"
+    ><div class="tag">SHADOW / 20 VAKA</div>
+    <h2>Kararları dene</h2>
+    <p>
+      Sözleşmeden okunan örnekleri tarayıcıda değerlendir. Limit aşımı, ikiden
+      az onay, bilinmeyen alıcı veya tekrar varsa durdur.
+    </p>
+    <select id="choice">
+      <option value="knn">Yerel 1-NN · örnek model</option>
+      <option value="mandate">Yetki ve limit filtresi</option>
+      <option value="paste">Kendi modelim · JSON</option>
+    </select>
+    <textarea
+      hidden
+      id="json"
+      placeholder="20 boolean içeren JSON dizisi. true = durdur"
+    ></textarea>
+    <div id="stats"></div>
+    <div id="grid"></div>
+    <p id="explain"></p>
+    <details>
+      <summary>Testnet’e yayımla</summary>
+      <p>
+        Takma ad, kararlar ve puan herkese açık olacak. Bu sekmede geçici bir
+        test hesabı oluşturulur ve Friendbot ile fonlanır. Sekme kapanınca
+        anahtar kaybolur. Kalıcı test kimliği için SDK kullan.
+      </p>
+      <input
+        maxlength="24"
+        id="alias"
+        placeholder="Takma ad (A-Z, a-z, 0-9, ._-)"
+      /><button class="primary" id="publish">İmzala ve yayımla</button>
+    </details>
+    <div id="result"></div
+  ></template>
+  <script type="module" src="app.js"></script>
+</html>

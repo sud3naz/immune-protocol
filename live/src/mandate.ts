@@ -9,7 +9,8 @@ import { digest, hex } from "./replay.js";
 import { bytes, u, type Manifest } from "./seven.js";
 export const wasm9 =
   "d3b18e83cc2928d506528b612d34aa1aedcad0d99640f625c2c7900f0b04805a";
-export const wasm10="6eea1bf2dc54f37d24d7700a5e6839e14e6a828f365e053c6414bdb4894971d0";
+export const wasm10 =
+  "6eea1bf2dc54f37d24d7700a5e6839e14e6a828f365e053c6414bdb4894971d0";
 export type Plan = {
   recipient: string;
   samples: bigint[];
@@ -107,7 +108,7 @@ export async function joinHash(n: Net, c: Config9, p: Plan) {
       throw Error("Shared operator control");
   return digest(
     v([
-      v(c.wasm===wasm10?"JOIN10":"JOIN9", { type: "symbol" }),
+      v(c.wasm === wasm10 ? "JOIN10" : "JOIN9", { type: "symbol" }),
       v(bytes(await digest(utf(Networks.TESTNET)))),
       addr(c.vault),
       addr(n.payer),
@@ -166,8 +167,14 @@ export async function historyLive(n: Net, p: Plan, h: History) {
     throw Error("Missing payment batch");
 }
 
-export function rolling(plan: Plan, samples: bigint[], to:string, amount:bigint,spent:bigint) {
- const anchor=behavior(plan,to,amount,spent);
- const now=behavior({...plan,samples},to,amount,spent);
- return {...now,high:anchor.high||now.high,budget:anchor.budget};
+export function rolling(
+  plan: Plan,
+  samples: bigint[],
+  to: string,
+  amount: bigint,
+  spent: bigint,
+) {
+  const anchor = behavior(plan, to, amount, spent);
+  const now = behavior({ ...plan, samples }, to, amount, spent);
+  return { ...now, high: anchor.high || now.high, budget: anchor.budget };
 }

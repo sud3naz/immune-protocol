@@ -1,0 +1,5 @@
+2026-12-27 * "DEMO-LABS" "settlement"
+  invoice: "V10-001"
+  stellar: "47af975d69003a318f907272ad454e1b145f6d2135fdc8ddac0970fba8715b81"
+  Liabilities:Payable  0.0090000 XLM
+  Assets:Stellar  -0.0090000 XLM

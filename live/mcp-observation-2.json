@@ -1,0 +1,46 @@
+{
+  "before": {
+    "ledger": 6463539,
+    "id": 2,
+    "amountStroops": "600000",
+    "to": "GDZZUAPYLJKMKMWMEZ5RTTXKRVUJJQFHP7J2IKWAW25AM2T5YDN4HQ3V",
+    "ready": 1798341655,
+    "expires": 1798343155,
+    "funded": true,
+    "done": false,
+    "stopMask": 0,
+    "clearMask": 0,
+    "heldAt": 0,
+    "attemptedAt": 0,
+    "attemptLedger": 0
+  },
+  "receipt": {
+    "account": "GA2ZWDL26VD5N4RWUTHWE4KOS4FCIVPLHQ26AZ5RSR2QF4HM54H733Q6",
+    "hash": "a894a2e25eae105c67fe0e1ac34729087faebeabfc21e48b44735c2dbca7acfd",
+    "ledger": 6463540,
+    "receipt": null,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/a894a2e25eae105c67fe0e1ac34729087faebeabfc21e48b44735c2dbca7acfd"
+  },
+  "saved": {
+    "ledger": 6463540,
+    "data": [
+      true,
+      6463540
+    ]
+  },
+  "after": {
+    "ledger": 6463540,
+    "id": 2,
+    "amountStroops": "600000",
+    "to": "GDZZUAPYLJKMKMWMEZ5RTTXKRVUJJQFHP7J2IKWAW25AM2T5YDN4HQ3V",
+    "ready": 1798341655,
+    "expires": 1798343155,
+    "funded": true,
+    "done": false,
+    "stopMask": 0,
+    "clearMask": 0,
+    "heldAt": 0,
+    "attemptedAt": 0,
+    "attemptLedger": 0
+  }
+}

@@ -7,7 +7,9 @@ if (keys.length !== 5 || new Set(keys).size !== 5)
 const raw = keys.map((k) =>
   Buffer.from(Keypair.fromPublicKey(k).rawPublicKey()).toString("hex"),
 );
-const engine = sha("IMMUNE10:rolling+beancount+mad+linear-v1+" + profile(false));
+const engine = sha(
+  "IMMUNE10:rolling+beancount+mad+linear-v1+" + profile(false),
+);
 console.log(
   JSON.stringify(
     {

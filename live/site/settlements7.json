@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "hash": "41ecb495e6f83862aff51fa381f1ed89e712a34a4b6a5def421cc0e4a10f4b79",
+      "paid": false,
+      "ledger": 6464500
+    },
+    {
+      "hash": "789e09f10bb6c80e4e160977ce975ae3f2898f89a243dd4358e239057eea8143",
+      "paid": true,
+      "ledger": 6464504
+    }
+  ],
+  "vault": "600000",
+  "reserve": "100000"
+}

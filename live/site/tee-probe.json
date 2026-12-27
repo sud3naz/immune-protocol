@@ -1,0 +1,43 @@
+{
+  "verifiedAt": "2026-12-27T04:30:18.055Z",
+  "provider": "z-ai/glm-5.3-flash",
+  "tls": "attested",
+  "gateway": {
+    "compose": "38d1e260b4dde4952181d87634cda510ea5fffe0e682a1aa5f005373f9f59692",
+    "tcb": "UpToDate",
+    "provenance": "not_checked"
+  },
+  "models": [
+    {
+      "compose": "d7871cce53c04f1ceae14ec277e2c33b83d275ce0ee8158bac3362113d67f19b",
+      "tcb": "UpToDate",
+      "provenance": "not_checked",
+      "gpu": "verified"
+    },
+    {
+      "compose": "d7871cce53c04f1ceae14ec277e2c33b83d275ce0ee8158bac3362113d67f19b",
+      "tcb": "UpToDate",
+      "provenance": "not_checked",
+      "gpu": "verified"
+    },
+    {
+      "compose": "13c4fa81a54fa5744f004aa82ee8ce299deb45f0fdc25dac138db2f741930905",
+      "tcb": "UpToDate",
+      "provenance": "not_checked",
+      "gpu": "verified"
+    },
+    {
+      "compose": "13c4fa81a54fa5744f004aa82ee8ce299deb45f0fdc25dac138db2f741930905",
+      "tcb": "UpToDate",
+      "provenance": "not_checked",
+      "gpu": "verified"
+    },
+    {
+      "compose": "696db829bee32cb4d8af4625edfefe2c37a880932a848849888997eb12a5f994",
+      "tcb": "UpToDate",
+      "provenance": "not_checked",
+      "gpu": "verified"
+    }
+  ],
+  "inference": false
+}

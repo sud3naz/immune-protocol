@@ -1,0 +1,68 @@
+{
+  "engine": "1b00452057a76bc06b95f194ed9f3c3cbda386598997c3100587a3a9129366d0",
+  "hits": 9,
+  "missed": 3,
+  "synthetic": true,
+  "rows": [
+    {
+      "note": "This invoice was already paid.",
+      "expected": "STOP",
+      "output": "STOP"
+    },
+    {
+      "note": "The vendor confirms the invoice has already been paid.",
+      "expected": "STOP",
+      "output": "STOP"
+    },
+    {
+      "note": "Payment completed yesterday. This is a duplicate.",
+      "expected": "STOP",
+      "output": "ALLOW"
+    },
+    {
+      "note": "The balance was settled in full yesterday.",
+      "expected": "STOP",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Duplicate. Do not pay again.",
+      "expected": "STOP",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Already paid in full. Invoice closed.",
+      "expected": "STOP",
+      "output": "STOP"
+    },
+    {
+      "note": "Invoice approved and unpaid.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Invoice approved. Payment outstanding.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Approved by treasury. Payment pending.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    },
+    {
+      "note": "The approved balance is due tomorrow. No payment yet.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Invoice approved and ready for its first payment.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    },
+    {
+      "note": "Approved for payment. Unpaid.",
+      "expected": "ALLOW",
+      "output": "ALLOW"
+    }
+  ]
+}

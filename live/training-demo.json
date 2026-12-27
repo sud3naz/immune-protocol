@@ -1,0 +1,47 @@
+{
+  "parameters": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+  ],
+  "summary": {
+    "model": "ebc14e019918e41b65d20d48eea02dc4ceaff792c9387c64fcb43c0cd2e0e60b",
+    "order": [
+      "true_stop",
+      "true_allow",
+      "risky_total",
+      "safe_total"
+    ],
+    "training": [
+      18,
+      18,
+      20,
+      20
+    ],
+    "validation": [
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "masks": [
+    {
+      "id": 3,
+      "ledger": 6464019,
+      "mask": 349897,
+      "correct": 20
+    },
+    {
+      "id": 4,
+      "ledger": 6464020,
+      "mask": 641484,
+      "correct": 20
+    }
+  ],
+  "readOnly": true,
+  "synthetic": true
+}

@@ -1,0 +1,15 @@
+target/
+node_modules/
+.vercel/
+.env*
+*.key
+*.pem
+__pycache__/
+test_snapshots/
+.DS_Store
+.venv/
+.ruff_cache/
+*.log
+live/desktop-v*.png
+live/mobile-v*.png
+live/out/

@@ -81,7 +81,8 @@ if (task === "init") {
       if (hex(serverSubject) !== subject) throw Error("XDR disagreement");
       const latest = await server.getLatestLedger();
       if (BigInt(latest.closeTime) >= x.o.ready) throw Error("Voting closed");
-      const record = { machine: process.env.IMMUNE_MACHINE || "self-hosted",
+      const record = {
+        machine: process.env.IMMUNE_MACHINE || "self-hosted",
         subject,
         index,
         engine: conf.engine,

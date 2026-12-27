@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMMUNE · İşlem inceleme defteri</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.48 system-ui;color:#123640;background:#f1f4f0;margin:0;font-variant-numeric:tabular-nums}main{max-width:1160px;padding:20px;margin:auto}header,nav,.row,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #c7d6d0;padding:5px 0 17px}strong{font-size:21px;letter-spacing:3px}strong:before{content:"◈ ";color:#127453}a{color:#02634f}h1{font-size:clamp(29px,4.2vw,48px);letter-spacing:-.05em;line-height:1.1;margin:26px 0 10px}p{margin:0 0 18px}nav{justify-content:flex-start;gap:6px}button{cursor:pointer;font:600 14px system-ui;border-radius:7px;padding:10px 16px;background:white;border:1px solid #becfc9;color:#16434a}button:hover{border-color:#06826c}button[aria-pressed=true]{background:#123b44;color:white}article{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin:20px 0}section{background:white;border-radius:15px;padding:22px;border:1px solid #dfe6df;min-width:0}h2{font-size:20px;letter-spacing:-.02em;margin:0 0 7px}small,footer{font-size:13px}#board{display:grid;gap:12px;grid-template-rows:auto 1fr}#award{background:#103843;color:#e9fff8}#paid{font-size:40px;color:#94f3d2;font-weight:700}#award a{color:white}#award p{margin:5px 0 14px}table{width:100%;border-spacing:0;margin:8px 0 14px;font-size:14px;text-align:left}td,th{padding:9px 3px;border-bottom:1px solid #e4ece8}td:last-child,th:last-child{text-align:right}th{color:#506966;font-weight:500;font-size:12px}td:first-child{font-weight:bold}tr.on td:last-child{color:#087459;font-weight:600}.row{border-top:1px solid #dce6de;padding:10px 0}.links{display:flex;flex-wrap:wrap;gap:15px}#score{font-weight:600}#notes{font-size:13px;color:#456260;margin:0}footer{color:#446665;padding:6px 0} @media(max-width:870px){article{grid-template-columns:1fr}main{padding:14px}section{padding:14px}td,th{font-size:12px;padding:8px 1px}button{padding:8px 9px;font-size:13px}#board{grid-row:1}strong{font-size:17px}header{font-size:13px}}
+</style>
+<main><header><strong>IMMUNE</strong><small>V3 &nbsp; / &nbsp; Soroban · Yerel WASM deneyleri</small><div class="links"><a href="guardians.html">Oyları dene</a><a href="premium.html">Primi ve itirazı dene</a></div></header>
+<h1>Bu ödemeyi hangi kontrol durdurdu?</h1>
+<p>İki yerel süreç aynı test kaydını ayrı ayrı çalıştırdı. Her denemede koruyucuların etkisini görmek için alıcının bakiyesini karşılaştır.</p>
+<nav><button id="yes">300.000 · Koruyucu vetosu</button><button id="no">600.000 · Mevcut limit</button></nav>
+<article><section><h2>Seçilen koruyucular</h2><small>8 aday · 3 yetki ve 2 akış koltuğu · Aile başına en fazla 2</small>
+<table><thead><tr><th>Model</th><th>Rol</th><th>Aile</th><th>Puan</th><th>Sonuç</th></tr></thead><tbody id="roster"></tbody></table>
+<p id="score"></p><p id="notes">M0, aynı aileden iki daha yüksek puanlı aday olduğu için dışarıda kaldı. M4 eşit puanda kayıt sırasıyla yedek oldu. M7, riskli işlemlerin hiçbirini yakalayamadı.</p></section>
+<div id="board" aria-live="polite"><section><h2>Yürütme karşılaştırması</h2>
+<p id="subtitle"></p>
+<div class="row">Veto ile alıcıya geçen<b id="hold"></b></div>
+<div class="row">Referans kuralıyla alıcıya geçen<b id="ref"></b></div>
+<div class="row">Emir sonrası kasa<b id="bal"></b></div>
+<small class="links" id="refs"></small></section>
+<section id="award"><small id="status"></small><div id="paid"></div>
+<p id="message"></p><small id="res"></small></section></div>
+</article><footer>Sentetik veriler ve test yetkileri kullanıldı. Sonuçlar kaydedilmiş çalıştırmalardan okunur. Canlı ağ bağlantısı yok.<div class="links"><a href="V3.md">Araştırma</a><a href="test.log">Sözleşme testleri</a><a href="verification.log">Deney günlüğü</a></div></footer></main>
+<script src="lab/runs.js"></script><script>
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('tr-TR'), pts=x=>(x/100).toFixed(2).replace('.',',')
+function draw(mode){
+const {result:r,held:h,reference:f}=runs[mode],o=r.order
+$('yes').setAttribute('aria-pressed',mode==='init');$('no').setAttribute('aria-pressed',mode==='limit')
+$('roster').innerHTML=o.applicants.map(m=>{
+const i=o.selected.indexOf(m.index),state=i>=0?[0,1,3].includes(i)?'Veto':'Seçildi':!m.eligible?'Eşik altı':m.index===0?'Aile sınırı':'Yedek'
+return '<tr class="'+(i>=0?'on':'')+'"><td>M'+m.index+'</td><td>'+(m.flow?'Akış':'Yetki')+'</td><td>F'+m.family+'</td><td>'+pts(m.points)+'</td><td>'+state+'</td></tr>'}).join('')
+$('score').textContent='M1, M2 ve M3 için olay sonrası puan '+pts(o.applicants[1].points)+' → '+pts(r.new_scores[1])
+$('subtitle').textContent='A ve B aynı sonucu verdi. Referans ödeme sınırı 500.000 birim.'
+$('hold').textContent=num(h.in);$('ref').textContent=num(f.in);$('bal').textContent=num(r.vault)
+$('refs').innerHTML=['A','B','result'].map((n,i)=>'<a href="lab/'+mode+'/'+n+'.json">'+['A raporu','B raporu','Sonuç kaydı'][i]+'</a>').join('')
+$('paid').textContent=num(r.paid)+' birim'
+$('status').textContent=r.matched?'ÖDENEN PRİM':'PRİM BAŞVURUSU REDDEDİLDİ'
+$('message').textContent=r.matched?'Referans ödeme gerçekleşti. 100.000 birimlik kesintiden sonra kurulun kabul ettiği 200.000 üzerinden %3 ödendi.':'Eski limit de ödemeyi durdururdu. Koruyucular riski doğru işaretlediği için puan aldı. Ek kayıp önlenmediği için prim çıkmadı.'
+$('res').textContent='Kalan prim rezervi  ·  '+num(r.reserve)
+}
+$('yes').onclick=()=>draw('init');$('no').onclick=()=>draw('limit');draw('init')
+</script></html>

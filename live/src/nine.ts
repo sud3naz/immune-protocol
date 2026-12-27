@@ -1,4 +1,10 @@
-import { wasm10,rolling, behavior, historyLive, type History } from "./mandate.js";
+import {
+  wasm10,
+  rolling,
+  behavior,
+  historyLive,
+  type History,
+} from "./mandate.js";
 import { bytes } from "./seven.js";
 import { nativeToScVal as v, Keypair } from "@stellar/stellar-sdk";
 import {
@@ -44,7 +50,8 @@ export async function load9(
     "Test SDF Network ; September 2015"
   )
     throw Error("Not Testnet");
-  const v10=c.wasm===wasm10; const x = await loadSeats(n,c,id,v10?10:9);
+  const v10 = c.wasm === wasm10;
+  const x = await loadSeats(n, c, id, v10 ? 10 : 9);
   const g = x.g as typeof x.g & { books: Uint8Array[] };
   const k = v(new TextEncoder().encode(x.memo));
   const [b, paid, cancelled, policy] = await Promise.all([
@@ -85,9 +92,15 @@ export async function load9(
     assessment.spent > total
   )
     throw Error("Enrollment mismatch");
-  const result9 = rolling(plan,x.inputs??plan.samples,b.to,b.amount,assessment.spent);
-  const current=x.inputs?await x.query<bigint[]>("window"):plan.samples;
-  const updated=rolling(plan,current,b.to,b.amount,total);
+  const result9 = rolling(
+    plan,
+    x.inputs ?? plan.samples,
+    b.to,
+    b.amount,
+    assessment.spent,
+  );
+  const current = x.inputs ? await x.query<bigint[]>("window") : plan.samples;
+  const updated = rolling(plan, current, b.to, b.amount, total);
   if (
     Object.entries(result9).some(
       ([key, value]) => assessment[key as keyof typeof result9] !== value,
@@ -155,7 +168,8 @@ export async function load9(
       throw Error("Weight mismatch");
     const result = evaluate(w, b.amount, !!prior);
     const checks = {
-      ...(x.inputs?{samples:x.inputs.map(String)}:{}),mandate: x.identity,
+      ...(x.inputs ? { samples: x.inputs.map(String) } : {}),
+      mandate: x.identity,
       risk,
       ref: x.memo,
       previous: prior ? priorHash : null,
@@ -210,7 +224,7 @@ export async function audit9(
   receipts: Record<string, string>,
   pairs: Record<number, Evidence[]>,
 ) {
-  const hash = receipts[(c.wasm===wasm10?"v10-":"v9-") + id + "-settle"];
+  const hash = receipts[(c.wasm === wasm10 ? "v10-" : "v9-") + id + "-settle"];
   const x = await load9(n, c, id, entry, history);
   if (x.cancelled || x.prior) throw Error("Missing payment record");
   if (x.o.done) {
@@ -258,7 +272,8 @@ export async function audit9(
     amount: String(x.o.amount),
     to: x.o.to,
     risk: x.risk,
-    ...(x.inputs?{samples:x.inputs.map(String)}:{}),mandate: x.identity,
+    ...(x.inputs ? { samples: x.inputs.map(String) } : {}),
+    mandate: x.identity,
     paid: x.o.done,
     previous: null,
     ledger: x.o.done ? x.paid!.ledger : x.o.ledger,

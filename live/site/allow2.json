@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "model": "1695b41a723d06ece119ed2d5f6009dacc43ac6cabcac1f3d132b5b58d2de28a",
+  "account": "GA4GBLEITL2EUDTO7VEY76QMTBBKLH7NQRUJ6NN3TW6AZJEHAR26OVNV",
+  "seal": {
+    "account": "GA4GBLEITL2EUDTO7VEY76QMTBBKLH7NQRUJ6NN3TW6AZJEHAR26OVNV",
+    "hash": "ec201dd4fc5540421adba51c58a3bd4aad00bc2ed7acff6ce6c71c9fe98f157b",
+    "ledger": 6463625,
+    "receipt": null,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/ec201dd4fc5540421adba51c58a3bd4aad00bc2ed7acff6ce6c71c9fe98f157b",
+    "digest": "23cf78f78cad29ddc927680d5ea4152ff090c51bc1e26d15c0da151b212795f7"
+  },
+  "open": {
+    "account": "GA4GBLEITL2EUDTO7VEY76QMTBBKLH7NQRUJ6NN3TW6AZJEHAR26OVNV",
+    "hash": "095a44583e8fff2a1174bc3d84ec25675f83b4d3c39e0d9a95c39b46fbe6302f",
+    "ledger": 6463637,
+    "receipt": {
+      "digest": "23cf78f78cad29ddc927680d5ea4152ff090c51bc1e26d15c0da151b212795f7",
+      "mask": 0,
+      "model": "1695b41a723d06ece119ed2d5f6009dacc43ac6cabcac1f3d132b5b58d2de28a",
+      "passed": false,
+      "tn": 10,
+      "tp": 0
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/095a44583e8fff2a1174bc3d84ec25675f83b4d3c39e0d9a95c39b46fbe6302f"
+  }
+}

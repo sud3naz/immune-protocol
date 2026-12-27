@@ -1,0 +1,94 @@
+{
+  "matched": false,
+  "new_scores": [
+    8636,
+    8665,
+    8665,
+    8665,
+    8636,
+    8863,
+    9090,
+    4545
+  ],
+  "order": {
+    "applicants": [
+      {
+        "eligible": true,
+        "family": 1,
+        "flow": false,
+        "index": 0,
+        "points": 8636
+      },
+      {
+        "eligible": true,
+        "family": 2,
+        "flow": false,
+        "index": 1,
+        "points": 8636
+      },
+      {
+        "eligible": true,
+        "family": 3,
+        "flow": false,
+        "index": 2,
+        "points": 8636
+      },
+      {
+        "eligible": true,
+        "family": 4,
+        "flow": true,
+        "index": 3,
+        "points": 8636
+      },
+      {
+        "eligible": true,
+        "family": 5,
+        "flow": true,
+        "index": 4,
+        "points": 8636
+      },
+      {
+        "eligible": true,
+        "family": 1,
+        "flow": false,
+        "index": 5,
+        "points": 8863
+      },
+      {
+        "eligible": true,
+        "family": 1,
+        "flow": true,
+        "index": 6,
+        "points": 9090
+      },
+      {
+        "eligible": false,
+        "family": 8,
+        "flow": true,
+        "index": 7,
+        "points": 4545
+      }
+    ],
+    "fixture": true,
+    "pool": "CCQCD7WTDLA3DU252Q37Q4O7JA4HMUYFELE7HPMHWBCD4SB3GEK4IAVI",
+    "scores": [
+      8636,
+      8636,
+      8863,
+      8636,
+      9090
+    ],
+    "selected": [
+      1,
+      2,
+      5,
+      3,
+      6
+    ],
+    "vault": "CB76PKAOC5LBYBH4THVOZGG3U6Y4NUBWGBZVEIN4NCWHUUHRU2BNGNPE"
+  },
+  "paid": 0,
+  "reserve": 10000,
+  "synthetic": true,
+  "vault": 1000000
+}

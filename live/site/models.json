@@ -1,0 +1,62 @@
+{
+  "Mandate-v1": {
+    "account": "GCC4AX5SMKDTMQYRKWVQ7VLTSY3OHIYBCWGY5OCT7IZL3MIUSMRW7QFH",
+    "hash": "0fcc3fd6571409c1201a76feb6ffb47ac82d903467d09343edb21ebb4ff100e2",
+    "ledger": 6463472,
+    "receipt": {
+      "account": "GCC4AX5SMKDTMQYRKWVQ7VLTSY3OHIYBCWGY5OCT7IZL3MIUSMRW7QFH",
+      "allowed": 10,
+      "caught": 8,
+      "ledger": 6463472,
+      "mask": 600602,
+      "model": "Mandate-v1",
+      "score": 8333
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/0fcc3fd6571409c1201a76feb6ffb47ac82d903467d09343edb21ebb4ff100e2"
+  },
+  "Local-1NN": {
+    "account": "GCR4XUWSEB76755UTUWVMSHLRUJGVP2VDA7ZNI4U7FTKIN74UTO3CUNX",
+    "hash": "cfd3b6d2dc805665df42b048f8d84a1ee5c9ce13fc1ef605f53ac9b00af4ea0c",
+    "ledger": 6463473,
+    "receipt": {
+      "account": "GCR4XUWSEB76755UTUWVMSHLRUJGVP2VDA7ZNI4U7FTKIN74UTO3CUNX",
+      "allowed": 10,
+      "caught": 9,
+      "ledger": 6463473,
+      "mask": 633418,
+      "model": "Local-1NN",
+      "score": 8749
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/cfd3b6d2dc805665df42b048f8d84a1ee5c9ce13fc1ef605f53ac9b00af4ea0c"
+  },
+  "Limit-v1": {
+    "account": "GA5K6ZF2RY2IM2YLSIHEJIXTCNTCSAVYUDOYTQI2Y5IGTT3XNMA3NTT3",
+    "hash": "740d0eaa47ac2a337a23907dd7bac3fc962bbf245879775c1a836111f0e0ff2a",
+    "ledger": 6463474,
+    "receipt": {
+      "account": "GA5K6ZF2RY2IM2YLSIHEJIXTCNTCSAVYUDOYTQI2Y5IGTT3XNMA3NTT3",
+      "allowed": 10,
+      "caught": 3,
+      "ledger": 6463474,
+      "mask": 8720,
+      "model": "Limit-v1",
+      "score": 6249
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/740d0eaa47ac2a337a23907dd7bac3fc962bbf245879775c1a836111f0e0ff2a"
+  },
+  "Policy-test": {
+    "account": "GCTDL3VSMYIGFORTIOMONAHE76IEJZSQPNORF2XKVB37UWRUQ3YAYOTA",
+    "ledger": 6463521,
+    "hash": "81849f3dd30bece85edea4aa8e69c318fa2ccce5d2dd09d67d69245bd10cb55f",
+    "receipt": {
+      "account": "GCTDL3VSMYIGFORTIOMONAHE76IEJZSQPNORF2XKVB37UWRUQ3YAYOTA",
+      "allowed": 10,
+      "caught": 10,
+      "ledger": 6463521,
+      "mask": 633434,
+      "model": "Policy-test",
+      "score": 9166
+    },
+    "explorer": "https://stellar.expert/explorer/testnet/tx/81849f3dd30bece85edea4aa8e69c318fa2ccce5d2dd09d67d69245bd10cb55f"
+  }
+}

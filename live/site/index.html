@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IMMUNE / Stellar treasury controls</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="ten.css" />
+    <script src="ten-app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/"
+          ><img src="mark.svg" width="31" alt="" /> IMMUNE</a
+        ><span class="tag">STELLAR TESTNET</span
+        ><a href="demo.mp4">Watch demo ↗</a><a href="lab.html">Guardian lab</a
+        ><a class="kit" href="guardian-kit.zip">Get SDK ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>01 / ACCOUNTS PAYABLE &nbsp; · &nbsp; V10</small>
+          <h1>Three signed invoices.<br />One payment.</h1>
+        </div>
+        <p>
+          IMMUNE checks each payment against what a company actually paid.
+          Follow a Stellar vault as it learns from a transfer and holds two
+          unusual requests.
+        </p>
+      </section>
+      <div class="desk">
+        <aside>
+          <div class="title">BEANCOUNT <span>3 BILLS</span></div>
+          <div id="invoices"></div>
+          <p>
+            Each demo invoice carries two valid signatures. All three have the
+            same approval note.
+          </p>
+        </aside>
+        <article aria-live="polite">
+          <div class="title">
+            <span id="ticket"></span><span id="stamp"></span>
+          </div>
+          <h2 id="headline"></h2>
+          <p id="why"></p>
+          <div class="chart">
+            <div class="title">
+              PAYMENT MEMORY <span>STROOPS · 10⁻⁷ XLM</span>
+            </div>
+            <div id="bars"></div>
+            <div class="axis">
+              <span>Oldest</span><span>Last paid</span><span>Request</span>
+            </div>
+          </div>
+          <div class="facts">
+            <div>Median<b id="median"></b></div>
+            <div>Book signatures<b>2 of 2</b></div>
+            <div>Qwen note check<b id="llm"></b></div>
+            <div>Vault transfer<b id="transfer"></b></div>
+          </div>
+          <div class="actions">
+            <button id="verify">Verify on Stellar →</button
+            ><a id="tx" target="_blank" rel="noopener">Settlement ↗</a>
+          </div>
+          <div id="report" role="status"></div>
+        </article>
+      </div>
+      <section class="details">
+        <div>
+          <small>02 / WITNESSES</small>
+          <h3>Three separate machines</h3>
+          <p>
+            Each Ubuntu VM checks the books, reads Stellar, runs Qwen locally
+            and signs two reports. Three guardians submit paired reports to
+            Soroban. The machines share one GitHub administrator.
+          </p>
+          <div id="machines"></div>
+        </div>
+        <div>
+          <small>03 / RECONCILIATION</small>
+          <h3>Follow the money</h3>
+          <p>
+            Only a confirmed XLM transfer updates the nine-payment window and
+            posts a settlement to the journal. A hold leaves the payable open.
+          </p>
+          <div id="post"></div>
+          <a href="journal.txt">Read the journal ↗</a>
+        </div>
+      </section>
+      <details>
+        <summary>Inspect the rule and its limits</summary>
+        <p>
+          The vault checks the signed starting profile and the current nine
+          payments. An upward deviation must exceed both 25% of the median and a
+          modified Z score of 3.5. Other controls include a fixed limit, a total
+          budget and the approved recipient. The contract rechecks the current
+          policy before transferring.
+        </p>
+        <p>
+          One vendor profile, synthetic bills and Testnet XLM. The seed is nine
+          payment operations in one transaction. All machines run the same Qwen
+          model on the approval note. The deterministic rules explain both
+          holds. Boot IDs and model outputs are signed claims. There is no
+          hardware attestation, independent corporate custody or verified loss
+          in this trial.
+        </p>
+      </details>
+      <footer>
+        <a href="ten.json">Vault manifest</a
+        ><a href="ten-records.json">Signed reports</a
+        ><a href="archive10.json">Archived XDR</a
+        ><a href="audit10.json">Audit export</a
+        ><a href="lab.html#arena">Blind arena</a
+        ><a href="lab.html#premium">Reward tests</a>
+      </footer>
+    </main>
+  </body>
+</html>
