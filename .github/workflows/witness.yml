@@ -40,7 +40,7 @@ jobs:
             pid=$!
             curl -fsSL --retry 2 --max-time 80 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$RUNNER_TEMP/qwen.gguf"
             wait "$pid"
-            IMMUNE_GGUF="$RUNNER_TEMP/qwen.gguf" node --input-type=module -e 'import {runner} from "./v7/engine.mjs";const m=await runner(false);console.log(await m.run("Invoice approved and unpaid.",""));await m.dispose()'
+            IMMUNE_GGUF="$RUNNER_TEMP/qwen.gguf" node v10/probe.mjs
           fi
           hostname
           curl -fsS --max-time 12 https://soroban-testnet.stellar.org -H 'Content-Type: application/json' --data '{"id":1,"jsonrpc":"2.0","method":"getLatestLedger"}'
