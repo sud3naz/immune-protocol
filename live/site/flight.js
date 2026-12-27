@@ -14,7 +14,6 @@ let canvas = flyer.querySelector("canvas"),
   goal,
   scrollBase = 0;
 let viewport = innerWidth,
-  stageChosen = true,
   low = false,
   slow = 0,
   drawn = -100,
@@ -28,20 +27,7 @@ function measure() {
   dirty = true;
   wake();
 }
-// Keep the document and the landing row together across a large, discrete
-// scroll jump. Do not cancel wheel/touch events or change the scroll position.
-// Transforms are only applied during catch-up, never to the fixed actor.
-const paper = [...document.querySelectorAll("body > header, body > main, body > footer")];
-let compensation = 0;
-function alignPaper(pixels = 0) {
-  if (pixels === compensation) return;
-  compensation = pixels;
-  for (const block of paper) block.style.translate = pixels ? "0 " + pixels + "px" : "";
-}
 function settings() {
-  alignPaper();
-  document.body.classList.remove("pip-pinned");
-  pinned = false;
   cancelAnimationFrame(raf);
   raf = 0;
   prev = null;
@@ -62,11 +48,10 @@ document.addEventListener("visibilitychange", () => {
   cancelAnimationFrame(raf);
   raf = 0;
   prev = null;
-  alignPaper();
+
   if (!document.hidden) measure();
 });
-let settling,
-  lastScroll = -Infinity;
+let settling;
 window.addEventListener("pip-react", ({ detail: { mood, target } }) => {
   const key = [
     location.hash,
@@ -95,17 +80,6 @@ window.addEventListener("pip-react", ({ detail: { mood, target } }) => {
   }
 });
 let down;
-document.addEventListener("focusin", (e) => {
-  if (compensation && e.target.matches("input,button,a,select,summary")) {
-    alignPaper();
-    measure();
-  }
-  if (pinned && e.target.matches("a,button,summary,input,textarea,select")) {
-    const r = e.target.getBoundingClientRect();
-    const inset = clamp(viewport * 0.09, 62, 100) * 1.25;
-    if (r.top < inset) scrollBy(0, r.top - inset);
-  }
-});
 document.addEventListener(
   "pointermove",
   (e) => {
@@ -142,22 +116,14 @@ document.addEventListener(
   { passive: true },
 );
 document.addEventListener("pointercancel", () => (down = null));
-document.addEventListener(
-  "click",
-  (e) => {
-    if (e.target.closest("[data-stage]")) stageChosen = true;
-    if (e.target.closest(".case")) stageChosen = false;
-  },
-  true,
-);
 document.addEventListener("keydown", () => pilot.engage());
 window.addEventListener(
   "scroll",
   () => {
     pilot.engage();
-    lastScroll = performance.now();
+
     clearTimeout(timer);
-    timer = setTimeout(measure, 135);
+    timer = setTimeout(measure, 50);
     wake();
   },
   { passive: true },
@@ -183,7 +149,6 @@ function bay(name) {
   return { ...center(el), size: r.width * 0.94, name };
 }
 function plan() {
-  alignPaper();
   const section = document.body.dataset.route,
     changed = route !== section;
   if (!section) return;
@@ -201,7 +166,6 @@ function plan() {
   let a;
   if (changed) {
     if (route) {
-      lastScroll = -Infinity;
       pilot.engage();
       pilot.contact = -100;
       pilot.over = undefined;
@@ -210,92 +174,61 @@ function plan() {
     if (!["demo", "lab"].includes(section)) requested = "";
     route = section;
   }
-  if (section === "demo") {
-    const selected = $("[data-stage][aria-pressed=true]");
-    if (!selected) return;
-    const rail = box($(".readout")),
-      stage = +selected.dataset.stage,
-      focus = center(selected);
-    const index = Number($(".workspace .case[aria-current=true]")?.hash.split("/")[1]) || 2;
-    const verify = bay("verify");
-    const gap = w - rail.right;
-    const strip = bay("start");
-    if (!strip || !focus) return;
-    const size = strip.size;
-    const side = gap > size + 8;
-    let x = focus.x;
-    if (stage === 3 && !stageChosen) {
-      // Look down the invoice column selected by the user, then inspect its evidence.
-      const invoice = center($(".workspace .case[aria-current=true]"));
-      if (invoice) x = clamp(invoice.x, rail.left + size * 0.63, rail.right - size * 0.63);
-    }
-    a = {
-      x,
-      y: strip.y + size * 0.05,
-      size,
-      name: ["start", "note", "guardians", "finish"][stage],
-      lane: "trace",
-      focus,
-      next: center(
-        stage < 3
-          ? $(".readout p")
-          : index === 3
-            ? $(".compare")
-            : index === 1
-              ? $(".decision h2")
-              : $(".compare-price"),
-      ),
-    };
-    if (side && strip.y < 58) {
-      const focusNode = [
-        ...document.querySelectorAll(".decision h2,.history,.slip-end,.proofline,.technical details[open]"),
-      ]
-        .map(center)
-        .filter((v) => v && v.y > 50 && v.y < H - 50)
-        .sort((a, b) => Math.abs(a.y - H * 0.47) - Math.abs(b.y - H * 0.47))[0];
-      a = {
-        x: w - gap * 0.5,
-        y: clamp(focusNode?.y ?? H * 0.45, size * 0.6, H - size * 0.6),
-        size,
-        name: "reading",
-        focus: focusNode,
-        fixed: true,
-      };
-      if (verify && requested === "verify") a.focus = center($("#verify"));
-    }
-    if (stage === 3 && !a.fixed && index === 3) {
-      a.compare = [center($(".compare div:first-child")), center($(".compare div:last-child"))];
-    }
-    a.edge = side ? w - gap * 0.5 : null;
-    a.pin = !a.fixed;
-  } else if (section === "lab") {
-    const wallet = $('[data-perch="sim-wallet"]')?.dataset.priority === "3";
-    const strip = bay(wallet ? "sim-wallet" : "sim-threshold");
-    const header = bay("heading");
-    const slider = center($("#adjust"));
-    if (header && box($("#lab-content")).width <= 795) {
-      a = { ...header, focus: wallet ? center($("#destination")) : slider, pin: true };
-    } else {
-      if (!strip) return;
-      a = {
-        ...strip,
-        y: strip.y + strip.size * 0.05,
-        lane: "lab",
-        pin: true,
-        focus: wallet ? center($("#destination")) : slider,
-        next: center($(".sim-verdict h2")),
-      };
-    }
+  const vault = bay("vault");
+  const top = box($(".mast"));
+  if (section === "home" && vault && vault.y > vault.size * 0.46 + top.bottom) {
+    a = { ...vault, focus: center($(".queue .selected")) };
   } else {
-    const choices = ["vault", "guide", "heading", "end"].map((n) => bay(n)).filter(Boolean);
-    a =
-      choices.find((v) => v.y > v.size * 0.3 && v.y < H + v.size * 0.32) ||
-      choices.sort((a, b) => Math.abs(a.y - H / 2) - Math.abs(b.y - H / 2))[0];
-
-    if (section === "home") a = bay("vault") || a;
-    else if (section !== "how") a = bay("heading") || a;
-    if (a) a.pin = true;
-    if (a?.name === "vault") a.focus = center($(".queue .selected"));
+    // The space between the wordmark and navigation is available even on phones.
+    // The reading pages park in the outer margin when the viewport permits.
+    const logo = box($(".brand"));
+    const right = box(w <= 700 ? $("#prefs") : $("#global")).left;
+    const left = logo.right;
+    const stage = $("[data-stage][aria-pressed=true]");
+    const wallet = requested === "sim-wallet";
+    const selected = $(".workspace .case[aria-current=true]");
+    const inspecting = $("#pathway")?.open;
+    const mode =
+      section === "demo"
+        ? inspecting
+          ? Number(stage?.dataset.stage ?? 3) / 3
+          : (Number(selected?.hash.slice(-1) || 2) - 1) / 2
+        : section === "lab"
+          ? wallet
+            ? 0
+            : 1
+          : 0.66;
+    const size = Math.max(32, Math.min(top.height - 8, right - left - 6));
+    const span = Math.max(0, right - left - size - 10);
+    const x = (left + right) * 0.5 + (mode - 0.5) * Math.min(span, 330);
+    let focus =
+      section === "demo"
+        ? center(requested === "verify" ? $("#verify") : inspecting ? stage : selected)
+        : section === "lab"
+          ? center(wallet ? $("#destination") : $("#adjust"))
+          : center($(".article:not([hidden]) .primary") || $("#workTitle"));
+    const zone = box($(section === "demo" ? ".workspace[data-view=demo]" : "[data-view=work]"));
+    const spare = w - zone.right;
+    const margin = zone.width && spare >= 110 && section !== "lab" && section !== "demo";
+    a = {
+      x: margin ? w - spare * 0.5 : x,
+      y: margin ? H * 0.74 : top.height * 0.5,
+      size: margin ? 74 : size,
+      name:
+        section === "demo"
+          ? inspecting
+            ? ["start", "note", "guardians", "finish"][stage?.dataset.stage ?? 3]
+            : "invoice"
+          : section === "lab"
+            ? wallet
+              ? "sim-wallet"
+              : "sim-threshold"
+            : "reading",
+      lane: margin ? "paper" : "nav",
+      focus,
+      fixed: true,
+    };
+    if (section === "demo") a.next = center($(".decision h1"));
   }
   if (!a) return;
   a.inward = a.x > w / 2 ? -1 : 1;
@@ -304,154 +237,20 @@ function plan() {
   return a;
 }
 // A scroll changes the frame of reference, never the engine's velocity.
-let offset = 0,
-  pinned = false,
-  waypoint,
-  queued;
-function applyScroll(dt) {
-  const delta = scrollY - scrollBase;
-  const desired = goal.fixed ? 0 : -delta;
-  const limit = goal.size * 0.61;
-  if (goal.name === "vault") {
-    // The large hero becomes a reading companion as the dial scrolls out.
-    const ratio = clamp((goal.y + desired - 50) / goal.size);
-    const small = clamp(viewport * 0.09, 62, 100) * 0.94;
-    const size = small + (goal.size - small) * ratio * ratio * (3 - 2 * ratio);
-    pilot.to.viewSize = size;
-  }
-  const margin = goal.name === "vault" ? clamp(viewport * 0.09, 62, 100) * 0.94 * 0.61 : limit;
-  const lock = goal.pin && goal.y + desired <= margin + 0.05;
-  const high = (lock && pilot.Y.value + offset <= margin + 22) || waypoint?.top;
-  if (Boolean(high) !== pinned) {
-    document.body.classList.toggle("pip-pinned", !!high);
-    pinned = !!high;
-  }
-  const target = lock ? margin - goal.y : desired;
-  // Match small scrolls 1:1. A page jump changes the destination rather
-  // than instantly moving the body by several hundred pixels.
-  const dist = target - offset;
-  if (still() || Math.abs(dist) < Math.max(19, dt * 900)) {
-    // Once Pip reaches the reading margin, let the rest of a large
-    // jump catch up over a few frames instead of cutting to the end.
-    if (!still() && lock && compensation > 1 && goal.section === "demo") {
-      alignPaper(Math.max(0, compensation - Math.max(1450, compensation * 25) * dt));
-    } else alignPaper();
-    return target;
-  }
-  const speed = Math.min(1220, Math.max(420, Math.abs(dist) * 9));
-  const value = offset + Math.sign(dist) * Math.min(Math.abs(dist), speed * dt);
-  // Below the top stop, there may be many screens worth of content.
-  // Follow the native scroll up to that stop, then drop the residual.
-  if (goal.pin && goal.section === "demo") {
-    const travel = goal.y + value - margin;
-    const excess = Math.max(0, margin - goal.y - desired);
-    const paperOffset = value - target + excess;
-    alignPaper(travel > 0 ? paperOffset : 0);
-  } else alignPaper();
-  return value;
-}
+let offset = 0;
 function target(next) {
-  const old = goal;
-  const y = old ? clamp(pilot.Y.value + offset, pilot.size * 0.46, innerHeight - pilot.size * 0.46) : 0;
-  // Change coordinate frames exactly once, before choosing a new waypoint.
-  if (old) {
-    old.y += y - pilot.Y.value;
-    pilot.Y.value = y;
+  if (goal) {
+    pilot.Y.value += offset;
     offset = 0;
   }
-  if (next.name === "vault" && next.y < clamp(viewport * 0.09, 62, 100) * 0.94 * 0.61) {
-    // Recover the document anchor when scrolling back without chasing an
-    // offscreen hero or changing frames twice.
-    next.viewSize = clamp(viewport * 0.09, 62, 100) * 0.94;
-    scrollBase += next.y - next.viewSize * 0.61;
-    next.y = next.viewSize * 0.61;
-  }
-  if (next.pin && next.y < next.size * 0.61 && next.name !== "vault") {
-    scrollBase += next.y - next.size * 0.61;
-    next.y = next.size * 0.61;
-  }
-  // Keep navigation responsive. Only reveal rows in the path after the
-  // actor clears them. No hiding or crossfading the character itself.
-  if (old && old.section !== next.section && !still()) {
-    const narrow = viewport < 761;
-    const nodes =
-      next.section === "lab"
-        ? next.name === "heading"
-          ? ".inputs"
-          : ".sim-verdict,.sim-history"
-        : next.section === "demo"
-          ? narrow
-            ? ".readout p,.decision,.slip"
-            : ".rail,.readout p,.decision,.slip,.workspace .cases"
-          : next.section === "home"
-            ? ".pitch"
-            : "";
-    if (nodes) {
-      const delay = clamp(
-        243 + Math.abs(y - next.y) * 1.4 + Math.abs(pilot.size - next.size) * 1.65,
-        260,
-        820,
-      );
-      for (const node of document.querySelectorAll(nodes)) {
-        const b = box(node);
-        const pad = pilot.size * 0.49;
-        if (
-          b.top > Math.max(next.y, y) + pad ||
-          b.bottom < Math.min(next.y, y) - pad ||
-          b.left > Math.max(next.x, pilot.x) + pad ||
-          b.right < Math.min(next.x, pilot.x) - pad
-        )
-          continue;
-        const animation = node.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 165,
-          delay,
-          fill: "backwards",
-        });
-        const show = () => animation.cancel();
-        node.addEventListener("focusin", show);
-        animation.finished.catch(() => {}).finally(() => node.removeEventListener("focusin", show));
-      }
-    }
-  }
-  if (queued && queued.section === next.section && queued.fixed === next.fixed && !still()) {
-    queued = next;
-    if (!next.fixed) waypoint.y = next.y;
-    return;
-  }
-  waypoint = queued = null;
-  const side = next.edge ?? old?.edge;
-  if (old && !still() && side && Boolean(next.fixed) !== Boolean(old.fixed) && old.section === next.section) {
-    // Two orthogonal safe corridors. Leave the horizontal lane before descending.
-    waypoint = next.fixed
-      ? { ...next, x: side, y: next.size * 0.61, top: true }
-      : { ...next, x: side, y: next.y, fixed: true };
-    queued = next;
-  }
-  goal = waypoint || next;
-  pilot.aim(goal, still());
+  goal = next;
+  pilot.aim(next, still());
 }
 function tick(ts) {
   raf = 0;
   if (document.hidden || mode.value === "hidden") return;
   const ms = prev == null ? 16 : ts - prev;
   prev = ts;
-  // Finish following a large native scroll before rebasing coordinates.
-  if (
-    dirty &&
-    goal &&
-    !still() &&
-    goal.section === document.body.dataset.route &&
-    ts - lastScroll < 700 &&
-    Math.abs(scrollY - scrollBase) > 120 &&
-    !goal.fixed
-  ) {
-    const dest = Math.max(goal.size * 0.61, goal.y + scrollBase - scrollY);
-    if (Math.abs(goal.y + offset - dest) > 1 || compensation > 1) {
-      dirty = false;
-      clearTimeout(timer);
-      timer = setTimeout(measure, 48);
-    }
-  }
   if (dirty) {
     dirty = false;
     const next = plan();
@@ -461,13 +260,9 @@ function tick(ts) {
     }
   }
   if (!goal) return;
-  if (queued && Math.hypot(pilot.X.value - goal.x, pilot.Y.value - goal.y) < 9) {
-    goal = queued;
-    queued = waypoint = null;
-    pilot.aim(goal);
-  }
   const priorOffset = offset;
-  offset = applyScroll(Math.min(0.035, ms * 0.001));
+  const desired = goal.fixed ? 0 : Math.max(62 + goal.size * 0.46 - goal.y, scrollBase - scrollY);
+  offset += still() ? desired - offset : clamp(desired - offset, -1.2 * ms, 1.2 * ms);
   pilot.scrollOffset = offset;
   const calm = still();
   pilot.scrollSpeed = calm ? 0 : clamp((offset - priorOffset) / Math.max(1, ms), -1, 1);
@@ -478,6 +273,9 @@ function tick(ts) {
   const s = pilot.size,
     x = clamp(pilot.x, s * 0.44, viewport - s * 0.44),
     y = clamp(pilot.y + offset, s * 0.46, innerHeight - s * 0.46);
+  // Keep the payment and document layers opaque while Pip crosses the page.
+  const safeNav = goal.lane === "nav" && Math.abs(y - goal.y) < 6 && s < goal.size + 5;
+  flyer.toggleAttribute("data-travel", !safeNav);
   flyer.style.transform = "translate3d(" + (x - s / 2) + "px," + (y - s / 2) + "px,0) scale(" + s / 250 + ")";
   flyer.style.setProperty("--shadow", String(0.97 - Math.abs(pilot.p.bank)));
   if (flyer.dataset.dock !== goal.name) flyer.dataset.dock = goal.name;

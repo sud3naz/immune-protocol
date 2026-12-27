@@ -1,47 +1,24 @@
-import { icon } from "./navigation.js";
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
-  lab: [
-    "Try a payment",
-    "Payment simulator",
-    "Change a request and see which vault rules apply. No AI call, signature or transfer.",
-  ],
-  models: [
-    "Model practice",
-    "Model practice",
-    "Test your decisions on public cases before entering a blind round.",
-  ],
-  arena: [
-    "Arena",
-    "Blind challenge arena",
-    "Inspect past rounds and see how a model qualified for a guardian seat.",
-  ],
-  rank: [
-    "Leaderboard",
-    "Leaderboard",
-    "Compare public practice scores. Ranking does not grant payment authority.",
-  ],
+  lab: ["Simulator", "Payment simulator", "Local simulation. No AI call, signature or transfer."],
+  models: ["Model practice", "Model practice", "Score 20 public cases before entering a blind round."],
+  arena: ["Arena", "Blind challenge arena", "Compare recorded results on Stellar Testnet."],
+  rank: ["Leaderboard", "Leaderboard", "Public practice scores do not grant voting rights."],
   proof: [
     "Voting rights",
     "Voting rights",
-    "Compare a guardian vote with an observation in an earlier Testnet trial.",
+    "Compare a vote with an observation in an earlier Testnet trial.",
   ],
-  developers: [
-    "Quickstart",
-    "Guardian SDK",
-    "Inspect an invoice, connect your own model or reproduce the trial.",
-  ],
-  mcp: ["MCP", "Connect via MCP", "Give an AI client read-only access to the Testnet demo over local stdio."],
-  records: [
-    "Records",
-    "Evidence library",
-    "Inspect the files used by the payment replay or download the originals.",
-  ],
+  developers: ["Quickstart", "Quickstart", "Verify the sample payments locally. No wallet or keys required."],
+  connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
+  stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
+  mcp: ["MCP integration", "MCP integration", "Give your AI client read-only access over local stdio."],
+  records: ["Evidence library", "Evidence library", "Inspect or download the original Testnet records."],
   archive: [
     "Research archive",
     "Research archive",
-    "Earlier experiments use separate contracts and policies. Their results do not describe the current vault.",
+    "These earlier experiments used separate contracts and policies.",
   ],
   nine: ["Payment history"],
   eight: ["Duplicate payments"],
@@ -50,7 +27,7 @@ const pages = {
   premium: ["Rewards"],
 };
 const lab = ["lab", "models", "arena", "rank", "proof"],
-  docs = ["developers", "mcp", "records", "archive"],
+  docs = ["developers", "connect", "mcp", "stellar", "records", "archive"],
   experiments = ["nine", "eight", "seven", "verified", "premium"];
 const aliases = {
   practice: "verified",
@@ -70,7 +47,11 @@ const aliases = {
   content: "home",
 };
 const files = [
-  ["bills10.json", "Invoices", "Three synthetic requests from DEMO-LABS."],
+  [
+    "bills10.json",
+    "Invoices",
+    "Synthetic invoices V10-001, V10-002 and V10-003. Amounts are in stroops. V10-002 requests 124500 stroops (0.01245 XLM).",
+  ],
   ["history10.json", "Starting payments", "Nine payment operations in a single Testnet transaction."],
   ["plan10.json", "Payment policy", "Approved wallet, initial amounts and operator identifiers."],
   [
@@ -123,6 +104,46 @@ function directory() {
   );
 }
 directory();
+const search = document.createElement("input");
+search.type = "search";
+search.placeholder = "Find an invoice ID, name or file type";
+search.setAttribute("aria-label", "Find evidence");
+const empty = document.createElement("p");
+empty.textContent = "No matching files.";
+empty.hidden = true;
+filesBox.prepend(search, empty);
+const rows = [...filesBox.querySelectorAll("details")];
+rows.forEach((el, i) => {
+  const meta = document.createElement("small");
+  meta.textContent = files[i][0];
+  el.querySelector("summary").append(meta);
+  if (i === 0)
+    el.querySelector("p").insertAdjacentHTML(
+      "beforeend",
+      ' <a href="#demo/2/rules">Check the rule</a> · <a href="#demo/2/proof">Verify receipt</a>',
+    );
+});
+search.oninput = () => {
+  rows.forEach(
+    (el, i) => (el.hidden = !files[i].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())),
+  );
+  empty.hidden = rows.some((el) => !el.hidden);
+};
+function preferences(open) {
+  $("prefs").setAttribute("aria-expanded", String(open));
+  $("prefBox").hidden = !open;
+}
+$("prefs").onclick = () => preferences($("prefBox").hidden);
+for (const name of ["click", "focusin"])
+  document.addEventListener(name, (e) => {
+    if (!e.target.closest(".behavior")) preferences(false);
+  });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("prefBox").hidden) {
+    preferences(false);
+    $("prefs").focus();
+  }
+});
 $("archive-index").innerHTML =
   experiments
     .map(
@@ -194,14 +215,20 @@ document.addEventListener("click", (e) => {
 });
 const tabs = (group, key) => {
   const tab = $("tabs");
-  const names = group
-    .map((id) => '<a href="#' + id + '">' + icon(id) + (pages[id]?.[0] || "Index") + "</a>")
-    .join("");
-  if (tab.dataset.names !== names) {
-    tab.innerHTML = names;
-    tab.dataset.names = names;
-  }
+  const names = group.map((id) => '<a href="#' + id + '">' + (pages[id]?.[0] || "Index") + "</a>").join("");
+  tab.innerHTML = names;
   mark("tabs", key);
+  if (group === docs) {
+    for (const [i, title] of [
+      [0, "Guardian SDK"],
+      [1, "Integration"],
+      [3, "Verification"],
+    ]) {
+      const label = document.createElement("strong");
+      label.textContent = title;
+      tab.querySelectorAll("a")[i].before(label);
+    }
+  }
   const select = $("mobileTabs");
   select.innerHTML = group
     .map(
@@ -234,6 +261,8 @@ async function render() {
   const selection = Number(num) >= 1 && Number(num) <= 3 && Number.isInteger(+num) ? +num : remember;
   if (key === "demo") remember = selection;
   document.body.dataset.route = key;
+  document.body.dataset.area = group;
+  preferences(false);
   menu(false);
   mark("global", group);
   document.querySelectorAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== view));
@@ -270,28 +299,7 @@ async function render() {
       const db = await evidence();
       if (turn !== revision) return;
       queue(cases, db, selection);
-      const filter = $("outcomes");
-      if (!filter.children.length) {
-        const count = db.cases.filter((x) => x.paid).length;
-        filter.innerHTML =
-          '<option value="all">All (' +
-          db.cases.length +
-          ')</option><option value="paid">Released (' +
-          count +
-          ')</option><option value="held">Held (' +
-          (db.cases.length - count) +
-          ")</option>";
-        filter.hidden = false;
-      }
       const links = [...cases.children];
-      const show = (i) => filter.value === "all" || filter.value === (db.cases[i].paid ? "paid" : "held");
-      if (!stay || !show(selection - 1)) filter.value = "all";
-      const apply = () => links.forEach((link, i) => (link.hidden = !show(i)));
-      filter.onchange = () => {
-        apply();
-        if (!show(selection - 1)) location.hash = links.find((a) => !a.hidden).hash;
-      };
-      apply();
       mountDemo(root, db, selection - 1, action);
       if (stay && !action && cases.getBoundingClientRect().top < 0) {
         cases.scrollIntoView();
@@ -314,9 +322,6 @@ async function render() {
     ? "Earlier Testnet experiment · Separate from the current payment replay."
     : pages[key][2];
   window.dispatchEvent(new CustomEvent("immune-route", { detail: key }));
-  $("group").textContent =
-    group === "lab" ? "Guardian Lab" : isExperiment ? "Research archive" : "Developers";
-
   if (key === "lab") {
     if (!num && root.querySelector("#quantity")) return;
     if (!root.children.length) root.innerHTML = pending;
@@ -339,29 +344,52 @@ async function render() {
     }
   }
 }
-document.querySelectorAll(".docgrid pre").forEach((pre) => {
-  const bar = document.createElement("div"),
-    button = document.createElement("button");
-  bar.className = "codebar";
-  bar.textContent = pre.textContent.trim().startsWith("{") ? "JSON" : "Terminal";
-  button.textContent = "Copy";
+document.querySelectorAll("[data-lang]").forEach(
+  (tab) =>
+    (tab.onclick = () => {
+      for (const el of document.querySelectorAll("[data-lang]")) {
+        el.setAttribute("aria-pressed", String(el === tab));
+        $(el.dataset.lang).hidden = el !== tab;
+      }
+    }),
+);
+document.querySelectorAll(".article pre").forEach((pre) => {
+  const code = pre.textContent.trim();
+  const box = document.createElement("div"),
+    button = document.createElement("button"),
+    notice = document.createElement("span");
+  box.className = "snippet";
+  button.setAttribute("aria-label", "Copy code");
+  button.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H2V2h10v2"/></svg>';
+  notice.setAttribute("role", "status");
+  pre.before(box);
+  box.append(pre, button, notice);
+  pre.tabIndex = 0;
+  pre.replaceChildren();
+  for (const part of code.split(/("[^"]*"|^npm|^node|^python3|--[a-z-]+|MODEL_NAME|\b\d+\b)/gm)) {
+    if (!part) continue;
+    if (/^("|npm$|node$|python3$|--|MODEL_NAME$|\d+$)/.test(part)) {
+      const token = document.createElement(part.startsWith('"') || part.startsWith("-") ? "i" : "b");
+      token.textContent = part;
+      pre.append(token);
+    } else pre.append(part);
+  }
   button.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(pre.textContent);
-      button.textContent = "Copied";
+      await navigator.clipboard.writeText(code);
+      notice.textContent = "Copied";
     } catch {
-      const range = document.createRange();
-      range.selectNodeContents(pre);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent = "Selected";
+      const r = document.createRange();
+      r.selectNodeContents(pre);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      notice.textContent = "Selected";
     }
-    setTimeout(() => (button.textContent = "Copy"), 1800);
+    setTimeout(() => (notice.textContent = ""), 1550);
   };
-  bar.append(button);
-  pre.before(bar);
 });
+history.scrollRestoration = "manual";
 window.addEventListener("hashchange", render);
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a");
@@ -374,11 +402,7 @@ document.addEventListener("click", (e) => {
   if (a.hash && location.hash === a.hash && a.origin === location.origin) {
     e.preventDefault();
     if (a.hash === "#how") $("guide").scrollIntoView();
-    else if (a.classList.contains("slip-proof")) {
-      $("proofDetails").open = true;
-      document.querySelector(".proofline").scrollIntoView();
-      $("verify").focus({ preventScroll: true });
-    } else if (!a.classList.contains("case")) scrollTo(0, 0);
+    else if (!a.classList.contains("case")) scrollTo(0, 0);
   }
 });
 render();

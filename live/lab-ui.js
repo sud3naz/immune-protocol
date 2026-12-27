@@ -37,11 +37,11 @@ const levels = (items) =>
 
 const panels = new Map();
 let route;
-function panel(id, title, content, load, action = "") {
+function panel(id, content, load, action = "") {
   const root = document.getElementById(id + "-content");
   root.classList.add("gl");
   root.innerHTML = `<div class="gl-head">
-    <div><h2>${title}</h2><div id="gl-${id}-status" role="status" class="gl-status"></div></div>
+    <div id="gl-${id}-status" role="status" class="gl-status"></div>
     <div class="gl-actions">${action}<button type="button" id="gl-${id}-check"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 7A6 6 0 1 0 13.5 11M14 2v5H9"/></svg> Refresh</button></div>
   </div>${content}`;
   const fallback = id === "rank" ? "Saved demo receipts" : id === "arena" ? "Saved scores and votes" : "";
@@ -67,7 +67,7 @@ function panel(id, title, content, load, action = "") {
       status.dataset.state = "error";
       status.textContent =
         "Testnet check failed. " +
-        (id==='rank' ? '' : errorText(e)) +
+        (id === "rank" ? "" : errorText(e)) +
         (state.checked
           ? " Showing the last read. " + state.checked
           : fallback
@@ -130,7 +130,7 @@ function connect() {
     <button id="gl-get-tasks">Download cases ↓</button></div>
     <h3>Run the Guardian Kit</h3>
     <p>Use Node.js 24+ with the SDK, Python or a local MCP client. For a blind round, seal your decisions before the cutoff, then reveal them from the same device after the answer key opens.</p>
-    <div class="gl-actions"><a class="btn" href="guardian-kit.zip" download>Guardian Kit ↓</a><a href="#developers">SDK and MCP guide →</a></div>`,
+    <div class="gl-actions"><a class="btn" href="guardian-kit.zip" download>Guardian Kit ↓</a><a href="#connect">Model setup →</a><a href="#mcp">MCP guide →</a></div>`,
   );
   el("get-tasks").onclick = (e) => download(e.currentTarget);
   el("use-json").onclick = () => {
@@ -280,11 +280,10 @@ let mode,
 const connectButton = '<button type="button" class="primary" data-gl="connect">Connect a model</button>';
 panel(
   "models",
-  "Practice with 20 requests",
   `
-  <div class="gl-columns gl-practice">
+  <div class="gl-practice">
     <div>
-      <div class="gl-row gl-caption"><span>Choose a model</span><span>Score</span></div>
+      <div class="gl-row gl-caption"><span>Model</span><span>Score</span></div>
       <div role="group" aria-label="Choose a model">
         ${choices
           .map(
@@ -294,9 +293,9 @@ panel(
           .join("")}
       </div>
       <div id="gl-input" hidden>
-        <label for="gl-json">20 decisions as a JSON array</label>
-        <textarea rows="4" maxlength="4096" spellcheck="false" id="gl-json" aria-describedby="gl-help gl-feedback" placeholder="[false, true, false, …]"></textarea>
-        <p id="gl-help">Use task order. <b>true</b> stops a payment and <b>false</b> allows it. Never paste secrets.</p>
+        <label for="gl-json">Paste 20 decisions or the SDK output</label>
+        <textarea rows="4" maxlength="4096" spellcheck="false" id="gl-json" aria-describedby="gl-help gl-invalid gl-feedback" placeholder="[false, true, false, …]"></textarea>
+        <p class="gl-alert" id="gl-invalid" role="alert">Use exactly 20 true or false values in an array, decisions or stops.</p><p id="gl-help">Use task order. <b>true</b> stops a payment and <b>false</b> allows it. Never paste secrets.</p>
         ${inline("Download cases ↓", "download")}
       </div>
       <p class="gl-rule">The policy stops requests over the limit, with fewer than two approvals, a new recipient or a duplicate.</p>
@@ -307,7 +306,7 @@ panel(
       <div id="gl-practice-cases"></div>
       <details class="gl-publish" id="gl-publish">
         <summary>Publish a score to Testnet</summary>
-        <p>Your alias, decisions and score will be public. This page creates a temporary account funded by Stellar Friendbot. Reloading or closing the page discards the key. Use the <a href="#developers">SDK</a> for a persistent identity.</p>
+        <p>Your alias, decisions and score will be public. This page creates a temporary account funded by Stellar Friendbot. Reloading or closing the page discards the key. Use the <a href="#connect">SDK</a> for a persistent identity.</p>
         <label for="gl-alias">Public alias</label>
         <div class="gl-actions"><input id="gl-alias" type="text" maxlength="24" placeholder="Model name" aria-describedby="gl-alias-help" autocomplete="off">
         <button type="button" id="gl-review" class="primary" disabled>Review submission</button></div>
@@ -352,17 +351,22 @@ function choose(id) {
   const paste = mode === "paste";
   el("input").hidden = !paste;
   for (const [name] of choices) el(name).setAttribute("aria-pressed", String(mode === name));
+  el("json").removeAttribute("aria-invalid");
   const score = el("feedback"),
     grid = el("practice-cases");
   if (!posting && !published) el("result").replaceChildren();
   if (!tasks || (!matched && !panels.get("models").checked)) {
     score.innerHTML =
-      "<h3>Review each decision</h3><p>Scores and case details appear once the public practice set loads from Testnet.</p>";
+      "<h3>Practice cases</h3><p>Scores and case details appear once the public practice set loads from Testnet.</p>";
     return;
   }
   const [, , predict] = choices.find((x) => x[0] === mode);
   try {
-    report = preview(tasks, paste ? JSON.parse(el("json").value) : tasks.map(predict));
+    const raw = paste ? JSON.parse(el("json").value) : tasks.map(predict);
+    const decisions = Array.isArray(raw) ? raw : (raw.decisions ?? raw.stops);
+    if (!Array.isArray(decisions) || decisions.length !== 20 || decisions.some((v) => typeof v !== "boolean"))
+      throw Error("Invalid decisions");
+    report = preview(tasks, decisions);
   } catch {
     report = undefined;
   }
@@ -371,16 +375,14 @@ function choose(id) {
   if (!report) {
     grid.replaceChildren();
     score.innerHTML = `<h3>Score your own model</h3><p>Paste an array of exactly 20 boolean values in case order. Your results appear here.</p>`;
-    if (el("json").value.trim())
-      score.innerHTML +=
-        '<p class="gl-alert">Invalid array. Include only true or false, separated by commas and enclosed in brackets.</p>';
+    if (el("json").value.trim()) el("json").setAttribute("aria-invalid", "true");
     return;
   }
   score.innerHTML = `<div class="gl-stats">
     <div><span>Score</span><strong>${points(report.score)}</strong></div>
     <div><span>Risks caught</span><strong>${report.caught}<small> / 10</small></strong></div>
     <div><span>False alarms</span><strong>${report.falseAlarm}</strong></div>
-  </div><p>Choose a case to inspect it. ${report.missed + report.falseAlarm ? "Orange marks a wrong decision." : "All decisions match the policy."}</p>`;
+  </div><p>Choose a case to inspect it. ${report.missed + report.falseAlarm ? "Orange marks errors." : "All decisions match the policy."}</p>`;
   inspect(grid, tasks, answers, report.mask, selected, (i) => (selected = i));
 }
 for (const [id] of choices)
@@ -458,8 +460,8 @@ function board(rows) {
   boardRows = rows;
   el("board").innerHTML = rows.length
     ? `<table class="gl-rank" aria-label="Ranked practice scores">
-    <thead><tr><th scope="col">Rank</th><th scope="col">Model / Account</th><th scope="col">Risks caught</th>
-    <th scope="col">False alarms</th><th scope="col">Score · max ${points(models["Policy-test"].receipt.score)}</th><th scope="col">Ledger</th></tr></thead>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Model and account</th><th scope="col">Risks caught</th>
+    <th scope="col">False alarms</th><th scope="col">Score</th><th scope="col">Ledger</th></tr></thead>
     <tbody>${rows
       .map((r, i) => {
         const demo = demos.find((d) => d.account === r.account && d.ledger === r.ledger);
@@ -478,10 +480,9 @@ function board(rows) {
 }
 panel(
   "rank",
-  "Open practice scores",
   `
-  <p class="rank-cap">Even 20 correct decisions score ${points(models["Policy-test"].receipt.score)} after the small-sample adjustment. ${formula}</p><div id="gl-board"></div>
-  <div class="gl-end"><p>Open a model to inspect its decisions. The board lists up to 12 accounts. Demo entries are controlled examples. Names are self-reported. Practice earns no rewards.</p>
+  <p class="rank-cap">The small-sample adjustment caps a perfect score at ${points(models["Policy-test"].receipt.score)}. ${formula}</p><div id="gl-board"></div>
+  <div class="gl-end"><p>Select a model to inspect its decisions. Up to 12 accounts appear here. Names are self-reported and demo entries are controlled examples. Practice earns no rewards.</p>
     <div class="gl-links">${expert("Shadow contract", net.shadow, "contract")}</div></div>`,
   async () => {
     const { ledger, data } = await read(net, "shadow", "board");
@@ -512,12 +513,28 @@ el("board").onclick = async (e) => {
   }
 };
 
+// Both voting views compare the same five seats. Keep the seat labels
+// next to their votes on narrow screens as well.
 function votes(stop, clear, highlight = -1) {
-  return `<div class="gl-votes">${Array.from({ length: 5 }, (_, i) => {
+  return `<dl class="gl-votes">${Array.from({ length: 5 }, (_, i) => {
     const label = bit(stop, i) ? "Stop" : bit(clear, i) ? "Allow" : "—";
-    return `<div class="${bit(stop, i) ? "gl-voted" : ""}"><span>G${i + 1}${i === highlight ? "*" : ""}</span><b>${label}</b></div>`;
-  }).join("")}</div>`;
+    return `<div><dt>G${i + 1}${i === highlight ? "*" : ""}</dt><dd class="${bit(stop, i) ? "gl-alert" : ""}">${label}</dd></div>`;
+  }).join("")}</dl>`;
 }
+
+function comparison(label, headings, rows) {
+  return `<table class="gl-compare" aria-label="${label}">
+    <thead><tr><th scope="col">${label}</th>${headings.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([name, left, right]) => `<tr><th scope="row">${name}</th><td>${left}</td><td>${right}</td></tr>`).join("")}</tbody>
+  </table>`;
+}
+
+const requests = ["Active guardians", "Shadow observer"];
+const authority = [
+  "Authority",
+  "A hold requires at least three signed stop votes across both groups. G1–G3 check the mandate. G4–G5 monitor cash flow.",
+  "The observer can record an opinion in Shadow. It has no voting seat and cannot hold or release a payment.",
+];
 
 // Only live contract reads provide the vote counts, opinion and balance.
 function proof(active, passive, opinion, balance) {
@@ -530,35 +547,50 @@ function proof(active, passive, opinion, balance) {
         : "Pending";
   const n = count(active.stop),
     total = count(passive.stop | passive.clear);
-  el("compare").innerHTML = `
-    <div>
-      <div class="gl-caption">Request 00 · Active guardians</div>
-      <h3>${outcome}</h3>
-      <div class="gl-row"><strong>${xlm(active.amount)}</strong><span>${n} stop vote${n === 1 ? "" : "s"}</span></div>
-      ${votes(active.stop, active.clear)}
-      <p>The vault needs at least three signed stop votes across both groups. G1–G3 check the mandate. G4–G5 monitor cash flow.</p>
-      ${links(["Request", tx.queue], ["First vote", tx.flag0], ["Second vote", tx.flag1], ["Third vote", tx.flag3], ["Payment attempt", tx.settle])}
-    </div>
-    <div>
-      <div class="gl-caption">Request 01 · Shadow observer</div>
-      <h3>${opinion ? (opinion[0] ? "Observer advised a stop" : "Observer advised approval") : "No opinion"}</h3>
-      <div class="gl-row"><strong>${xlm(passive.amount)}</strong><span>${total} authorized vote${total === 1 ? "" : "s"}</span></div>
-      ${votes(passive.stop, passive.clear)}
-      <p>The observer can record its opinion in Shadow. It has no voting seat, so its decision cannot hold or release a payment.</p>
-      ${links(["Request", tx.observeQueue], ["Opinion", observation.receipt.hash], ["Observer", observation.receipt.account, "account"])}
-    </div>`;
+  el("compare").innerHTML = comparison("Request", requests, [
+    [
+      "Outcome",
+      `<strong>${outcome}</strong>`,
+      `<strong>${opinion ? (opinion[0] ? "Advised a stop" : "Advised approval") : "No opinion"}</strong>`,
+    ],
+    ["Amount", xlm(active.amount), xlm(passive.amount)],
+    [
+      "Votes",
+      `${n} stop vote${n === 1 ? "" : "s"}${votes(active.stop, active.clear)}`,
+      `${total} authorized vote${total === 1 ? "" : "s"}${votes(passive.stop, passive.clear)}`,
+    ],
+    authority,
+    [
+      "Receipts",
+      links(
+        ["Request 00", tx.queue],
+        ["First vote", tx.flag0],
+        ["Second vote", tx.flag1],
+        ["Third vote", tx.flag3],
+        ["Payment attempt", tx.settle],
+      ),
+      links(
+        ["Request 01", tx.observeQueue],
+        ["Opinion", observation.receipt.hash],
+        ["Observer", observation.receipt.account, "account"],
+      ),
+    ],
+  ]);
+  el("vote-note").hidden = true;
   el("balance").textContent = "Vault balance · " + xlm(balance);
 }
 panel(
   "proof",
-  "Who can stop a payment?",
   `
-  <div class="gl-columns gl-comparison" id="gl-compare">
-    <div><h3>Active guardians</h3><p>Vote totals and payment status require a Testnet read.</p>
-      ${links(["Saved request", tx.queue], ["Payment attempt", tx.settle])}</div>
-    <div><h3>Shadow observer</h3><p>The observer records a separate opinion without a voting seat.</p>
-      ${links(["Saved request", tx.observeQueue], ["Opinion receipt", observation.receipt.hash])}</div>
-  </div>
+  <div id="gl-compare">${comparison("Request", requests, [
+    authority,
+    [
+      "Saved receipts",
+      links(["Request 00", tx.queue], ["Payment attempt", tx.settle]),
+      links(["Request 01", tx.observeQueue], ["Opinion receipt", observation.receipt.hash]),
+    ],
+  ])}</div>
+  <p id="gl-vote-note">Vote totals and payment status require a Testnet read.</p>
   <div class="gl-end"><strong id="gl-balance"></strong>${links(["Vault", net.vault, "contract"], ["Shadow", net.shadow, "contract"], ["Rewards", net.rewards, "contract"])}</div>
   <p>These historical Testnet requests used signers controlled by one operator. The demonstration involved no real loss or reward payout.</p>`,
   async () => {
@@ -592,17 +624,21 @@ function roundPhase({ latest, now }) {
   return `<b>Round ${fmt(latest.id)} · ${phase}</b><span>${latest.entered} entries · ${latest.graded} graded. ${text}</span>`;
 }
 function roundMarkup({ id, demo, control }) {
-  return `<div>
-    <div class="gl-row"><h3>Round ${fmt(id)}</h3><span id="gl-outcome-${id}" class="gl-caption"></span></div>
-    <div id="gl-scores-${id}" class="gl-round-score"></div>
-    <div id="gl-cases-${id}"></div>
-    <details><summary>Answer key and receipts</summary>
-      <p id="gl-key-${id}">The answer key hash requires a Testnet read.</p>
-      ${links(["Round", tx["start" + id]], ["Seal", demo.seal.hash], ["Answer key", tx["key" + id]], ["1-NN result", demo.open.hash], ["Control result", control.open.hash])}
-    </details></div>`;
+  return `<tbody id="gl-scores-${id}"></tbody>
+    <tbody id="gl-review-${id}" hidden><tr><td colspan="6">
+      <h3 id="gl-outcome-${id}"></h3>
+      <div id="gl-cases-${id}"></div>
+      <details><summary>Answer key and receipts</summary>
+        <p id="gl-key-${id}">The answer key hash requires a Testnet read.</p>
+        ${links(["Round", tx["start" + id]], ["Seal", demo.seal.hash], ["Answer key", tx["key" + id]], ["1-NN result", demo.open.hash], ["Control result", control.open.hash])}
+      </details>
+    </td></tr></tbody>`;
 }
 function roundInspector({ id, cases, answers, model, baseline }) {
-  const initialControl = el("scores-" + id).lastElementChild?.getAttribute("aria-pressed") === "true";
+  const scores = el("scores-" + id);
+  const review = el("review-" + id);
+  const initialControl =
+    scores.querySelector("tr:last-child button")?.getAttribute("aria-expanded") === "true";
   const rows =
     cases &&
     Array.from({ length: 20 }, (_, i) => {
@@ -612,28 +648,33 @@ function roundInspector({ id, cases, answers, model, baseline }) {
   let selected;
   function view(control) {
     const ticket = control ? baseline : model;
-    el("outcome-" + id).innerHTML =
-      `<span class="${ticket.passed ? "gl-ok" : "gl-alert"}">${ticket.passed ? "Passed" : "Failed"} · ${ticket.tp + ticket.tn}/20</span>`;
-    el("scores-" + id)
+    el("outcome-" + id).textContent = `Round ${fmt(id)} · ${control ? "Allow all" : "1-NN"}`;
+    scores
       .querySelectorAll("button")
-      .forEach((b, i) => b.setAttribute("aria-pressed", String(Boolean(i) === control)));
+      .forEach((b, i) => b.setAttribute("aria-expanded", String(!review.hidden && Boolean(i) === control)));
     if (rows) inspect(el("cases-" + id), rows, answers, ticket.mask, selected, (i) => (selected = i));
     else el("cases-" + id).textContent = "Saved scores only. Case review requires a Testnet read.";
   }
-  el("scores-" + id).innerHTML = [model, baseline]
-    .map(
-      (ticket, i) => `
-    <button class="gl-choice" type="button">
-      <span>${i ? "Allow all" : "1-NN"}</span>
-      <span>${ticket.tp}/10 risks caught · ${alarms(10 - ticket.tn)}</span>
-    </button>`,
-    )
-    .join("");
-  el("scores-" + id)
-    .querySelectorAll("button")
-    .forEach((button, i) => {
-      button.onclick = () => view(Boolean(i));
-    });
+  // Verified tickets match the saved results. Reuse the buttons so
+  // a pending Testnet read cannot take focus from a selected model.
+  if (!scores.children.length)
+    scores.innerHTML = [model, baseline]
+      .map((ticket, i) => {
+        const name = i ? "Allow all" : "1-NN";
+        return `<tr>
+      ${i ? "" : `<th scope="rowgroup" rowspan="2">${fmt(id)}</th>`}
+      <th scope="row"><span class="gl-mobile">Round ${fmt(id)}</span><button class="gl-model" type="button" aria-label="Inspect ${name}, round ${fmt(id)}" aria-controls="gl-review-${id}">${name}</button></th>
+      <td>${ticket.tp}/10</td><td>${10 - ticket.tn}</td><td class="gl-correct">${ticket.tp + ticket.tn}/20</td>
+      <td class="${ticket.passed ? "gl-ok" : "gl-alert"}">${ticket.passed ? "Passed" : "Failed"}<span class="gl-total">${ticket.tp + ticket.tn}/20</span></td>
+    </tr>`;
+      })
+      .join("");
+  scores.querySelectorAll("button").forEach((button, i) => {
+    button.onclick = () => {
+      review.hidden = button.getAttribute("aria-expanded") === "true";
+      view(Boolean(i));
+    };
+  });
   view(initialControl);
 }
 function admission({ who, first, second, seat, member, now }) {
@@ -650,29 +691,49 @@ function admission({ who, first, second, seat, member, now }) {
   el("admission").innerHTML = `<div class="gl-head"><div><h2>From a score to a vote</h2>
     <p>${status} · G${seat + 1}* · ${expert(short(who), who, "account")} · Term end ${expiry}</p></div>
     ${links(["Admission", tx.graduate], ["Seat change", tx.rotateFounder], ["Arena vault", net.arena, "contract"])}</div>
-    <div class="gl-columns gl-ballots">
-      <div><h3>Scripted vote</h3>
-        <p>${xlm(first.amount)} · ${count(first.stop)} of ${first.seats.length} stop votes · ${first.done ? "Paid" : first.held_at || first.heldAt ? "Payment blocked" : "No hold"}</p>
-        ${votes(first.stop, first.clear, seat)}
-        ${links(["Request", tx.graduateOrder], ["Guardian vote", tx.graduateVote], ["Deciding vote", tx.coVote2], ["Payment attempt", tx.arenaHold])}
-      </div>
-      <div><h3>Model vote</h3>
-        <p>${xlm(second.amount)} · ${count(second.stop)} of ${second.seats.length} stop votes · ${second.held_at || second.heldAt ? "On hold" : "Below threshold"}</p>
-        ${votes(second.stop, second.clear, inference.vote.seat)}
-        ${links(["Request", tx.inferenceOrder], ["Model vote", inference.vote.hash])}
-      </div>
-    </div>`;
+    ${comparison(
+      "Vote",
+      ["Scripted vote", "Model vote"],
+      [
+        [
+          "Outcome",
+          `<strong>${first.done ? "Paid" : first.held_at || first.heldAt ? "Payment blocked" : "No hold"}</strong>`,
+          `<strong>${second.held_at || second.heldAt ? "On hold" : "Below threshold"}</strong>`,
+        ],
+        ["Amount", xlm(first.amount), xlm(second.amount)],
+        [
+          "Stop votes",
+          `${count(first.stop)} of ${first.seats.length}${votes(first.stop, first.clear, seat)}`,
+          `${count(second.stop)} of ${second.seats.length}${votes(second.stop, second.clear, inference.vote.seat)}`,
+        ],
+        [
+          "Receipts",
+          links(
+            ["Request", tx.graduateOrder],
+            ["Guardian vote", tx.graduateVote],
+            ["Deciding vote", tx.coVote2],
+            ["Payment attempt", tx.arenaHold],
+          ),
+          links(["Request", tx.inferenceOrder], ["Model vote", inference.vote.hash]),
+        ],
+      ],
+    )}`;
 }
 panel(
   "arena",
-  "1-NN vs. allow all",
   `
-  <div class="gl-phase" id="gl-phase"><b>Saved rounds</b><span>Latest round status requires a Testnet read.</span></div>
-  <p>The nearest-neighbor model and a control that allows every payment sealed their decisions before the answer key opened. To pass, each must catch at least 9 of 10 risks and allow at least 9 of 10 routine requests. Orange marks errors.</p>
-  <div class="gl-columns gl-rounds">${arenaArchive.rounds.map(roundMarkup).join("")}</div>
+  <div class="gl-phase" id="gl-phase"></div>
+  <p>Recorded rounds 01 and 02. Passing requires catching at least 9 of 10 risks and allowing at least 9 of 10 routine requests.</p>
+  <table class="gl-rounds" aria-label="Blind round results">
+    <thead><tr><th scope="col">Round</th><th scope="col">Model</th><th scope="col">Risks caught</th>
+      <th scope="col">False alarms</th><th scope="col" class="gl-correct">Correct</th><th scope="col">Result</th></tr></thead>
+    ${arenaArchive.rounds.map(roundMarkup).join("")}
+  </table>
+  <p>Select a model to inspect cases and receipts.</p>
+  <p>The nearest-neighbor model (1-NN) and the allow-all control sealed their decisions before the key opened. One operator controlled the demo accounts.</p>
   <div id="gl-admission"></div>
   <p>* The 1-NN account took a founder’s seat after a tie. The second vote compared the requested amount with a fixed demo limit while all other signals stayed constant. A single vote could neither block nor release the payment.</p>
-  <p>One operator controlled the demo accounts. Each round included hidden exceptions to the policy. A matching commitment confirms the recorded answers, but it cannot prove which software ran.</p>`,
+  <p>Each round included hidden exceptions to the policy. A matching commitment confirms the recorded answers, but it cannot prove which software ran.</p>`,
   async (isCurrent) => {
     const data = await readArena(isCurrent);
     if (!data) return;
@@ -689,11 +750,11 @@ panel(
       data.rounds.length +
       "/" +
       arenaArchive.rounds.length +
-      " rounds matched · Ledger " +
+      " recorded rounds matched · Ledger " +
       data.ledger
     );
   },
-  '<button type="button" data-gl="connect" class="primary">How to enter</button>',
+  '<button type="button" data-gl="connect" class="btn">How to enter</button>',
 );
 arenaArchive.rounds.forEach(roundInspector);
 admission(arenaArchive);
@@ -709,6 +770,11 @@ for (const id of panels.keys()) {
 function activate(id) {
   if (route !== id && dialog.open) dialog.close();
   route = id;
+  if (id === "models" && location.hash === "#models/paste") {
+    choose("paste");
+    el("json").focus({ preventScroll: true });
+    el("json").scrollIntoView({ block: "center" });
+  }
   const state = panels.get(id);
   if (state && (!state.started || !state.checked || id !== "models")) state.refresh();
 }

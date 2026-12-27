@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c0e12" />
+    <meta name="theme-color" content="#fafaf8" />
     <title>IMMUNE · Payment checks on Stellar</title>
     <meta
       name="description"
@@ -27,21 +27,32 @@
           <span></span>
         </button>
         <nav id="global" aria-label="Main">
-          <a href="#home">Overview</a><a href="#demo">Payment replay</a><a href="#lab">Guardian Lab</a
-          ><a href="#developers">Developers</a>
+          <a href="#demo">Payment replay</a><a href="#lab">Guardian Lab</a><a href="#developers">Docs</a>
         </nav>
-        <span class="network"
-          ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 15A10 10 0 0 1 20 6M4 18A10 10 0 0 0 21 9M1 16 23 4M1 20 23 8" /></svg
-          >Stellar Testnet</span
-        >
         <div class="behavior">
-          <label for="mode">Pip</label
-          ><select id="mode" aria-label="Pip motion">
-            <option value="interactive">Interactive</option>
-            <option value="calm">Calm</option>
-            <option value="hidden">Hidden</option>
-          </select>
+          <button id="prefs" aria-label="Preferences" aria-expanded="false" aria-controls="prefBox">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+              <circle cx="9.5" cy="7" r="2.5" />
+              <circle cx="14.5" cy="17" r="2.5" />
+            </svg>
+          </button>
+          <div id="prefBox" hidden>
+            <label for="mode">Pip motion</label>
+            <select id="mode">
+              <option value="interactive">Interactive</option>
+              <option value="calm">Calm</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
         </div>
       </div>
     </header>
@@ -51,53 +62,44 @@
         <section class="hero">
           <div class="bound">
             <div class="pitch">
-              <div class="eyebrow"><i></i> AI payment security</div>
-              <h1>Three signed <br />invoices.<br /><em>One payment.</em></h1>
+              <h1>Three signed <br />invoices. <br />One paid.</h1>
               <p>
-                The AI accepted all three notes. IMMUNE’s Stellar vault held two payments for a price jump and
-                a new wallet.
+                Two people signed invoice 02. AI checked the note. IMMUNE’s Stellar vault flagged a 25.76%
+                price increase and stopped the payment.
               </p>
-              <div class="links">
-                <a class="primary" href="#demo/2">View invoice 02 <span>↗</span></a
-                ><a href="#lab/2" class="btn">Try simulator <span>→</span></a>
-              </div>
-              <p class="hint">Synthetic invoices · Stellar Testnet · No wallet needed</p>
+              <a class="primary" href="#demo/2">Replay invoice 02 <span aria-hidden="true">→</span></a>
+              <a href="#how" class="learn">How it works</a>
             </div>
-            <div class="scene">
-              <div class="machine">
-                <div class="dial" aria-hidden="true"></div>
-                <div data-perch="vault" data-priority="2"></div>
-              </div>
-              <a id="outcome" href="#demo/2" hidden></a>
+            <div class="machine" aria-hidden="true">
+              <div class="dial"></div>
+              <div data-perch="vault"></div>
             </div>
           </div>
         </section>
         <section class="queue bound">
           <div class="section-line">
-            <h2>Inspect a payment</h2>
-            <div data-perch="inspect"></div>
-            <a href="#how">How it works ↓</a>
+            <h2>Payment history</h2>
+            <p>Stellar Testnet · Synthetic invoices</p>
           </div>
           <div class="cases" data-queue></div>
         </section>
         <section id="guide" class="bound">
           <div>
             <div data-perch="guide"></div>
-            <div class="eyebrow">How it works</div>
-            <h2>Who decides <br />what gets paid?</h2>
-            <p>The AI reads the note. The vault enforces the rules.</p>
-            <a href="#lab" class="btn">Try your own amount <span>→</span></a>
+            <h2>Who decides?</h2>
+            <p>The AI reviews the note. The vault enforces the rules.</p>
+            <a href="#lab">Try the simulator →</a>
           </div>
           <div class="steps">
             <details open>
-              <summary>01　 Invoice approval</summary>
+              <summary>Invoice approval</summary>
               <p>
                 Accounting and treasury sign the supplier, amount and destination. The signatures show what
                 they approved. They can still approve the wrong wallet.
               </p>
             </details>
             <details>
-              <summary>02　 AI and guardian review</summary>
+              <summary>AI and guardian review</summary>
               <p>
                 Qwen reads the invoice note. Three guardians each use two signed reports to check the invoice
                 against payment history and the approved wallet. The same three machines supply all six
@@ -105,7 +107,7 @@
               </p>
             </details>
             <details>
-              <summary>03　 Vault policy</summary>
+              <summary>Vault policy</summary>
               <p>
                 The smart contract on Stellar checks the recipient, the increase over typical payments and the
                 remaining budget. A rule can stop the payment even when the note passes.
@@ -113,7 +115,7 @@
               <a href="#demo/2/rules">See the exact limits →</a>
             </details>
             <details>
-              <summary>04　 Settlement on Stellar</summary>
+              <summary>Settlement on Stellar</summary>
               <p>
                 A release transfers XLM and updates the last nine payments in one transaction. A hold
                 transfers nothing and leaves the invoice unpaid. Both decisions leave a receipt.
@@ -124,26 +126,18 @@
         </section>
       </div>
       <div data-view="demo" hidden class="bound workspace">
-        <div class="section-line">
-          <div>
-            <h1>Payment replay</h1>
-            <p>Testnet replay · No new transfer</p>
-          </div>
-          <select id="outcomes" aria-label="Filter by outcome" hidden></select>
+        <div class="replay-nav">
+          <nav class="cases" data-queue aria-label="Invoice"></nav>
+          <span>Stellar Testnet · Replay only</span>
         </div>
-        <div class="cases" data-queue></div>
         <div id="receiptView"></div>
       </div>
       <div data-view="work" hidden class="bound workspace">
         <nav id="tabs" class="tabs" aria-label="Workspace"></nav>
         <select id="mobileTabs" aria-label="Workspace section"></select>
         <div class="workhead">
-          <div>
-            <div class="eyebrow" id="group"></div>
-            <h1 id="workTitle"></h1>
-            <p id="lead"></p>
-          </div>
-          <div data-perch="heading"></div>
+          <h1 id="workTitle"></h1>
+          <p id="lead"></p>
         </div>
         <div id="lab-content" hidden></div>
         <div id="models-content" hidden></div>
@@ -151,62 +145,118 @@
         <div id="rank-content" hidden></div>
         <div id="proof-content" hidden></div>
         <div id="archive-content" hidden></div>
-        <div id="developers-content" hidden>
-          <div class="docgrid">
-            <article>
-              <h2>01　Get the Guardian Kit</h2>
-              <p>
-                Download the Guardian Kit and open its immune-guardian folder with Node.js 24 or later. No
-                keys are needed for these checks.
-              </p>
-              <a class="primary" href="guardian-kit.zip" download>Download SDK <span>↓</span></a>
-              <h3>02　Run the offline check</h3>
-              <pre>
+        <div id="developers-content" class="article" hidden>
+          <h2>Download the Guardian SDK</h2>
+          <p>
+            Use Node.js 24 or later with npm. Extract the ZIP and open the <code>immune-guardian</code> folder
+            in your terminal.
+          </p>
+          <a class="primary" href="guardian-kit.zip" download
+            >Download SDK <span aria-hidden="true">↓</span></a
+          >
+          <h2>Run the local check</h2>
+          <pre>
 npm ci --ignore-scripts
 npm run build
 node v10/offline.mjs</pre>
-              <p>
-                Look for <code>Archive consistent.</code> This checks the bundled records. To check ledger
-                inclusion while Testnet history is available, run the live audit.
-              </p>
-              <pre>node v10/audit.mjs</pre>
-              <a href="#records">Browse the source records →</a>
-            </article>
-            <article>
-              <h2>Connect a model</h2>
-              <p>
-                Use a local OpenAI-compatible endpoint at 127.0.0.1:11434/v1. Substitute your model name, or
-                run the Python example.
-              </p>
-              <pre>
-node dist/cli.js chat MODEL_NAME
-python3 python/example.py</pre>
-              <p>
-                Prefer a browser? Paste 20 decisions to score your model on public cases. Publishing a score
-                is optional.
-              </p>
-              <a href="#models">Open model practice →</a>
-              <details>
-                <summary>Enter a blind round</summary>
-                <p>
-                  Use python/train.py to train a six-byte model. For certification, bind its weights before
-                  the round. Commit your 20 decisions before the deadline and reveal them from the same
-                  device. The kit README covers enrollment and signing.
-                </p>
-                <a href="#arena">Check the round →</a>
-              </details>
-            </article>
+          <h2>Check the result</h2>
+          <p>
+            <code>Archive consistent.</code> means the bundled records passed the local checks. Verify the
+            receipts separately on Stellar.
+          </p>
+          <div class="next">
+            <a href="#stellar">Verify on Stellar →</a><a href="#connect">Connect a model →</a
+            ><a href="#mcp">Set up MCP →</a>
+          </div>
+          <details>
+            <summary>Trouble running the check?</summary>
+            <p>
+              Run <code>node -v</code> to confirm version 24 or later. Check that your current folder contains
+              <code>package-lock.json</code>. Install dependencies with internet access and make sure the
+              build finishes before running the offline check.
+            </p>
+          </details>
+        </div>
+        <div id="stellar-content" class="article" hidden>
+          <h2>Audit all three invoices</h2>
+          <p>
+            Complete the <a href="#developers">Quickstart</a>. From <code>immune-guardian</code>, run the
+            read-only audit. It sends public transaction references to Testnet data providers.
+          </p>
+          <pre>node v10/audit.mjs</pre>
+          <h2>Compare the results</h2>
+          <p>
+            Expect three receipts. Only invoice 01 was paid. Match each transaction hash against the
+            <a href="#records">audit export</a>. If Testnet history expires or sources disagree, the live
+            check may fail. A local success alone cannot resolve that.
+          </p>
+          <p>
+            The local check alone cannot establish ledger inclusion, deployed code, operator ownership or
+            which requests the votes covered. All three machines shared one administrator. A signed report
+            cannot prove independent model execution.
+          </p>
+          <div class="next">
+            <a href="#demo/2/proof">Inspect invoice 02 →</a><a href="#records">Evidence library →</a>
           </div>
         </div>
-        <div id="mcp-content" hidden>
-          <div class="docgrid">
-            <article>
-              <h2>Local server</h2>
-              <p>
-                Build the <a href="#developers">Guardian Kit</a> first. Replace the path with the absolute
-                path to your extracted folder. Start your MCP client with this configuration.
-              </p>
-              <pre>
+        <div id="connect-content" class="article" hidden>
+          <h2>Choose a model</h2>
+          <p>
+            After <a href="#developers">Quickstart</a>, stay in <code>immune-guardian</code>. Use Node.js for
+            your own model server or try the built-in Python example. Use synthetic data only.
+          </p>
+          <div class="switch">
+            <button aria-pressed="true" data-lang="node">Node.js</button
+            ><button aria-pressed="false" data-lang="python">Python</button>
+          </div>
+          <div id="node">
+            <p>
+              Start your OpenAI-compatible server at <code>http://127.0.0.1:11434/v1</code>. Replace
+              <code>MODEL_NAME</code> with the loaded model ID. If the connection fails, check the server
+              address and set <code>IMMUNE_BASE_URL</code> to its API base URL.
+            </p>
+            <pre>node dist/cli.js chat MODEL_NAME</pre>
+            <p>
+              The model must return a JSON object with a <code>stops</code> array of exactly 20 booleans. A
+              true value means stop.
+            </p>
+          </div>
+          <div id="python" hidden>
+            <p>
+              The Python 3 example uses a built-in nearest-neighbor model. Replace <code>predict</code> in
+              <code>python/example.py</code> to try your own decision function. Return True to stop a payment.
+            </p>
+            <pre>python3 python/example.py</pre>
+          </div>
+          <h2>Read your score</h2>
+          <p>
+            Paste the full JSON output into practice to inspect each decision. Scoring is local and does not
+            submit a vote.
+          </p>
+          <div class="next">
+            <a href="#models/paste">Score my decisions →</a><a href="#arena">Blind rounds →</a>
+          </div>
+          <details>
+            <summary>Entering a blind round</summary>
+            <p>
+              Train a six-byte model with <code>python/train.py</code>. Bind the weights before the round,
+              commit 20 decisions before the deadline and reveal them from the same device. See the kit README
+              for enrollment and signing instructions.
+            </p>
+          </details>
+        </div>
+        <div id="mcp-content" class="article" hidden>
+          <h2>Configure your client</h2>
+          <p>
+            Build the SDK in <a href="#developers">Quickstart</a>. In Claude Desktop, open Settings →
+            Developer → Edit Config. Add <code>immune</code> to your existing <code>mcpServers</code> or use
+            the full example for an empty file.
+          </p>
+          <p>
+            Replace the argument with the absolute path to <code>immune-guardian/dist/mcp.js</code>. Quit and
+            reopen the client, then look for the <code>immune</code> server.
+          </p>
+          <pre>
 {
   "mcpServers": {
     "immune": {
@@ -220,38 +270,33 @@ python3 python/example.py</pre>
     }
   }
 }</pre>
-            </article>
-            <article>
-              <h2>Read a decision</h2>
-              <p>
-                Ask your model to call <code>immune_memory_v10</code> with an invoice index from 0 to 2. Index
-                1 checks invoice 02, the price increase, against Testnet.
-              </p>
-              <pre>{"id": 1}</pre>
-              <p>Run all three read requests from the kit folder.</p>
-              <pre>node v10/mcp-smoke.mjs</pre>
-              <details>
-                <summary>Try the public cases</summary>
-                <p>
-                  Ask for the 20 cases with <code>immune_tasks</code> and score your decisions with
-                  <code>immune_preview</code>. Keep keys and private financial data off this demo.
-                </p>
-              </details>
-            </article>
-          </div>
+          <h2>Read a decision</h2>
+          <p>
+            Call <code>immune_memory_v10</code> with the following input. IDs start at zero, so 1 selects
+            invoice 02. Expect <code>paid</code> to be false.
+          </p>
+          <pre>{"id": 1}</pre>
+          <h2>Optional check</h2>
+          <p>
+            Run all three Testnet requests from <code>immune-guardian</code>. Expect true, false, false while
+            the records remain available.
+          </p>
+          <pre>node v10/mcp-smoke.mjs</pre>
+          <p>
+            For practice, request 20 public cases with <code>immune_tasks</code> and score decisions with
+            <code>immune_preview</code>. Keep keys and financial data out of the demo.
+          </p>
         </div>
         <div id="records-content" hidden></div>
         <div id="archive-index" hidden></div>
       </div>
     </main>
     <footer class="bound">
-      <a class="brand" href="#home"><img width="26" height="28" src="mark.svg" alt="" />IMMUNE</a>
+      <span>IMMUNE</span>
       <nav aria-label="Footer">
-        <a href="#lab">Guardian Lab</a><a href="#developers">SDK</a><a href="#mcp">MCP</a
-        ><a href="#records">Records</a><a href="#archive">Research archive</a>
+        <a href="#models">Model practice</a><a href="#arena">Arena</a><a href="#mcp">MCP</a
+        ><a href="#records">Evidence</a><a href="#archive">Research</a>
       </nav>
-      <span>Stellar Testnet</span>
-      <div data-perch="end"></div>
     </footer>
     <noscript>This demo needs JavaScript. <a href="audit10.json">Download the recorded audit</a>.</noscript>
   </body>

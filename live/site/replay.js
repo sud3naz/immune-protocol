@@ -8,60 +8,45 @@ const delta = (amount, m) => {
 const score = (value, r) => ((0.6745 * (Number(value) - Number(r.median))) / Number(r.mad)).toFixed(2);
 const short = (s) => s.slice(0, 6) + "…" + s.slice(-7);
 const tx = "https://stellar.expert/explorer/testnet/tx/";
-const drawing = (i) =>
-  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="' +
-  ["M3 12L9 18 21 6", "M2 18L9 11 13 15 22 5 M14 5H22V13", "M3 7H20V20H3V5L16 3V7 M21 11H15V16H21Z"][i] +
-  '"/></svg>';
 function scene(el, db) {
-  const visual = document.querySelector("#outcome"),
-    cta = document.querySelector(".pitch .primary"),
-    wheel = document.querySelector(".dial");
-  let current = -1;
-  function show(index) {
-    if (current === index) return;
-    current = index;
-    const c = db.cases[index],
-      n = index + 1;
-    visual.hidden = false;
-    visual.classList.toggle("paid", c.paid);
-    visual.innerHTML =
-      '<span class="symbol">' +
-      drawing(index) +
-      "</span><div><small>0" +
-      n +
-      " · AI NOTE " +
-      safe(c.pairs[0].pair[0].record.run.output) +
-      "</small><strong>" +
-      (c.paid ? "Released" : "Held") +
-      " · " +
-      money(c.paid ? c.b.amount : 0) +
-      " XLM sent</strong></div><span>↗</span>";
-    visual.href = cta.href = "#demo/" + n;
-    cta.innerHTML = "View invoice 0" + n + " <span>↗</span>";
-    document.querySelector(".pitch .btn").href = "#lab/" + n;
-    wheel.style.transform = "rotate(" + [-42, 0, 48][index] + "deg)";
-    el.querySelectorAll("a").forEach((link, i) => link.classList.toggle("selected", i === index));
-    window.dispatchEvent(
-      new CustomEvent("pip-react", { detail: { mood: c.paid ? "approved" : "held", target: "vault" } }),
-    );
-  }
+  const wheel = document.querySelector(".dial");
+  const ticks = Array.from(
+    { length: 90 },
+    (_, i) =>
+      `<path transform="rotate(${i * 4} 200 200)" d="M200 16v${i % 5 ? 6 : 14}" stroke="${i % 30 === 0 ? "#c45120" : "#999b91"}" stroke-width="${i % 5 ? 1 : 1.6}"/>`,
+  ).join("");
+  wheel.innerHTML = `<svg viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="157" stroke="#d6d7ce"/>${ticks}${db.cases.map((c, i) => `<g transform="rotate(${i * 120} 200 200)"><circle cx="200" cy="43" r="16" fill="var(--paper)"/><circle cx="200" cy="43" r="12" stroke="${c.paid ? "var(--good)" : "var(--warn)"}"/><path transform="rotate(${-i * 120} 200 43)" d="${c.paid ? "M195 43l4 4 6-8" : "M198 39v8m4-8v8"}" stroke="${c.paid ? "var(--good)" : "var(--warn)"}" stroke-width="2"/></g>`).join("")}</svg>`;
   el.querySelectorAll(".case").forEach((a, i) => {
+    function look() {
+      el.querySelectorAll("a").forEach((link) => link.classList.toggle("selected", link === a));
+      wheel
+        .querySelectorAll("g")
+        .forEach((node, index) =>
+          node.firstElementChild.setAttribute("fill", index === i ? "var(--line)" : "var(--paper)"),
+        );
+      window.dispatchEvent(
+        new CustomEvent("pip-react", {
+          detail: { mood: db.cases[i].paid ? "approved" : "held", target: "vault" },
+        }),
+      );
+    }
     a.onpointerenter = (e) => {
-      if (e.pointerType === "mouse") show(i);
+      if (e.pointerType === "mouse") look();
     };
-    a.onfocus = () => show(i);
+    a.onfocus = look;
   });
-  show(1);
 }
 export function queue(el, db, n) {
-  if (!el.querySelector(".case"))
+  const home = !!el.closest(".queue");
+  if (!el.children.length || !el.querySelector(".case")) {
     el.innerHTML = db.cases
       .map(
-        ({ b }, i) =>
-          `<a class="case ${i === 0 ? "paid" : ""}" href="#demo/${i + 1}">${drawing(i)}<strong>${names[i]}</strong><small>${money(b.amount)} XLM</small><span class="jump">${i === 0 ? "Paid" : "Held"} <span aria-hidden="true">→</span></span></a>`,
+        ({ b, paid }, i) =>
+          `<a class="case ${paid ? "paid" : ""}" href="#demo/${i + 1}"><span class="seq">0${i + 1}</span><strong>${names[i]}</strong>${home ? `<small>${money(b.amount)} XLM</small><span class="jump">${paid ? "Paid" : "Held"} <span aria-hidden="true">→</span></span>` : ""}</a>`,
       )
       .join("");
-  if (el.closest(".queue")) scene(el, db);
+    if (home) scene(el, db);
+  }
   el.querySelectorAll(".case").forEach((link, i) =>
     i + 1 === n ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"),
   );
@@ -73,32 +58,15 @@ function wallet(db, info) {
   return `<div class="compare"><div>Approved wallet<code>${short(from)}</code></div><span>≠</span><div>Invoice wallet<code>${short(to)}</code></div></div>
  <details><summary>Compare full addresses</summary><p>Approved</p><code>${from}</code><p>Requested</p><code>${to}</code></details>`;
 }
-function chart(info) {
-  const { samples, b, risk } = info,
-    values = samples.map(Number),
-    m = Number(risk.median),
-    v = Number(b.amount),
-    limit = m * 1.25;
-  const line = (y) => Math.round(15 + ((136000 - y) * 116) / 56000);
-  const path = values.map((x, i) => (i ? "L" : "M") + (10 + 37 * i) + " " + line(x)).join(" ");
-  const lo = Math.min(...values),
-    hi = Math.max(...values);
-  return `<figure class="history">
- <figcaption><strong>Payment history</strong><span>9 paid · 1 request</span></figcaption>
- <svg viewBox="0 0 390 160" role="img" aria-label="Paid range ${money(lo)} to ${money(hi)} XLM. Requested ${money(v)} XLM. The 25% line is ${exact(limit)} XLM.">
- ${v > limit ? `<text x="362" y="${line(v) - 15}" text-anchor="end" fill="currentColor">${v - limit} stroops above limit</text>` : ""}
- <rect x="0" y="${line(hi)}" width="325" height="${line(lo) - line(hi)}" fill="#34464c"/>
- <path d="M0 ${line(limit)}H390" stroke="#ff905d" stroke-dasharray="4 4"/>
-
- <path d="M0 ${line(m)}H325" stroke="#827c72" stroke-dasharray="2 3"/>
- <path d="${path}" stroke="#89bcf4" stroke-width="1.8" fill="none"/>
- ${values.map((x, i) => `<circle cx="${10 + 37 * i}" cy="${line(x)}" r="4" fill="#b2d8fa"><title>${money(x)} XLM</title></circle>`).join("")}
- <path d="M306 ${line(values[8])}L362 ${line(v)}" stroke="currentColor" stroke-dasharray="3 3"/>
- <circle cx="362" cy="${line(v)}" r="10" fill="currentColor" opacity=".14"/><circle class="request-dot" cx="362" cy="${line(v)}" r="6" fill="currentColor"/>
- <g fill="#9facbd"><text x="0" y="152">Oldest</text><text x="241" y="152">Latest</text><text x="390" y="152" text-anchor="end" fill="currentColor">Request</text></g></svg>
- <div class="range-key">25% limit · ${exact(limit)} XLM</div><div class="range-key">Paid range ${money(lo)}–${money(hi)} XLM</div><div class="measure"><span>Median <b>${money(m)} XLM</b></span><span>Request <b>${money(v)} XLM</b></span><span>Change <b>${v > m ? "+" : ""}${delta(v, m)}%</b></span></div>
- <details><summary>View all nine payments</summary><p>Paid range · ${money(lo)}–${money(hi)} XLM</p>
- <ol class="samples">${values.map((n) => "<li>" + money(n) + "</li>").join("")}</ol></details></figure>`;
+function chart({ samples, b, risk }) {
+  const values = samples.map(Number),
+    limit = Number(risk.median) * 1.25;
+  const bars = [...values, Number(b.amount)]
+    .map((v, i) => `<span style="height:${(100 * v) / 154000}%" title="${money(v)} XLM"></span>`)
+    .join("");
+  return `<figure class="history"><figcaption><span>Last 9 payments</span><span>Request${Number(b.amount) > limit ? " · " + exact(Number(b.amount) - limit) + " XLM over" : ""}</span></figcaption>
+ <div class="bars" role="img" aria-label="Previous payments in XLM: ${values.map(money).join(", ")}. Request ${money(b.amount)}."><div class="limit" style="bottom:${(100 * limit) / 154000}%"><span>25% limit · ${exact(limit)} XLM</span></div>${bars}</div>
+ </figure>`;
 }
 function rules(info) {
   const { b, risk, old } = info;
@@ -106,13 +74,13 @@ function rules(info) {
   return `<p>The contract checks both the original and the latest nine payments. Either set can trigger a hold if the request is more than 25% above its median <strong>and</strong> the modified Z-score exceeds 3.5.</p>
  <table><thead><tr><th>History</th><th>Median (XLM)</th><th>Change</th><th>Score</th></tr></thead><tbody>
  ${[old, risk].map((r, i) => `<tr><td>${i ? "Latest" : "Original"}</td><td>${money(r.median)}</td><td>${delta(b.amount, r.median)}%</td><td>${z(r)}</td></tr>`).join("")}</tbody></table>
- <p>Score = 0.6745 × (request − median) / median absolute deviation. The current deviation is ${money(risk.mad)} XLM. A separate cap limits each payment to 0.05000 XLM. The total budget is 0.03000 XLM, three times the original median.</p>`;
+ <p>Score = 0.6745 × (request − median) / median absolute deviation. The current deviation is ${money(risk.mad)} XLM. A separate cap limits each payment to 0.05000 XLM. The total budget is 0.03000 XLM, three times the original median.</p><p>Latest payments in XLM, oldest first</p><ol class="samples">${info.samples.map((v) => "<li>" + money(v) + "</li>").join("")}</ol>`;
 }
 function evidence(db, id) {
   const { pairs, b, row, paid } = db.cases[id];
-  return `<div class="proofline"><div><small class="micro">Stellar Testnet · Ledger ${row.ledger}</small><h3>Check the recorded outcome</h3></div><a href="${tx + row.hash}" target="_blank" rel="noopener">View transaction ↗</a></div>
- <div class="checks"><button id="verify" class="primary">Verify on Stellar</button>
- <p role="status" id="report" data-check="archive">Archive checked locally. A live check compares this receipt with Testnet. It sends no payment.</p></div>
+  return `<div class="proofline"><div><small class="micro">Stellar Testnet · Ledger ${row.ledger}</small><h2>Verify the receipt</h2></div><a href="${tx + row.hash}" target="_blank" rel="noopener">View transaction ↗</a></div>
+ <div class="checks"><button id="verify" class="run-check">Verify on Stellar</button>
+ <p role="status" id="report" data-check="archive">Local archive checked. Compare with Testnet without sending a payment.</p></div>
  <details id="proofDetails"><summary>Signatures and witness reports</summary>
  <p>Two invoice signatures and six witness statements checked in this browser. Three guardian seats use overlapping pairs of witness keys. The full reports stay off chain.</p>
  ${row.signatures.map((sig, i) => `<details><summary>${i ? "Treasury" : "Accounting"} signature</summary>Public key<code>${db.c.books[i]}</code>Signature<code>${safe(sig)}</code></details>`).join("")}
@@ -174,19 +142,13 @@ function wireCheck(root, db, id) {
   };
 }
 export function mountDemo(root, db, id, action) {
-  const prior = Number(root.querySelector('[data-stage][aria-pressed="true"]')?.dataset.stage ?? 3);
+  const prior = root.querySelector("#pathway")?.open;
   const info = db.cases[id],
-    { b, risk, paid, pairs } = info;
+    { b, risk, old, paid, pairs } = info;
   const choice = id + 1;
   const model = [...new Set(pairs.flatMap((group) => group.pair.map((r) => r.record.run.output)))].join(
     " / ",
   );
-  const comparison =
-    id === 1
-      ? `<div class="compare-price"><div><span>History</span><span>25% limit</span><span>Increase</span></div>
- <div><span>Before 01</span><b>${((Number(info.old.median) * 1.25) / 1e7).toFixed(7)}</b><b>+${delta(b.amount, info.old.median)}%</b></div>
- <div><span>After 01</span><b>${((Number(risk.median) * 1.25) / 1e7).toFixed(7)}</b><b>+${delta(b.amount, risk.median)}%</b></div></div>`
-      : "";
   const reasons = [
     "The wallet matches and the amount fits this supplier’s history.",
     "Invoice 01 lowered the median. The same request now exceeds both limits.",
@@ -216,7 +178,7 @@ export function mountDemo(root, db, id, action) {
       "Payment history",
       risk.high ? "Above limit" : "Within limits",
       risk.high
-        ? "Both the increase and the modified Z-score exceeded their limits."
+        ? `The latest median fell from ${money(old.median)} to ${money(risk.median)} XLM. The request exceeded the 25% limit by ${exact(Number(b.amount) - Number(risk.median) * 1.25)} XLM (${Number(b.amount) - Number(risk.median) * 1.25} stroops). Its modified Z-score was ${score(b.amount, risk)} (limit 3.5).`
         : "The amount passes both history windows and the individual cap.",
       risk.high,
     ],
@@ -227,23 +189,40 @@ export function mountDemo(root, db, id, action) {
       risk.budget,
     ],
   ];
+  const reason =
+    id === 1
+      ? `Invoice 01 lowered the median. This request exceeded both limits for the last nine payments. The price rose <strong>${delta(b.amount, risk.median)}%</strong> (limit 25%) and the anomaly score reached <strong>${score(b.amount, risk)}</strong> (limit 3.5).`
+      : reasons[id];
   root.innerHTML = `<div class="inspection ${paid ? "release" : "hold"}">
- <section class="trace" aria-label="Recorded decision path">
- <div class="rail">${["Signatures", "AI note", "Guardians", "Vault"].map((title, i) => '<button aria-pressed="' + (i === 3) + '" data-stage="' + i + '"><span>' + ("0" + (i + 1)) + "</span>" + title + "</button>").join("")}</div>
- <div class="readout"><div data-perch="start"></div><p aria-live="polite"></p><div data-perch="finish" data-priority="2"></div></div></section>
- <div class="decision"><div aria-live="polite"><div class="verdict-head"><span class="micro">Vault decision · 0${choice} / 03</span><a href="#demo/${choice}/proof" class="slip-proof">Verify ↓</a></div><h2 tabindex="-1">${paid ? "Payment released" : "Payment held"}</h2><div class="result-line">AI note · ${safe(model)} <strong>${money(paid ? b.amount : 0)} XLM transferred</strong></div></div>
- <p class="signals">${id === 1 ? "Price +" + delta(b.amount, risk.median) + "% > 25% &nbsp; <b>and</b> &nbsp; modified Z " + score(b.amount, risk) + " > 3.5" : reasons[id]}</p>
- <div class="links"><a class="btn" href="#lab/${choice}">Change the request →</a><a href="#demo/${id === 2 ? 1 : choice + 1}">${id === 2 ? "First invoice" : "Next invoice"} →</a></div>
- ${comparison}
- ${id === 2 ? wallet(db, info) : chart(info)}
- <p class="consequence">${["This payment replaced the oldest one. The median fell from 0.01000 to 0.00990 XLM.", "The request exceeded the price limit by " + exact(+b.amount - Number(risk.median) * 1.25) + " XLM. Its unusual size also triggered the second rule, a score of " + score(b.amount, risk) + " against a limit of 3.5.", "Two valid signatures confirm who approved the change. The vault still requires the wallet on file."][id]}</p>
- </div><div class="slip"><div class="slip-head"><div><small class="micro">Invoice 0${choice} · ${safe(b.supplier)}</small><div class="amount">${money(b.amount)} <small>XLM</small></div></div><button type="button" class="pip-why" aria-label="Show Pip’s explanation for this payment" aria-expanded="false" aria-controls="whyRow"><span>Why?</span></button></div>
- <div class="dest">Pay to <code>${short(b.to)}</code></div>
- <div class="audit-steps">${steps.map(([name, label, desc, flag], i) => `<details class="${flag ? "hit" : i === 1 ? "opinion" : i === 2 ? "recommend" : ""}"><summary><span>${name}</span><b>${safe(label)}</b></summary><p>${desc}</p></details>`).join("")}</div>
- <p class="scope-note">Three machines ran the same model under one administrator.</p><div class="slip-end"><span>Transferred</span><strong>${money(paid ? b.amount : 0)} XLM</strong></div><a class="slip-proof" href="#demo/${choice}/proof">Inspect the evidence ↓</a></div>
- </div>
- <div class="technical"><div data-perch="verify"></div><details id="ruleDetails"><summary>How the vault checks amounts</summary>${rules(info)}${id === 2 ? chart(info) : ""}</details>
- ${evidence(db, id)}</div>`;
+  <section class="decision" aria-live="polite">
+   <div class="meta">${safe(b.supplier)} <span> / </span> Invoice ${safe(b.invoice)}</div>
+   <h1>${paid ? "Payment released" : "Payment held"}</h1><p class="signals">${reason}</p>
+   <div class="balance">
+    <dl>${[
+      ["Requested", b.amount],
+      ["Median", risk.median],
+      ["Transferred", paid ? b.amount : 0],
+    ]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${money(v)} <small>XLM</small></dd></div>`)
+      .join("")}</dl>
+    ${id === 2 ? wallet(db, info) : chart(info)}
+   </div>
+  </section>
+  <div class="replay-actions"><a class="primary" href="#lab/${choice}">Simulate changes →</a><a href="#demo/${id === 2 ? 1 : choice + 1}">${id === 2 ? "First invoice" : "Next invoice"} →</a></div>
+  <details id="pathway" ${prior || action ? "open" : ""}><summary>Decision details</summary>
+    <div class="trace"><div class="rail">${steps
+      .slice(0, 4)
+      .map(
+        (_, i) =>
+          `<button type="button" data-stage="${i}" aria-pressed="${i === 3}">${["Signatures", "AI note", "Guardians", "Vault"][i]}</button>`,
+      )
+      .join("")}</div>
+    <div class="readout"><p aria-live="polite"></p></div></div>
+    <dl class="audit-steps">${steps.map(([name, label, desc, flag], i) => `<div class="${flag ? "hit" : ""}"><dt>${name}</dt><dd>${safe(label)}</dd>${i >= 3 ? `<dd>${desc}</dd>` : ""}</div>`).join("")}</dl>
+    <p>Recipient <code>${short(b.to)}</code>. All three machines shared one administrator.</p>
+    <details id="ruleDetails"><summary>How the vault checks amounts</summary>${rules(info)}${id === 2 ? chart(info) : ""}</details>
+  </details>
+  <div class="technical">${evidence(db, id)}</div></div>`;
   const stageText = [
     steps[0][2],
     steps[1][2],
@@ -256,9 +235,7 @@ export function mountDemo(root, db, id, action) {
       .forEach((button, i) => button.setAttribute("aria-pressed", String(i === stage)));
     root.querySelector(".readout p").textContent = stageText[stage];
     const target = stage < 2 ? "start" : "finish";
-    root
-      .querySelectorAll(".trace [data-perch]")
-      .forEach((el) => (el.dataset.priority = el.dataset.perch === target ? "2" : "0"));
+
     window.dispatchEvent(
       new CustomEvent("pip-react", {
         detail: { mood: stage < 3 ? "thinking" : paid ? "approved" : "held", target },
@@ -266,18 +243,7 @@ export function mountDemo(root, db, id, action) {
     );
   };
   root.querySelectorAll("[data-stage]").forEach((button, i) => (button.onclick = () => explain(i)));
-  explain(action ? 3 : prior);
-  const why = root.querySelector(".pip-why");
-  const rowToShow = root.querySelector(".audit-steps .hit") || root.querySelector(".audit-steps .recommend");
-  rowToShow.id = "whyRow";
-  why.onclick = () => {
-    rowToShow.open = !rowToShow.open;
-    if (rowToShow.open) {
-      rowToShow.querySelector("summary").focus({ preventScroll: true });
-      rowToShow.scrollIntoView({ block: "nearest" });
-    }
-  };
-  rowToShow.ontoggle = () => why.setAttribute("aria-expanded", String(rowToShow.open));
+  explain(3);
   wireCheck(root, db, id);
   if (action === "proof" || action === "rules") {
     const el = root.querySelector(action === "rules" ? "#ruleDetails" : "#proofDetails");
