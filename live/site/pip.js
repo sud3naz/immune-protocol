@@ -158,7 +158,7 @@
   $("payments").addEventListener("click", (event) => {
     if (!event.target.closest("button, summary")) return;
     engaged = true;
-    if (event.target.closest("summary")) move();
+    move();
   });
   function returnHome() {
     engaged = false;
