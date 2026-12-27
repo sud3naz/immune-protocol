@@ -1,371 +1,523 @@
-// One articulated guide. Payment decisions only enter through the view layer.
-import { createPip } from "./puppet.js";
-const flyer = document.querySelector("#flyer"),
-  canvas = flyer.querySelector("canvas"),
-  actor = createPip(canvas);
-const mode = document.querySelector("#mode"),
-  reduced = matchMedia("(prefers-reduced-motion: reduce)"),
-  touch = matchMedia("(pointer:coarse)");
-const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n)),
-  random = (a, b) => a + Math.random() * (b - a);
-let now = () => performance.now(),
-  frame,
-  drawn = 0,
-  lastAction = now(),
-  blinkAt = now() + 2600,
-  roamAt = now() + 8000;
-let focusUntil = 0,
-  target = "",
-  mood = "idle",
-  reaction = 0,
-  route = "",
-  anchors = [],
-  position,
-  flight,
-  active,
-  gazeX = 0,
-  gazeY = 0,
-  mouse,
+import { Pilot, clamp } from "./pilot.js";
+const $ = (s) => document.querySelector(s),
+  flyer = $("#flyer"),
+  mode = $("#mode"),
+  reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const pilot = new Pilot();
+let canvas = flyer.querySelector("canvas"),
+  actor,
+  raf = 0,
   dirty = true,
-  alarm;
-try {
-  mode.value = localStorage.getItem("immune-pip") || "interactive";
-} catch {}
-if (!mode.value) mode.value = "interactive";
-const animated = () => mode.value === "interactive" && !reduced.matches;
+  prev,
+  timer,
+  route = "",
+  goal,
+  scrollBase = 0;
+let viewport = innerWidth,
+  stageChosen = true,
+  low = false,
+  slow = 0,
+  drawn = -100,
+  requested = "",
+  previousKey = "";
+const still = () => mode.value !== "interactive" || reduced.matches;
 function wake() {
-  if (!frame && !document.hidden && mode.value !== "hidden") frame = requestAnimationFrame(tick);
+  if (actor && !raf && !document.hidden && mode.value !== "hidden") raf = requestAnimationFrame(tick);
 }
-function update() {
+function measure() {
   dirty = true;
   wake();
 }
-function setting() {
-  cancelAnimationFrame(frame);
-  frame = 0;
-  flight = null;
-  clearTimeout(alarm);
-  flyer.hidden = mode.value === "hidden";
+// Keep the document and the landing row together across a large, discrete
+// scroll jump. Do not cancel wheel/touch events or change the scroll position.
+// Transforms are only applied during catch-up, never to the fixed actor.
+const paper = [...document.querySelectorAll("body > header, body > main, body > footer")];
+let compensation = 0;
+function alignPaper(pixels = 0) {
+  if (pixels === compensation) return;
+  compensation = pixels;
+  for (const block of paper) block.style.translate = pixels ? "0 " + pixels + "px" : "";
+}
+function settings() {
+  alignPaper();
+  document.body.classList.remove("pip-pinned");
+  pinned = false;
+  cancelAnimationFrame(raf);
+  raf = 0;
+  prev = null;
+  flyer.hidden = !actor || mode.value === "hidden";
   document.body.dataset.pip = mode.value;
   try {
     localStorage.setItem("immune-pip", mode.value);
   } catch {}
-  update();
+  measure();
 }
-mode.onchange = setting;
-reduced.addEventListener("change", setting);
+try {
+  mode.value = localStorage.getItem("immune-pip") || "interactive";
+} catch {}
+if (!mode.value) mode.value = "interactive";
+mode.onchange = settings;
+reduced.addEventListener("change", settings);
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    clearTimeout(alarm);
-  } else update();
+  cancelAnimationFrame(raf);
+  raf = 0;
+  prev = null;
+  alignPaper();
+  if (!document.hidden) measure();
 });
-function react(detail) {
-  const t = now();
-  if (detail.mood !== mood || t - reaction > 780) reaction = t;
-  mood = detail.mood;
-  target = detail.target;
-  focusUntil = t + 2600;
-  roamAt = t + random(9000, 14500);
-  update();
-}
-window.addEventListener("pip-react", (e) => react(e.detail));
-function input(e) {
-  lastAction = now();
-  if (e.type === "pointermove" && !touch.matches) mouse = { x: e.clientX, y: e.clientY };
-  if (
-    e.type === "pointerdown" &&
-    position &&
-    !flyer.hidden &&
-    Math.hypot(e.pageX - position.x, e.pageY - position.y) < position.s * 0.38
-  )
-    react({ mood: "success", target: active });
-  wake();
-}
-for (const evt of ["pointermove", "pointerdown", "keydown"])
-  document.addEventListener(evt, input, { passive: true });
-let scrollAt = 0,
-  returnAt = 0;
-window.addEventListener(
-  "scroll",
-  () => {
-    scrollAt = lastAction = now();
-    update();
+let settling,
+  lastScroll = -Infinity;
+window.addEventListener("pip-react", ({ detail: { mood, target } }) => {
+  const key = [
+    location.hash,
+    target,
+    mood,
+    $("[data-preset][aria-pressed=true]")?.dataset.preset,
+    $("[data-stage][aria-pressed=true]")?.dataset.stage,
+    $(".queue .selected")?.hash,
+  ].join("/");
+  clearTimeout(settling);
+  if (target.startsWith("sim-")) {
+    pilot.engage();
+    pilot.respond("thinking", "adjusting");
+    requested = target;
+    measure();
+    settling = setTimeout(() => {
+      if (document.body.dataset.route === "lab") pilot.respond(mood, key);
+    }, 230);
+    return;
+  }
+  if (key !== previousKey || target === "verify" || pilot.clock - pilot.reaction > 2) {
+    pilot.respond(mood, key);
+    previousKey = key;
+    requested = target;
+    measure();
+  }
+});
+let down;
+document.addEventListener("focusin", (e) => {
+  if (compensation && e.target.matches("input,button,a,select,summary")) {
+    alignPaper();
+    measure();
+  }
+  if (pinned && e.target.matches("a,button,summary,input,textarea,select")) {
+    const r = e.target.getBoundingClientRect();
+    const inset = clamp(viewport * 0.09, 62, 100) * 1.25;
+    if (r.top < inset) scrollBy(0, r.top - inset);
+  }
+});
+document.addEventListener(
+  "pointermove",
+  (e) => {
+    if (e.pointerType === "mouse") pilot.watch(e.clientX, e.clientY);
+    else pilot.engage();
   },
   { passive: true },
 );
-function relocate() {
-  flyer.hidden = true;
-  flight = null;
-  position = null;
-  active = null;
-  update();
-}
-window.addEventListener("resize", relocate);
-new MutationObserver(() => {
-  if (
-    route !== document.body.dataset.route &&
-    ![route, document.body.dataset.route].every((r) => r === "home" || r === "how")
-  )
-    relocate();
-}).observe(document.body, { attributes: true, attributeFilter: ["data-route"] });
-new ResizeObserver(update).observe(document.querySelector("main"));
-new MutationObserver(update).observe(document.querySelector("main"), {
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    pilot.engage();
+    down = null;
+    if (
+      !flyer.hidden &&
+      !e.target.closest("a,button,input,select,textarea,label,summary") &&
+      Math.hypot(e.clientX - pilot.x, e.clientY - pilot.y - offset) < pilot.size * 0.44
+    )
+      down = e;
+  },
+  { passive: true },
+);
+document.addEventListener(
+  "pointerup",
+  (e) => {
+    if (
+      down &&
+      down.pointerId === e.pointerId &&
+      Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 6
+    )
+      pilot.tap();
+    down = null;
+  },
+  { passive: true },
+);
+document.addEventListener("pointercancel", () => (down = null));
+document.addEventListener(
+  "click",
+  (e) => {
+    if (e.target.closest("[data-stage]")) stageChosen = true;
+    if (e.target.closest(".case")) stageChosen = false;
+  },
+  true,
+);
+document.addEventListener("keydown", () => pilot.engage());
+window.addEventListener(
+  "scroll",
+  () => {
+    pilot.engage();
+    lastScroll = performance.now();
+    clearTimeout(timer);
+    timer = setTimeout(measure, 135);
+    wake();
+  },
+  { passive: true },
+);
+window.addEventListener("resize", measure);
+new ResizeObserver(measure).observe($("main"));
+new MutationObserver(measure).observe(document.body, {
   childList: true,
   subtree: true,
   attributes: true,
-  attributeFilter: ["hidden", "data-priority", "open"],
+  attributeFilter: ["data-route", "hidden", "open", "aria-pressed", "aria-current"],
 });
-function locate(t) {
-  const list = [];
-  for (const node of document.querySelectorAll("[data-perch]")) {
-    const r = node.getBoundingClientRect(),
-      name = node.dataset.perch,
-      s = Math.min(r.width, r.height) * 0.94;
-    if (s < 20 || r.bottom < r.height * 0.55 || r.top > innerHeight - r.height * 0.55) continue;
-    const cy = r.top + r.height / 2;
-    let weight = (+node.dataset.priority || 0) * 0.62 + 1 - Math.abs(cy / innerHeight - 0.44);
-    if (t < focusUntil && name === target) weight += 6;
-    if (name === "inspect" && cy < innerHeight * 0.67) weight += 1.35;
-    if (name === "end") weight -= 0.7;
-    if (name === "guide" && cy < innerHeight * 0.66) weight += 2.3;
-    list.push({ x: r.left + scrollX + r.width / 2, y: cy + scrollY, s, name, weight });
-  }
-  return list.sort((a, b) => b.weight - a.weight);
+document.fonts.ready.then(measure);
+const box = (el) => el?.getBoundingClientRect();
+function center(el) {
+  const r = box(el);
+  return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
 }
-// Thread the flight behind controls and real text instead of floating over either.
-function obstacles(a, b) {
-  const boxes = [],
-    left = Math.min(a.x, b.x) - 140,
-    right = Math.max(a.x, b.x) + 140,
-    top = Math.min(a.y, b.y) - 120,
-    bottom = Math.max(a.y, b.y) + 120;
-  function add(rect) {
-    let x = rect.left + scrollX,
-      y = rect.top + scrollY,
-      w = rect.width,
-      h = rect.height;
-    if (w && h && x < right && y < bottom && x + w > left && y + h > top)
-      boxes.push([x - 3, y - 3, w + 6, h + 6]);
-  }
-  const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode(n) {
-      return n.nodeValue.trim() &&
-        !n.parentElement.closest("[hidden],script,style,option,details:not([open]),pre")
-        ? 1
-        : 2;
-    },
-  });
-  const rng = document.createRange();
-  for (let n = tree.nextNode(); n; n = tree.nextNode()) {
-    rng.selectNodeContents(n);
-    for (const r of rng.getClientRects()) add(r);
-  }
-  for (const el of document.querySelectorAll(
-    "button,input,textarea,select,summary,a:not(.skip),pre,figure,table,.readout p,.sim-verdict p,.sim-verdict h2,.pitch p,.sim-plot,.case,header,.gl-case",
-  ))
-    add(el.getBoundingClientRect());
-  return boxes;
+function bay(name) {
+  const el = $('[data-perch="' + name + '"]'),
+    r = box(el);
+  if (!r?.width) return;
+  return { ...center(el), size: r.width * 0.94, name };
 }
-function begin(to, t) {
-  active = to.name;
-  const from = position,
-    dist = from ? Math.hypot(to.x - from.x, to.y - from.y) : 0;
-  if (
-    !animated() ||
-    !from ||
-    from.name === to.name ||
-    (dist < 3 && Math.abs(from.s - to.s) < 2) ||
-    from.y - scrollY < -from.s ||
-    from.y - scrollY > innerHeight + from.s
-  ) {
-    flight = null;
-    position = to;
+function plan() {
+  alignPaper();
+  const section = document.body.dataset.route,
+    changed = route !== section;
+  if (!section) return;
+  const w = document.documentElement.clientWidth,
+    H = innerHeight;
+  if (viewport !== w && pilot.X) {
+    pilot.X.value *= w / viewport;
+    pilot.X.v *= w / viewport;
+    if (pilot.span) {
+      pilot.startX *= w / viewport;
+      pilot.span *= w / viewport;
+    }
+  }
+  viewport = w;
+  let a;
+  if (changed) {
+    if (route) {
+      lastScroll = -Infinity;
+      pilot.engage();
+      pilot.contact = -100;
+      pilot.over = undefined;
+      if (pilot.key?.split("/")[0] !== location.hash.split("/")[0]) pilot.mood = "idle";
+    }
+    if (!["demo", "lab"].includes(section)) requested = "";
+    route = section;
+  }
+  if (section === "demo") {
+    const selected = $("[data-stage][aria-pressed=true]");
+    if (!selected) return;
+    const rail = box($(".readout")),
+      stage = +selected.dataset.stage,
+      focus = center(selected);
+    const index = Number($(".workspace .case[aria-current=true]")?.hash.split("/")[1]) || 2;
+    const verify = bay("verify");
+    const gap = w - rail.right;
+    const strip = bay("start");
+    if (!strip || !focus) return;
+    const size = strip.size;
+    const side = gap > size + 8;
+    let x = focus.x;
+    if (stage === 3 && !stageChosen) {
+      // Look down the invoice column selected by the user, then inspect its evidence.
+      const invoice = center($(".workspace .case[aria-current=true]"));
+      if (invoice) x = clamp(invoice.x, rail.left + size * 0.63, rail.right - size * 0.63);
+    }
+    a = {
+      x,
+      y: strip.y + size * 0.05,
+      size,
+      name: ["start", "note", "guardians", "finish"][stage],
+      lane: "trace",
+      focus,
+      next: center(
+        stage < 3
+          ? $(".readout p")
+          : index === 3
+            ? $(".compare")
+            : index === 1
+              ? $(".decision h2")
+              : $(".compare-price"),
+      ),
+    };
+    if (side && strip.y < 58) {
+      const focusNode = [
+        ...document.querySelectorAll(".decision h2,.history,.slip-end,.proofline,.technical details[open]"),
+      ]
+        .map(center)
+        .filter((v) => v && v.y > 50 && v.y < H - 50)
+        .sort((a, b) => Math.abs(a.y - H * 0.47) - Math.abs(b.y - H * 0.47))[0];
+      a = {
+        x: w - gap * 0.5,
+        y: clamp(focusNode?.y ?? H * 0.45, size * 0.6, H - size * 0.6),
+        size,
+        name: "reading",
+        focus: focusNode,
+        fixed: true,
+      };
+      if (verify && requested === "verify") a.focus = center($("#verify"));
+    }
+    if (stage === 3 && !a.fixed && index === 3) {
+      a.compare = [center($(".compare div:first-child")), center($(".compare div:last-child"))];
+    }
+    a.edge = side ? w - gap * 0.5 : null;
+    a.pin = !a.fixed;
+  } else if (section === "lab") {
+    const wallet = $('[data-perch="sim-wallet"]')?.dataset.priority === "3";
+    const strip = bay(wallet ? "sim-wallet" : "sim-threshold");
+    const header = bay("heading");
+    const slider = center($("#adjust"));
+    if (header && box($("#lab-content")).width <= 795) {
+      a = { ...header, focus: wallet ? center($("#destination")) : slider, pin: true };
+    } else {
+      if (!strip) return;
+      a = {
+        ...strip,
+        y: strip.y + strip.size * 0.05,
+        lane: "lab",
+        pin: true,
+        focus: wallet ? center($("#destination")) : slider,
+        next: center($(".sim-verdict h2")),
+      };
+    }
+  } else {
+    const choices = ["vault", "guide", "heading", "end"].map((n) => bay(n)).filter(Boolean);
+    a =
+      choices.find((v) => v.y > v.size * 0.3 && v.y < H + v.size * 0.32) ||
+      choices.sort((a, b) => Math.abs(a.y - H / 2) - Math.abs(b.y - H / 2))[0];
+
+    if (section === "home") a = bay("vault") || a;
+    else if (section !== "how") a = bay("heading") || a;
+    if (a) a.pin = true;
+    if (a?.name === "vault") a.focus = center($(".queue .selected"));
+  }
+  if (!a) return;
+  a.inward = a.x > w / 2 ? -1 : 1;
+  if (a.name === "vault") a.inward = -1;
+  scrollBase = scrollY;
+  return a;
+}
+// A scroll changes the frame of reference, never the engine's velocity.
+let offset = 0,
+  pinned = false,
+  waypoint,
+  queued;
+function applyScroll(dt) {
+  const delta = scrollY - scrollBase;
+  const desired = goal.fixed ? 0 : -delta;
+  const limit = goal.size * 0.61;
+  if (goal.name === "vault") {
+    // The large hero becomes a reading companion as the dial scrolls out.
+    const ratio = clamp((goal.y + desired - 50) / goal.size);
+    const small = clamp(viewport * 0.09, 62, 100) * 0.94;
+    const size = small + (goal.size - small) * ratio * ratio * (3 - 2 * ratio);
+    pilot.to.viewSize = size;
+  }
+  const margin = goal.name === "vault" ? clamp(viewport * 0.09, 62, 100) * 0.94 * 0.61 : limit;
+  const lock = goal.pin && goal.y + desired <= margin + 0.05;
+  const high = (lock && pilot.Y.value + offset <= margin + 22) || waypoint?.top;
+  if (Boolean(high) !== pinned) {
+    document.body.classList.toggle("pip-pinned", !!high);
+    pinned = !!high;
+  }
+  const target = lock ? margin - goal.y : desired;
+  // Match small scrolls 1:1. A page jump changes the destination rather
+  // than instantly moving the body by several hundred pixels.
+  const dist = target - offset;
+  if (still() || Math.abs(dist) < Math.max(19, dt * 900)) {
+    // Once Pip reaches the reading margin, let the rest of a large
+    // jump catch up over a few frames instead of cutting to the end.
+    if (!still() && lock && compensation > 1 && goal.section === "demo") {
+      alignPaper(Math.max(0, compensation - Math.max(1450, compensation * 25) * dt));
+    } else alignPaper();
+    return target;
+  }
+  const speed = Math.min(1220, Math.max(420, Math.abs(dist) * 9));
+  const value = offset + Math.sign(dist) * Math.min(Math.abs(dist), speed * dt);
+  // Below the top stop, there may be many screens worth of content.
+  // Follow the native scroll up to that stop, then drop the residual.
+  if (goal.pin && goal.section === "demo") {
+    const travel = goal.y + value - margin;
+    const excess = Math.max(0, margin - goal.y - desired);
+    const paperOffset = value - target + excess;
+    alignPaper(travel > 0 ? paperOffset : 0);
+  } else alignPaper();
+  return value;
+}
+function target(next) {
+  const old = goal;
+  const y = old ? clamp(pilot.Y.value + offset, pilot.size * 0.46, innerHeight - pilot.size * 0.46) : 0;
+  // Change coordinate frames exactly once, before choosing a new waypoint.
+  if (old) {
+    old.y += y - pilot.Y.value;
+    pilot.Y.value = y;
+    offset = 0;
+  }
+  if (next.name === "vault" && next.y < clamp(viewport * 0.09, 62, 100) * 0.94 * 0.61) {
+    // Recover the document anchor when scrolling back without chasing an
+    // offscreen hero or changing frames twice.
+    next.viewSize = clamp(viewport * 0.09, 62, 100) * 0.94;
+    scrollBase += next.y - next.viewSize * 0.61;
+    next.y = next.viewSize * 0.61;
+  }
+  if (next.pin && next.y < next.size * 0.61 && next.name !== "vault") {
+    scrollBase += next.y - next.size * 0.61;
+    next.y = next.size * 0.61;
+  }
+  // Keep navigation responsive. Only reveal rows in the path after the
+  // actor clears them. No hiding or crossfading the character itself.
+  if (old && old.section !== next.section && !still()) {
+    const narrow = viewport < 761;
+    const nodes =
+      next.section === "lab"
+        ? next.name === "heading"
+          ? ".inputs"
+          : ".sim-verdict,.sim-history"
+        : next.section === "demo"
+          ? narrow
+            ? ".readout p,.decision,.slip"
+            : ".rail,.readout p,.decision,.slip,.workspace .cases"
+          : next.section === "home"
+            ? ".pitch"
+            : "";
+    if (nodes) {
+      const delay = clamp(
+        243 + Math.abs(y - next.y) * 1.4 + Math.abs(pilot.size - next.size) * 1.65,
+        260,
+        820,
+      );
+      for (const node of document.querySelectorAll(nodes)) {
+        const b = box(node);
+        const pad = pilot.size * 0.49;
+        if (
+          b.top > Math.max(next.y, y) + pad ||
+          b.bottom < Math.min(next.y, y) - pad ||
+          b.left > Math.max(next.x, pilot.x) + pad ||
+          b.right < Math.min(next.x, pilot.x) - pad
+        )
+          continue;
+        const animation = node.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 165,
+          delay,
+          fill: "backwards",
+        });
+        const show = () => animation.cancel();
+        node.addEventListener("focusin", show);
+        animation.finished.catch(() => {}).finally(() => node.removeEventListener("focusin", show));
+      }
+    }
+  }
+  if (queued && queued.section === next.section && queued.fixed === next.fixed && !still()) {
+    queued = next;
+    if (!next.fixed) waypoint.y = next.y;
     return;
   }
-  const across = from.name && Math.abs(from.y - to.y) < 5 && Math.abs(from.x - to.x) > 60;
-  const span = clamp(460 + dist * 0.48, 500, 1050);
-  const blocks = obstacles(from, to);
-  const viaDial = from.name === "vault" || to.name === "vault";
-  // Flatten the middle of a cross-panel flight into a reserved strip below the text.
-  const trace = to.name === "start" || to.name === "finish";
-  const lane = trace ? Math.max(52, (document.querySelector(".readout")?.offsetHeight || 0) * 0.5 - 5) : -52;
-  function sample(k) {
-    const f = k * k * (3 - 2 * k),
-      lift = Math.sin(k * Math.PI);
-    const coast = clamp((k - 0.18) / 0.64),
-      u = across ? coast * coast * (3 - 2 * coast) : f;
-
-    const sail = across ? 1 - Math.pow(1 - lift * lift, 5) : lift;
-    const arc = across ? lane * sail : -Math.min(65, dist * 0.14) * lift * lift;
-    const size = from.s + (to.s - from.s) * f;
-    const s = across ? size * (1 - sail) + 24 * sail : size * (1 - (viaDial ? 0.66 : 0.34) * lift);
-    const x = clamp(
-      from.x + (to.x - from.x) * u + (viaDial ? lift * Math.min(214, innerWidth * 0.28) : 0),
-      s / 2,
-      document.documentElement.clientWidth - s / 2,
-    );
-    return { x, y: from.y + (to.y - from.y) * f + arc, s };
+  waypoint = queued = null;
+  const side = next.edge ?? old?.edge;
+  if (old && !still() && side && Boolean(next.fixed) !== Boolean(old.fixed) && old.section === next.section) {
+    // Two orthogonal safe corridors. Leave the horizontal lane before descending.
+    waypoint = next.fixed
+      ? { ...next, x: side, y: next.size * 0.61, top: true }
+      : { ...next, x: side, y: next.y, fixed: true };
+    queued = next;
   }
-  // Predict occlusion once per journey. Fade the whole rig into the panel edge.
-  const alpha = [];
-  for (let i = 0; i <= 80; i++) {
-    const { x, y, s } = sample(i / 80);
-    const d = blocks.reduce(
-      (d, [l, t, w, h]) =>
-        Math.min(d, Math.max(Math.max(l - x, x - l - w) - s * 0.43, Math.max(t - y, y - t - h) - s * 0.52)),
-      Infinity,
-    );
-    alpha.push(clamp((d - 2) / 11));
-  }
-  for (let i = 1; i <= 80; i++) alpha[i] = Math.min(alpha[i], alpha[i - 1] + 0.145);
-  for (let i = 79; i >= 0; i--) alpha[i] = Math.min(alpha[i], alpha[i + 1] + 0.145);
-  flight = { from, to, start: t, span, sample, alpha };
+  goal = waypoint || next;
+  pilot.aim(goal, still());
 }
-function tick(t) {
-  frame = 0;
+function tick(ts) {
+  raf = 0;
   if (document.hidden || mode.value === "hidden") return;
-  const moving = animated(),
-    section = document.body.dataset.route,
-    quiet = !["home", "how", "lab", "demo"].includes(section);
-  if (route !== section) {
-    if (route && !(["home", "how"].includes(section) && ["home", "how"].includes(route))) {
-      position = null;
-      flight = null;
-      flyer.hidden = true;
+  const ms = prev == null ? 16 : ts - prev;
+  prev = ts;
+  // Finish following a large native scroll before rebasing coordinates.
+  if (
+    dirty &&
+    goal &&
+    !still() &&
+    goal.section === document.body.dataset.route &&
+    ts - lastScroll < 700 &&
+    Math.abs(scrollY - scrollBase) > 120 &&
+    !goal.fixed
+  ) {
+    const dest = Math.max(goal.size * 0.61, goal.y + scrollBase - scrollY);
+    if (Math.abs(goal.y + offset - dest) > 1 || compensation > 1) {
+      dirty = false;
+      clearTimeout(timer);
+      timer = setTimeout(measure, 48);
     }
-    route = section;
-    dirty = true;
-    active = null;
-    if (section !== "demo" && target !== "vault") {
-      focusUntil = 0;
-      mood = "idle";
-    }
-  }
-  if (returnAt && t >= returnAt) {
-    returnAt = 0;
-    dirty = true;
   }
   if (dirty) {
     dirty = false;
-    anchors = locate(t);
-    if (!anchors.length) {
-      flyer.hidden = true;
-      position = null;
-      flight = null;
-      active = null;
-      return;
-    }
-    if (
-      t - scrollAt < 70 &&
-      scrollAt &&
-      moving &&
-      !flight &&
-      active &&
-      anchors[0].name !== active &&
-      Math.abs(anchors[0].y - position.y) < innerHeight * 1.2
-    ) {
-      clearTimeout(alarm);
-      alarm = setTimeout(update, 95);
-      return;
-    }
-    let to = anchors[0];
-    const prior = flight?.to || position;
-    if (
-      !prior ||
-      active !== to.name ||
-      Math.abs(to.s - prior.s) > 1 ||
-      Math.hypot(to.x - prior.x, to.y - prior.y) > 2
-    )
-      begin(to, t);
-  }
-  if (!position) return;
-  if (moving && !quiet && !flight && t > roamAt && t - lastAction < 39000) {
-    const other = anchors.find((a) => a.name !== active && a.name !== "end" && a.name !== "verify");
-    if (other && Math.abs(other.y - position.y) < innerHeight * 0.75) {
-      begin(other, t);
-      returnAt = t + 3600;
-    }
-    roamAt = t + random(9500, 16000);
-  }
-  const age = t - reaction,
-    sleep = moving && t - lastAction > 42000,
-    expression = sleep ? "sleep" : age < 1800 ? mood : "idle";
-  if (t > blinkAt + 185) blinkAt = t + random(2850, 7300);
-  const blink = moving ? Math.sin(Math.PI * clamp((t - blinkAt) / 185)) : 0;
-  let bank = 0,
-    lift = 0,
-    opacity = 1;
-  if (flight) {
-    const { from, to, span, start } = flight,
-      k = clamp((t - start) / span);
-    lift = Math.sin(k * Math.PI);
-    bank = clamp((to.x - from.x) / 240, -1, 1) * Math.sin(1.15 * k * Math.PI);
-    position = flight.sample(k);
-    opacity = flight.alpha[Math.round(k * 80)];
-    if (k === 1) {
-      flight = null;
-      position = to;
-      opacity = 1;
+    const next = plan();
+    if (next) {
+      next.section = route;
+      target(next);
     }
   }
-  flyer.style.opacity = String(opacity);
-  let { x, y, s } = position;
-  const pulse = moving ? Math.sin(Math.PI * clamp(age / 740)) : 0;
-  if (moving && !flight) {
-    const amplitude = Math.min(s * 0.032, 8) * (sleep ? 0.25 : quiet ? 0.25 : 1);
-    y +=
-      amplitude * (Math.sin(t * 0.00187) + 0.26 * Math.cos(t * 0.00312)) -
-      pulse * s * (expression === "success" || expression === "approved" ? 0.046 : 0.009);
-    x += amplitude * 0.65 * Math.sin(t * 0.00115);
+  if (!goal) return;
+  if (queued && Math.hypot(pilot.X.value - goal.x, pilot.Y.value - goal.y) < 9) {
+    goal = queued;
+    queued = waypoint = null;
+    pilot.aim(goal);
   }
-  const track = moving && mouse && !quiet && t - lastAction < 3500;
-  const desiredX = track
-    ? clamp((mouse.x + scrollX - x) / 290, -1, 1)
-    : moving
-      ? Math.sin(t * 0.00091) * 0.34
-      : 0;
-  const desiredY = track
-    ? clamp((mouse.y + scrollY - y) / 260, -1, 1)
-    : moving
-      ? 0.23 * Math.sin(t * 0.0016)
-      : 0;
-  gazeX = moving ? gazeX + (desiredX - gazeX) * 0.095 : 0;
-  gazeY = moving ? gazeY + (desiredY - gazeY) * 0.095 : 0;
-  x = clamp(x, s / 2, document.documentElement.clientWidth - s / 2);
-  const l = x - s / 2,
-    top = y - s / 2;
-  flyer.style.transform = "translate3d(" + l + "px," + top + "px,0) scale(" + s / 250 + ")";
-  flyer.style.setProperty("--shadow", String(1 - 0.4 * lift));
+  const priorOffset = offset;
+  offset = applyScroll(Math.min(0.035, ms * 0.001));
+  pilot.scrollOffset = offset;
+  const calm = still();
+  pilot.scrollSpeed = calm ? 0 : clamp((offset - priorOffset) / Math.max(1, ms), -1, 1);
+  if (calm && goal.viewSize) pilot.S.value = goal.viewSize;
+  const dt = Math.min(0.065, Math.max(0.001, ms * 0.001)),
+    steps = Math.ceil(dt * 120);
+  for (let i = 0; i < steps; i++) pilot.step(dt / steps, calm);
+  const s = pilot.size,
+    x = clamp(pilot.x, s * 0.44, viewport - s * 0.44),
+    y = clamp(pilot.y + offset, s * 0.46, innerHeight - s * 0.46);
+  flyer.style.transform = "translate3d(" + (x - s / 2) + "px," + (y - s / 2) + "px,0) scale(" + s / 250 + ")";
+  flyer.style.setProperty("--shadow", String(0.97 - Math.abs(pilot.p.bank)));
+  if (flyer.dataset.dock !== goal.name) flyer.dataset.dock = goal.name;
+  if (flyer.dataset.pose !== pilot.expression) flyer.dataset.pose = pilot.expression;
+  if (flyer.dataset.motion !== pilot.state) flyer.dataset.motion = pilot.state;
   flyer.hidden = false;
-  flyer.dataset.dock = active;
-  flyer.dataset.pose = expression;
-  const size =
-    s > 185
-      ? Math.min(900, Math.max(560, Math.ceil(s * devicePixelRatio)))
-      : Math.max(210, Math.round(s * 2));
-  if (!flight && Math.abs(canvas.width - size) > 45) {
-    canvas.height = canvas.width = size;
-    drawn = -Infinity;
+  slow = clamp(slow + (ms > 27 ? 1 : -0.19), 0, 24);
+  if (slow > 14) low = true;
+  const res = s > 154 ? (low ? 384 : 640) : low ? 150 : 232;
+  const quiet = ["rest", "sleep"].includes(pilot.state);
+  if (calm || !quiet || ts - drawn >= 65 || (pilot.p.blink > 0 && pilot.p.blink < 0.99)) {
+    actor.draw({ ...pilot.p, res });
+    drawn = ts;
   }
-  if (
-    flight ||
-    !moving ||
-    t - drawn >= (quiet || sleep ? 62 : 24) ||
-    age < 800 ||
-    blink ||
-    canvas.dataset.dock !== active
-  ) {
-    actor.draw(moving ? t : 0, { x: gazeX, y: gazeY, bank, lift, blink, mood: expression, pulse });
-    canvas.dataset.dock = active;
-    drawn = t;
-  }
-  if (moving) {
-    if ((sleep || quiet) && !flight && age > 800 && !blink) {
-      clearTimeout(alarm);
-      alarm = setTimeout(wake, 60);
-    } else wake();
+  if (!calm) wake();
+}
+async function boot() {
+  try {
+    const { createPip } = await import("./shell.js");
+    actor = createPip(canvas);
+    flyer.dataset.renderer = "3d";
+    canvas.addEventListener("webglcontextlost", fallback, { once: true });
+    settings();
+  } catch {
+    await fallback();
   }
 }
-setting();
+async function fallback() {
+  cancelAnimationFrame(raf);
+  raf = 0;
+  const { createPip } = await import("./puppet.js");
+  actor?.dispose?.();
+  actor = null;
+  const replacement = canvas.cloneNode(false);
+  canvas.replaceWith(replacement);
+  canvas = replacement;
+  actor = await createPip(canvas);
+  flyer.dataset.renderer = "canvas";
+  settings();
+}
+settings();
+flyer.style.opacity = "1";
+boot();

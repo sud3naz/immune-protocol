@@ -1,0 +1,7 @@
+three-pip.js is a local ES module bundle of three 0.188.0, MIT licensed.
+See three-license.txt. To reproduce with esbuild 0.28.2 in a scratch directory
+with three installed, save this line in vendor.js
+
+export {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,BufferGeometry,Float32BufferAttribute,ShaderMaterial,Vector3,Shape,ExtrudeGeometry,SphereGeometry,CylinderGeometry,TorusGeometry,TubeGeometry,CatmullRomCurve3,DoubleSide,PlaneGeometry,AdditiveBlending} from "three";
+
+esbuild vendor.js --bundle --minify --format=esm --outfile=three-pip.js

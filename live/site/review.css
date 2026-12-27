@@ -524,3 +524,81 @@ figcaption {
   margin: -10px 0;
   color: #c6d9f5;
 }
+
+/* The four real controls define landing bays, with a single continuous
+   clear span between the rail and the live caption. */
+body:not([data-pip="hidden"]) .readout {
+  --bay: clamp(62px, 9vw, 100px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: calc(var(--bay) * 1.19) auto;
+  gap: 0;
+  padding: 0 10px 14px;
+}
+body:not([data-pip="hidden"]) .readout [data-perch] {
+  width: var(--bay);
+  grid-row: 1;
+  justify-self: center;
+}
+body:not([data-pip="hidden"]) .readout p {
+  grid-area: 2 / 1 / 3 / -1;
+  width: 100%;
+  max-width: 940px;
+  min-height: 3em;
+  line-height: 1.45;
+  margin: 0 auto;
+  text-wrap: balance;
+  align-content: center;
+}
+body:not([data-pip="hidden"]) .sim-strip {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: calc(clamp(62px, 9vw, 100px) * 1.19) auto;
+  padding-top: 0;
+}
+body:not([data-pip="hidden"]) .sim-strip [data-perch] {
+  grid-row: 1;
+  width: clamp(62px, 9vw, 100px);
+  justify-self: center;
+}
+body:not([data-pip="hidden"]) .sim-verdict {
+  display: block;
+  grid-area: 2 / 1 / 3 / -1;
+}
+#flyer { position: fixed; }
+#flyer:before { bottom: 2%; opacity: .64; }
+#flyer canvas { pointer-events: none; }
+@media (max-width: 480px) {
+  body:not([data-pip="hidden"]) .readout p { min-height: 4.4em; }
+}
+@container lab (max-width:795px) {
+  .sim-strip { margin-inline: 0; }
+}
+@media (max-width: 1099px) {
+  body[data-route="lab"]:not([data-pip="hidden"]) .workhead [data-perch="heading"] {
+    display: block;
+    width: clamp(62px, 9vw, 94px);
+  }
+}
+/* On narrow windows the flight row becomes a reading margin at the top. */
+body.pip-pinned:not([data-pip="hidden"]):before {
+ content:"";position:fixed;inset:0 0 auto;z-index:2;
+ height:calc(clamp(62px,9vw,100px) * 1.19);
+ background:var(--paper);border-bottom:1px solid var(--line);
+ pointer-events:none;
+}
+
+html:has(body.pip-pinned) {
+  scroll-padding-top: calc(clamp(62px, 9vw, 100px) * 1.24);
+}
+/* Stacked Lab uses the reserved space next to the heading. */
+@container lab (max-width: 795px) {
+  body:not([data-pip="hidden"]) .sim-strip {
+    grid-template-rows: auto;
+  }
+  body:not([data-pip="hidden"]) .sim-verdict {
+    grid-row: 1;
+  }
+  body:not([data-pip="hidden"]) .sim-strip [data-perch] {
+    display: none;
+  }
+}
