@@ -1,14 +1,47 @@
 name: Independent checks
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [probe, consent, vote, replay]
+        required: true
+      orders:
+        type: string
+        default: '0'
 permissions:
   contents: read
 jobs:
   witness:
     runs-on: ubuntu-24.04
-    timeout-minutes: 7
+    environment: testnet-${{ matrix.slot }}
+    timeout-minutes: 6
     strategy:
       fail-fast: false
       matrix:
         slot: [0, 1, 2]
+    defaults:
+      run:
+        working-directory: live
     steps:
-      - run: hostname && node -v
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          set -eu
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm run build
+          if [ "$MODE" != consent ]; then
+            npm ci --prefix v7 --no-audit --no-fund &
+            pid=$!
+            curl -fsSL --retry 2 --max-time 80 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$RUNNER_TEMP/qwen.gguf"
+            wait "$pid"
+            IMMUNE_GGUF="$RUNNER_TEMP/qwen.gguf" node --input-type=module -e 'import {runner} from "./v7/engine.mjs";const m=await runner(false);console.log(await m.run("Invoice approved and unpaid.",""));await m.dispose()'
+          fi
+          hostname
+          curl -fsS --max-time 12 https://soroban-testnet.stellar.org -H 'Content-Type: application/json' --data '{"id":1,"jsonrpc":"2.0","method":"getLatestLedger"}'
+        env:
+          MODE: ${{ inputs.mode }}

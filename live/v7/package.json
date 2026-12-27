@@ -1,0 +1,14 @@
+{
+  "name": "immune-witness",
+  "version": "0.7.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@nearai/inference-sdk": "0.6.0",
+    "node-llama-cpp": "3.22.5"
+  }
+}
