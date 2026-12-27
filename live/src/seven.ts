@@ -1,4 +1,4 @@
-import { joinHash, type Plan, type Config9, type Risk } from "./mandate.js";
+import { wasm10, joinHash, type Plan, type Config9, type Risk } from "./mandate.js";
 import {
   Keypair,
   Networks,
@@ -74,14 +74,14 @@ export async function loadSeats(
   n: Net,
   c: Manifest,
   id: number,
-  version: 7 | 8 | 9,
+  version: 7 | 8 | 9 | 10,
 ) {
   if (
     !Number.isSafeInteger(id) ||
     id < 0 ||
     c.proof !== n.proof ||
     c.wasm !==
-      (version === 9
+      (version===10 ? wasm10 : version === 9
         ? "d3b18e83cc2928d506528b612d34aa1aedcad0d99640f625c2c7900f0b04805a"
         : version >= 8
           ? "841b4be86ffedc1136260dd81160137eb071ea8cdf24118665eacf381dd47a07"
@@ -123,8 +123,9 @@ export async function loadSeats(
           u64(id),
         )
       : null;
+  const inputs=version===10 ? await query<bigint[]>("inputs",u64(id)) : null;
   const context =
-    version === 9
+    version >= 9
       ? await Promise.all([
           query<Plan>("mandate"),
           query<Risk>("assessment", u64(id)),
@@ -152,14 +153,14 @@ export async function loadSeats(
       cert.masks.length !== 2 ||
       hex(cert.model) !== hex(model) ||
       hex(member.model) !== hex(model) ||
-      cert.issued > o.ready - (version >= 8 ? 150n : 300n) ||
+      cert.issued > o.ready - (version===10?210n:version >= 8 ? 150n : 300n) ||
       member.expires !== cert.issued + 2592000n ||
       o.expires > member.expires
     )
       throw Error("Qualification mismatch");
     async function subject(stop: boolean) {
       const domain = v([
-        v(version === 9 ? "IMMUNE9" : version >= 8 ? "IMMUNE8" : "IMMUNE7", {
+        v(version===10 ? "IMMUNE10" : version === 9 ? "IMMUNE9" : version >= 8 ? "IMMUNE8" : "IMMUNE7", {
           type: "symbol",
         }),
         v(network),
@@ -169,7 +170,7 @@ export async function loadSeats(
         v(g.tee),
         bigint(500000n),
         ...(identity && context
-          ? [v(bytes(identity)), bigint(context[1].spent)]
+          ? [v(bytes(identity)), bigint(context[1].spent),...(inputs?[v(inputs.map(bigint))]:[])]
           : []),
       ]);
       const order = v([
@@ -201,7 +202,7 @@ export async function loadSeats(
     };
   }
   return {
-    prior,
+    inputs,prior,
     context,
     identity,
     id,

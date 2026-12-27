@@ -35,7 +35,8 @@ jobs:
           npm ci --no-audit --no-fund --ignore-scripts
           npm run build
           if [ "$MODE" != consent ]; then
-            npm ci --prefix v7 --no-audit --no-fund &
+            python3 -m pip install --break-system-packages beancount==3.2.3
+            npm ci --prefix v7 --ignore-scripts --no-audit --no-fund &
             pid=$!
             curl -fsSL --retry 2 --max-time 80 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf' -o "$RUNNER_TEMP/qwen.gguf"
             wait "$pid"
@@ -45,3 +46,34 @@ jobs:
           curl -fsS --max-time 12 https://soroban-testnet.stellar.org -H 'Content-Type: application/json' --data '{"id":1,"jsonrpc":"2.0","method":"getLatestLedger"}'
         env:
           MODE: ${{ inputs.mode }}
+      - if: inputs.mode == 'consent' || inputs.mode == 'vote'
+        run: |
+          set -eu
+          umask 077
+          KEY="$RUNNER_TEMP/key"
+          printf '%s' "$WITNESS_KEY" >"$KEY"
+          unset WITNESS_KEY
+          trap 'rm -f "$KEY"' EXIT
+          mkdir out
+          export IMMUNE_HORIZON=https://horizon-testnet.stellar.org IMMUNE_HISTORY=site/history10.json IMMUNE_GGUF="$RUNNER_TEMP/qwen.gguf"
+          export IMMUNE_MACHINE="$GITHUB_RUN_ID/$(cat /proc/sys/kernel/random/boot_id)/$SLOT"
+          node v10/consent.mjs "$KEY" site/plan10.json "$IMMUNE_HISTORY" "$(cat site/fingerprint10.txt)" >out/consent.json
+          if [ "$MODE" = vote ]; then
+            case "$SLOT" in 0) seats="0 3";; 1) seats="0 1";; 2) seats="1 3";; esac
+            for id in $ORDERS; do
+              [[ "$id" =~ ^[012]$ ]] || exit 1
+              export IMMUNE_BOOK="$RUNNER_TEMP/bill$id.json"
+              python3 v10/ledger.py "$id" >"$IMMUNE_BOOK"
+              node v10/worker.mjs attest "$KEY" "$id" $seats >"out/$id.jsonl"
+            done
+          fi
+        env:
+          SLOT: ${{ matrix.slot }}
+          MODE: ${{ inputs.mode }}
+          ORDERS: ${{ inputs.orders }}
+          WITNESS_KEY: ${{ secrets.WITNESS_KEY }}
+      - if: inputs.mode == 'consent' || inputs.mode == 'vote'
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.slot }}
+          path: live/out/

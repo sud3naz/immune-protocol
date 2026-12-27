@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import * as s from "./sdk.js";
-const m = new McpServer({ name: "immune-guardian", version: "0.9.0" });
+const m = new McpServer({ name: "immune-guardian", version: "0.10.0" });
 const out = async (p: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(await p) }],
 });
@@ -324,6 +324,35 @@ m.registerTool(
         id,
         file("receipts"),
         file("nine-records")[id],
+      ),
+    );
+  },
+);
+m.registerTool(
+  "immune_memory_v10",
+  {
+    description:
+      "Read-only Stellar Testnet. Recompute anomalous amount, changed payee and budget using 9 historical operations, then verify the invoice, rolling window and pilot signatures and actual settlement.",
+    inputSchema: { id: z.number().int().min(0).max(2) },
+    annotations: ro,
+  },
+  ({ id }) => {
+    const file = (name: string) =>
+      JSON.parse(
+        readLocal(
+          new URL("../site/" + name + ".json", import.meta.url),
+          "utf8",
+        ),
+      );
+    return out(
+      audit9(
+        s.net,
+        file("ten"),
+        file("bills10")[id],
+        file("history10"),
+        id,
+        file("receipts"),
+        file("ten-records")[id],
       ),
     );
   },
