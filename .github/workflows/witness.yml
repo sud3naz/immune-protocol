@@ -1,0 +1,14 @@
+name: Independent checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0, 1, 2]
+    steps:
+      - run: hostname && node -v
