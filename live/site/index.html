@@ -18,7 +18,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="ten.css" />
+    <link rel="stylesheet" href="pip.css" />
     <script src="controls.js" defer></script>
+    <script src="pip.js" defer></script>
   </head>
   <body id="ten">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -105,17 +107,108 @@
         </div>
       </nav>
     </header>
+    <div id="pip" aria-hidden="true">
+      <div class="drift">
+        <img
+          src="pip.webp"
+          fetchpriority="high"
+          width="900"
+          height="900"
+          alt=""
+        />
+        <span class="ping"></span>
+      </div>
+    </div>
     <main>
       <section class="intro" aria-labelledby="main-title">
         <div class="wrap hero">
-          <div class="device" aria-hidden="true">
-            <img
-              src="vault.webp"
-              width="2240"
-              height="1612"
-              fetchpriority="high"
-              alt=""
-            />
+          <div class="hangar">
+            <svg class="beam" viewBox="0 0 600 540" aria-hidden="true">
+              <defs>
+                <linearGradient id="trail">
+                  <stop stop-color="#ff6827" stop-opacity="0" />
+                  <stop offset=".5" stop-color="#ff7733" />
+                  <stop offset="1" stop-color="#ff6827" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="halo">
+                  <stop stop-color="#ff6623" stop-opacity=".82" />
+                  <stop offset=".55" stop-color="#ff4e08" stop-opacity=".22" />
+                  <stop offset="1" stop-color="#ff4e08" stop-opacity="0" />
+                </radialGradient>
+                <path
+                  id="track"
+                  d="M-250 180H-42Q-20 180 -5 200L140 392Q155 411 185 411H420Q451 411 465 393L610 200Q625 180 655 180H850"
+                />
+              </defs>
+              <g class="lanes">
+                <use href="#track" y="-34" />
+                <use href="#track" y="-17" />
+                <use href="#track" />
+                <use href="#track" y="17" />
+                <use href="#track" y="34" />
+              </g>
+              <use class="packet" href="#track" y="17" />
+              <use class="packet back" href="#track" y="-17" />
+              <g class="platform">
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="251"
+                  ry="49"
+                  fill="url(#halo)"
+                  stroke="none"
+                />
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="215"
+                  ry="40"
+                  stroke="#f7712b"
+                  stroke-width=".7"
+                  opacity=".36"
+                />
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="178"
+                  ry="33"
+                  stroke="#e15d24"
+                  stroke-dasharray="1 7"
+                  stroke-width="3"
+                />
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="143"
+                  ry="26"
+                  stroke="url(#trail)"
+                  stroke-width="2"
+                />
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="97"
+                  ry="17"
+                  stroke="url(#trail)"
+                  stroke-width="1.5"
+                />
+                <ellipse
+                  cx="300"
+                  cy="416"
+                  rx="60"
+                  ry="9"
+                  fill="url(#halo)"
+                  stroke="none"
+                />
+              </g>
+            </svg>
+            <div id="launchpad"></div>
+            <button id="motion" aria-label="Pause Pip" title="Pause Pip">
+              <i></i><span>Pip</span><span class="guide">Vault guide</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6 5v10m8-10v10" />
+              </svg>
+            </button>
           </div>
           <div class="copy">
             <div class="eyebrow">
@@ -123,12 +216,12 @@
             </div>
             <h1 id="main-title">A vault that<br /><span>remembers.</span></h1>
             <p>
-              IMMUNE checks signed invoices against your payment history and
-              stops unusual transfers before funds leave your vault.
+              Three signed invoices. Only one payment clears. Follow Pip to see
+              how IMMUNE checks each request against your past payments.
             </p>
             <div class="ctas">
               <a href="#payments" class="primary"
-                >Explore payments <svg><use href="#down" /></svg
+                >Explore payments <svg><use href="#arrow" /></svg
               ></a>
               <button id="learn">
                 <svg><use href="#layers" /></svg>How it works
@@ -166,6 +259,7 @@
           <article id="receipt" aria-label="Selected payment">
             <div class="explain" aria-live="polite">
               <div class="eyebrow" id="ticket"></div>
+              <div id="review-dock" aria-hidden="true"></div>
               <h3 id="headline"></h3>
               <p id="why"></p>
               <div class="facts">
@@ -187,6 +281,7 @@
               </div>
             </figure>
             <div class="actions">
+              <div id="check-dock" aria-hidden="true"></div>
               <button id="verify" class="primary" disabled>
                 Verify on Stellar
               </button>
