@@ -1,6 +1,6 @@
 # IMMUNE • A Soroban payment vault with memory
 
-[Live product](https://immune-guardian-stellar-v4.vercel.app/) · [68-second demo](https://immune-guardian-stellar-v4.vercel.app/demo.mp4) · [Submission text](SUBMISSION.md) · [Operator guide](live/v10/README.md) · [Research and limits in Turkish](V10.md)
+[Live product](https://immune-guardian-stellar-v4.vercel.app/) · [90-second demo](https://immune-guardian-stellar-v4.vercel.app/demo.mp4) · [Submission text](SUBMISSION.md) · [Operator guide](live/v10/README.md) · [Research and limits in Turkish](V10.md)
 
 Select any of the three signed invoices and press **Verify on Stellar**. The browser checks the deployed code, payment policy, both book signatures, witness reports, guardian votes and transfer events against Stellar Testnet. No wallet is required. Archived checks remain available when RPC history expires. The live check explicitly reports unavailable evidence.
 
