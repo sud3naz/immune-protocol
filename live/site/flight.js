@@ -1,4 +1,7 @@
-import { Pilot, clamp } from "./pilot.js?v=20261228-03";
+import { Pilot, clamp } from "./pilot.js?v=20261228-04";
+import { Roaming, laneFor } from "./roaming.js?v=20261228-04";
+
+const roaming = new Roaming();
 
 const $ = (selector) => document.querySelector(selector);
 const flyer = $("#flyer");
@@ -17,6 +20,7 @@ function resumeClock() {
   dozedAt = null;
   prev = null;
 }
+let lastFrameScroll = 0;
 let raf = 0,
   dirty = true,
   scrollBase = 0,
@@ -44,6 +48,8 @@ function pause() {
 }
 function settings() {
   pause();
+  roaming.reset();
+  pilot.cursor = undefined;
   document.body.dataset.pip = mode.value;
   try {
     localStorage.setItem("immune-pip", mode.value);
@@ -119,6 +125,7 @@ function syncRoute() {
   // The next view may already contain text underneath the old hero position.
   if (goal?.name === "vault" && current !== "home" && current !== "how") flyer.hidden = true;
   route = current;
+  roaming.reset();
   clearTimeout(hoverTimer);
   clearTimeout(settling);
   dragging = false;
@@ -192,24 +199,26 @@ document.addEventListener("input", (event) => {
 });
 let down;
 function overPip(e) {
-  return !flyer.hidden && Math.hypot(e.clientX - pilot.x, e.clientY + scrollY - pilot.y) < pilot.size * 0.44;
+  const pos = pilot.projected;
+  return !flyer.hidden && pos && Math.hypot(e.clientX - pos.x, e.clientY + scrollY - pos.y) < pos.size * 0.44;
 }
 document.addEventListener(
   "pointermove",
   (e) => {
     if (e.pointerType !== "mouse" || still()) return;
-    // The pointer can invite eye contact, but is never a gaze target.
-    if (overPip(e)) {
-      resumeClock();
-      pilot.watch(e.clientX, e.clientY + scrollY);
-      wake();
-    } else if (pilot.cursor) {
-      pilot.cursor = undefined;
-      wake();
-    }
+    resumeClock();
+    pilot.watch(e.clientX, e.clientY + scrollY);
+    wake();
   },
   { passive: true },
 );
+function forgetPointer() {
+  if (!pilot.cursor) return;
+  pilot.cursor = undefined;
+  wake();
+}
+document.documentElement.addEventListener("pointerleave", forgetPointer);
+window.addEventListener("blur", forgetPointer);
 document.addEventListener(
   "pointerdown",
   (e) => {
@@ -242,14 +251,9 @@ window.addEventListener(
   "scroll",
   () => {
     if (!goal) return;
-    if (goal.y + goal.size / 2 < scrollY || goal.y - goal.size / 2 > scrollY + innerHeight) {
-      flyer.hidden = true;
-      if (dirty) return;
-      pause();
-      return;
-    }
-    // Reproject before the next frame callback, including on instant scroll restoration.
-    if (!flyer.hidden && pilot.size) place();
+    if (pilot.cursor) pilot.cursor.y += scrollY - scrollBase;
+    scrollBase = scrollY;
+    if (!dirty && pilot.size) place(0, still());
     wake();
   },
   { passive: true },
@@ -266,8 +270,14 @@ const resize = new ResizeObserver(measure);
 document
   .querySelectorAll("main,.mast,[data-perch=vault],[data-perch=dock]")
   .forEach((el) => resize.observe(el));
+function panelOpen() {
+  return $("#global").classList.contains("open") || !$("#prefBox").hidden || !!$("dialog[open]");
+}
 new MutationObserver((records) => {
-  if (records.some((change) => change.target !== flyer)) measure();
+  if (!records.some((change) => change.target !== flyer)) return;
+  // An overlay can open between two animation frames.
+  if (panelOpen()) flyer.hidden = true;
+  measure();
 }).observe(document.body, {
   childList: true,
   subtree: true,
@@ -351,18 +361,26 @@ function plan() {
   // Keep the approach toward the active control clear.
   const room = home ? Math.min(11, a.size * 0.042) : 0;
   if (!home && route !== "demo" && route !== "lab") a.size *= 0.8;
-  while (a.size >= 32 && (!safe(a.x, a.y, a.size + 4) || !safe(a.x + a.inward * room, a.y, a.size + 4))) a.size -= 4;
+  while (a.size >= 32 && (!safe(a.x, a.y, a.size + 4) || !safe(a.x + a.inward * room, a.y, a.size + 4)))
+    a.size -= 4;
   a.reach = room;
   if (a.size < 32) return;
+  a.width = width;
+  a.gutter = width - $(".mast .bound").getBoundingClientRect().right;
   attention(a);
+  a.lane = laneFor(a, width, avoid, rect($(".hero")));
+  a.obstacles = avoid;
+  a.blocked = panelOpen();
   const change = goal && goal.name !== name;
   if (change && !still()) {
-    const dx = (pilot.x ?? goal.x) - a.x,
-      dy = (pilot.y ?? goal.y) - a.y;
+    const dx = (pilot.projected?.x ?? goal.x) - a.x,
+      dy = (pilot.projected?.y ?? goal.y) - a.y;
     const length = Math.hypot(dx, dy);
     let from = 1;
     for (let u = 0; u <= 1; u += 4 / Math.max(length, 4)) {
-      if (!safe(a.x + dx * u, a.y + dy * u, a.size + ((pilot.size ?? goal.size) - a.size) * u + 6)) {
+      if (
+        !safe(a.x + dx * u, a.y + dy * u, a.size + ((pilot.projected?.size ?? goal.size) - a.size) * u + 6)
+      ) {
         from = Math.max(0, u - 0.04);
         break;
       }
@@ -371,23 +389,25 @@ function plan() {
     a.entry = {
       x: a.x + dx * from,
       y: a.y + dy * from + (from === 0 ? -a.size * 0.05 : 0),
-      size: from === 1 ? (pilot.size ?? goal.size) : a.size * 0.76,
+      size: from === 1 ? (pilot.projected?.size ?? goal.size) : a.size * 0.76,
       fade: from < 1,
     };
   }
   return a;
 }
 
-function place() {
-  const s = pilot.size;
-  flyer.style.transform =
-    "translate3d(" +
-    (pilot.x - s / 2) +
-    "px," +
-    (pilot.y - scrollY - s / 2) +
-    "px,0) scale(" +
-    s / baseSize +
-    ")";
+function place(dt, calm) {
+  const pos = roaming.project(goal, pilot, scrollY, innerHeight, dt, calm);
+  pilot.projected = pos;
+  const { x, y, size: s } = pos;
+  const top = y - scrollY - s / 2;
+  const blocked =
+    goal.blocked ||
+    goal.obstacles.some((r) => Math.abs(x - r.x) < (s + r.w) / 2 && Math.abs(y - r.y) < (s + r.h) / 2);
+  flyer.hidden = blocked || top + s <= 0 || top >= innerHeight;
+  if (flyer.hidden) return;
+  flyer.style.transform = "translate3d(" + (x - s / 2) + "px," + top + "px,0) scale(" + s / baseSize + ")";
+  flyer.style.opacity = String(pilot.opacity * (pos.opacity ?? 1));
 }
 
 function tick(ts) {
@@ -410,6 +430,7 @@ function tick(ts) {
       goal &&
       goal.name === next.name &&
       (Math.hypot(next.x - goal.x, next.y - goal.y) > 1 || next.size !== goal.size);
+    if (resize || goal?.name !== next.name) roaming.reset();
     pilot.aim(next, calm || !goal || resize);
     goal = next;
     if (flyer.hidden) {
@@ -418,20 +439,17 @@ function tick(ts) {
     }
   }
   if (!goal) return;
-  const scrolled = scrollY !== scrollBase;
-  pilot.scrollSpeed = calm ? 0 : clamp((scrollBase - scrollY) / Math.max(ms, 1), -1, 1);
-  scrollBase = scrollY;
-  if (goal.y + goal.size / 2 < scrollY || goal.y - goal.size / 2 > scrollY + innerHeight) {
-    flyer.hidden = true;
-    prev = null;
-    return;
-  }
-  flyer.hidden = false;
+  const scrolled = scrollY !== lastFrameScroll;
+  pilot.scrollSpeed = calm ? 0 : clamp((lastFrameScroll - scrollY) / Math.max(ms, 1), -1, 1);
+  lastFrameScroll = scrollBase = scrollY;
   const dt = clamp(ms * 0.001, 0.001, 0.065);
   const steps = Math.ceil(dt * 120);
   for (let i = 0; i < steps; i++) pilot.step(dt / steps, calm);
-  place();
-  flyer.style.opacity = String(pilot.opacity);
+  place(dt, calm);
+  if (flyer.hidden) {
+    prev = null;
+    return;
+  }
   flyer.style.setProperty("--shadow", String(0.94 - Math.abs(pilot.p.bank) - 0.2 * pilot.p.reach));
   if (flyer.dataset.dock !== goal.name) flyer.dataset.dock = goal.name;
   if (flyer.dataset.pose !== pilot.expression) flyer.dataset.pose = pilot.expression;
@@ -440,17 +458,19 @@ function tick(ts) {
   if (ms < 90) slow = clamp(slow + (ms > 27 ? 1 : -0.19), 0, 24);
   if (slow > 14) low = true;
   const quality = low ? 1.25 : clamp(devicePixelRatio, 1.65, 2.25);
-  const res = clamp(Math.ceil((goal.size * quality) / 16) * 16, 96, 640);
+  // Avoid resizing the WebGL framebuffer every frame during the margin transition.
+  const renderSize = pilot.projected.size <= 96 ? 96 : goal.size;
+  const res = clamp(Math.ceil((renderSize * quality) / 16) * 16, 96, 640);
 
   const interval = goal.mobile || low ? 31 : 0;
   if (updated || (!calm && ts - drawn >= interval)) {
-    actor.draw({ ...pilot.p, res });
+    actor.draw({ ...pilot.p, bank: pilot.p.bank + roaming.bank, res });
     drawn = ts;
   }
   if (calm) return;
   // Park the loop between intentional gestures. No idle WebGL draws or DOM writes.
   const delay = pilot.restFor();
-  if (!scrolled && delay > 0.08) {
+  if (!scrolled && !roaming.busy && delay > 0.08) {
     if (delay === Infinity) return;
     dozedAt = performance.now();
     wakeAt = delay * 1000;

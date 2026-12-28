@@ -153,8 +153,11 @@ export class Pilot {
     const social = t - this.contact,
       near =
         this.cursor &&
-        Math.hypot(this.cursor.x - X.value, this.cursor.y - Y.value - (this.scrollOffset || 0)) <
-          S.value * 0.47;
+        Math.hypot(
+          this.cursor.x - (this.projected?.x ?? X.value),
+          this.cursor.y - (this.projected?.y ?? Y.value),
+        ) <
+          (this.projected?.size ?? S.value) * 0.47;
     if (near) this.over ??= t;
     else this.over = undefined;
     const hover = near && t - this.over > 0.54 && t - this.over < 3.6;
@@ -278,6 +281,16 @@ export class Pilot {
         gy += 0.28 * bump(along - 0.32, 0.61);
         gx *= 1 - 0.49 * clamp((along - 0.68) / 0.32);
       }
+    }
+    // Eyes lead the neck and torso. A verdict or a tap gets a brief priority.
+    if (this.cursor && !still && !flying && social > 1.25 && age > 1.5 && wake > 0.5) {
+      const weight = clamp((4 - (t - this.cursor.time)) / 1.8);
+      const position = this.projected ?? { x: X.value, y: Y.value, size: S.value };
+      const dx = this.cursor.x - position.x;
+      const dy = this.cursor.y - (position.y - position.size * 0.13);
+      const depth = Math.max(90, position.size * 0.54);
+      gx += (Math.tanh(dx / depth) * 0.95 - gx) * weight;
+      gy += (Math.tanh(dy / depth) * 0.83 - gy) * weight;
     }
     if (still) {
       gx = to.inward * 0.53;
