@@ -17,56 +17,13 @@ function readings(c) {
   return results.size === 1 && results.has("ALLOW") ? "Allow" : "Check reports";
 }
 function inspect(db, root) {
-  const slip = id("invoiceSlip");
-  const links = [...root.querySelectorAll(".case")];
-  function show(i, first = false) {
-    const c = db.cases[i],
-      held = !c.paid;
-    const priceLimit = (c.risk.median * 5n) / 4n;
-    const priceLine = c.risk.high ? '<div class="paperLimit">Limit ' + xlm(priceLimit, 7) + " XLM</div>" : "";
-    const reason = c.risk.changed
-      ? "Unlisted wallet"
-      : c.risk.high
-        ? BigInt(c.b.amount) - priceLimit + " stroops over"
-        : "Within policy";
-    slip.dataset.result = held ? "held" : "paid";
-    slip.innerHTML =
-      '<a href="#demo/' +
-      (i + 1) +
-      '"><div class="serial"><b>Invoice 0' +
-      (i + 1) +
-      '</b><span>Stellar</span></div><div class="sum">' +
-      xlm(c.b.amount) +
-      " <small>XLM</small>" +
-      priceLine +
-      '</div><div class="stamp">AI note <strong>' +
-      readings(c) +
-      '</strong></div><div class="stamp">Vault <strong>' +
-      (held ? "Held" : "Paid") +
-      '</strong></div><div class="why">' +
-      reason +
-      '</div><svg viewBox="0 0 184 21" aria-hidden="true">' +
-      Array.from(
-        c.row.hash,
-        (v, k) =>
-          '<rect x="' + k * 2.88 + '" width="' + [0.8, 1.6, 2.2][parseInt(v, 16) % 3] + '" height="21"/>',
-      ).join("") +
-      "</svg></a>";
-    slip.removeAttribute("aria-busy");
-    links.forEach((link, k) => link.classList.toggle("selected", i === k));
-    if (!first) react(held ? "held" : "approved");
-  }
-  links.forEach((link, i) => {
+  root.querySelectorAll(".case").forEach((link, i) => {
+    const respond = () => react(db.cases[i].paid ? "approved" : "held");
     link.onpointerenter = (e) => {
-      if (e.pointerType === "mouse") show(i);
+      if (e.pointerType === "mouse") respond();
     };
-    link.onfocus = () => show(i);
+    link.onfocus = respond;
   });
-  root.onpointerleave = () => show(1, true);
-  root.onfocusout = (e) => {
-    if (!root.contains(e.relatedTarget)) show(1, true);
-  };
-  show(1, true);
 }
 function stages(c) {
   const steps = id("steps"),

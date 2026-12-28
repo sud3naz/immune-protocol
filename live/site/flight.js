@@ -1,4 +1,4 @@
-import { Pilot, clamp } from "./pilot.js";
+import { Pilot, clamp } from "./pilot.js?v=20261228-03";
 
 const $ = (selector) => document.querySelector(selector);
 const flyer = $("#flyer");
@@ -88,7 +88,7 @@ window.addEventListener("immune-leave", (event) => {
   }
   const { width, height, top } = flyer.getBoundingClientRect();
   if (!width || top + height <= 0 || top >= innerHeight) return;
-  const sign = goal.name === "vault" ? 1 : -1;
+  const sign = goal.inward;
   const keys = [
     { transform: "none", opacity: 1 },
     { transform: "translateY(2px) scale(.98)", opacity: 1, offset: 0.23 },
@@ -150,7 +150,7 @@ window.addEventListener("pip-react", ({ detail: { mood, target: requested } }) =
     target,
     mood,
     $(".decision [data-window][aria-pressed=true]")?.dataset.window,
-    $(".queue .selected, .queue [aria-current=true], .queue .case:hover, .queue .case:focus")?.hash,
+    $(".queue .case:hover, .queue .case:focus")?.hash,
   ].join("/");
   if (target === "vault") {
     clearTimeout(hoverTimer);
@@ -279,7 +279,7 @@ document.fonts.ready.then(measure);
 function attention(a) {
   if (a.name === "vault") {
     a.focus = visible($(".queue .case:hover, .queue .case:focus"));
-    a.next = visible($("#invoiceSlip .why")) || visible($("#invoiceSlip"));
+    a.next = a.focus ?? visible($(".heroActions .primary"));
     a.focus ??= a.next;
   } else if (route === "demo") {
     const selected = $("[data-view=demo] .case[aria-current=true]");
@@ -324,12 +324,12 @@ function plan() {
     y: slot.y,
     size: Math.min(slot.w, slot.h) * (home ? 0.94 : 0.9),
     name,
-    inward: home ? 1 : -1,
+    inward: -1,
     mobile: width <= 840,
   };
   const avoid = [
     ...document.querySelectorAll(
-      ".mast .brand,.mast #global,.mast #prefs,#prefBox,.mast #menu,.mast .network,.hero .pitch,#invoiceSlip,.queue,.workspace:not([hidden])",
+      ".mast .brand,.mast #global,.mast #prefs,#prefBox,.mast #menu,.mast .network,.hero .pitch,.queue,.workspace:not([hidden])",
     ),
   ]
     .filter((el) => !labDock || !el.classList.contains("workspace"))
@@ -348,11 +348,10 @@ function plan() {
     x >= s / 2 &&
     x <= width - s / 2 &&
     !avoid.some((r) => Math.abs(r.x - x) < r.w / 2 + s / 2 + 2 && Math.abs(r.y - y) < r.h / 2 + s / 2 + 2);
-  // Reserve the actual approach distance rather than letting an alert cover the slip.
+  // Keep the approach toward the active control clear.
   const room = home ? Math.min(11, a.size * 0.042) : 0;
-  if (home && a.mobile) a.x -= Math.min(room, Math.max(0, a.x - 64));
   if (!home && route !== "demo" && route !== "lab") a.size *= 0.8;
-  while (a.size >= 32 && (!safe(a.x, a.y, a.size + 4) || !safe(a.x + room, a.y, a.size + 4))) a.size -= 4;
+  while (a.size >= 32 && (!safe(a.x, a.y, a.size + 4) || !safe(a.x + a.inward * room, a.y, a.size + 4))) a.size -= 4;
   a.reach = room;
   if (a.size < 32) return;
   attention(a);

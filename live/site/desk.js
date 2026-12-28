@@ -237,12 +237,10 @@ async function render() {
         if (turn !== revision) return;
         queue(root, db);
         try {
-          const scene = await import("./home.js");
+          const scene = await import("./home.js?v=20261228-03");
           scene.setupHome(db, root);
         } catch (error) {
           console.error(error);
-          $("invoiceSlip").innerHTML = '<a href="#demo/2">View invoice 02 →</a>';
-          $("invoiceSlip").removeAttribute("aria-busy");
           $("stepResult").innerHTML = "<p>Interactive review unavailable. Open the signed record below.</p>";
         }
         if (key === "how") $("guide").scrollIntoView();
@@ -251,8 +249,6 @@ async function render() {
         root.innerHTML = failure;
         $("stepResult").innerHTML = failure;
         $("oneStroop").innerHTML = failure;
-        $("invoiceSlip").innerHTML = "<span>Invoice unavailable</span>";
-        $("invoiceSlip").removeAttribute("aria-busy");
       }
     }
     return;

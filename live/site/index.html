@@ -11,12 +11,12 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="desk.css?v=20261228-03" />
     <link rel="stylesheet" href="simulator.css" />
     <link rel="stylesheet" href="review.css" />
 
-    <script type="module" src="flight.js"></script>
-    <script type="module" src="desk.js"></script>
+    <script type="module" src="flight.js?v=20261228-03"></script>
+    <script type="module" src="desk.js?v=20261228-03"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -102,10 +102,7 @@
             </div>
             <small>Stellar Testnet · Synthetic invoices · No wallet needed</small>
           </div>
-          <div class="examine">
-            <div data-perch="vault"></div>
-            <div id="invoiceSlip" aria-busy="true"><span>Reading invoice…</span></div>
-          </div>
+          <div data-perch="vault" aria-hidden="true"></div>
         </section>
         <section class="queue bound">
           <div class="sectionHeading">

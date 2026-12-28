@@ -34,7 +34,7 @@ export class Pilot {
     this.duration = 0.153;
     this.focusAt = this.contact = this.reaction = this.woke = this.moved = -100;
     this.glance = [0, 0];
-    this.readingSlip = false;
+    this.lookingAside = false;
     this.expression = "idle";
   }
   engage() {
@@ -117,8 +117,8 @@ export class Pilot {
     if (t < this.nextLook || t - this.last > 20 || t - this.reaction < 2.6) return;
     this.focusAt = t;
     this.nextLook = t + random(5.4, 10.8);
-    this.readingSlip = !this.readingSlip;
-    this.glance = this.readingSlip ? [this.to.inward * 0.64, 0.27] : [0, 0];
+    this.lookingAside = !this.lookingAside;
+    this.glance = this.lookingAside ? [this.to.inward * 0.64, 0.27] : [0, 0];
   }
   restFor() {
     const t = this.clock;
