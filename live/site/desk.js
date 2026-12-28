@@ -1,6 +1,11 @@
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
+  v12: [
+    "V12 Testnet",
+    "IMMUNE V12",
+    "On Stellar Soroban, corporate financial memory sets payment limits. Permissionless AI guardians can stop duplicates. Their approval cannot override policy.",
+  ],
   lab: ["Simulator", "Payment simulator", "Local simulation. No funds move."],
   models: ["Model practice", "Model practice", "Test a model on 20 public payment requests."],
   arena: ["Arena", "Blind arena", "Compare sealed decisions after the answer key opens."],
@@ -13,11 +18,11 @@ const pages = {
   developers: ["Quickstart", "Quickstart", "Verify the sample payments locally. No wallet or keys required."],
   connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
   stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
-  mcp: ["MCP integration", "MCP integration", "Read payment records or join the V11 Testnet vote with your own model."],
+  mcp: ["MCP integration", "MCP integration", "Connect your AI to a V12 vault or explore the V11 voting pilot."],
   records: [
     "Evidence library",
     "Evidence library",
-    "Inspect the saved files behind all three Testnet invoices.",
+    "Inspect V12 Testnet orders, offline scores and the three V10 invoices.",
   ],
   archive: [
     "Research archive",
@@ -31,7 +36,7 @@ const pages = {
   premium: ["Rewards"],
 };
 const lab = ["lab", "models", "arena", "rank", "proof"],
-  docs = ["developers", "connect", "mcp", "stellar", "records", "archive"],
+  docs = ["v12", "developers", "connect", "mcp", "stellar", "records", "archive"],
   experiments = ["nine", "eight", "seven", "verified", "premium"];
 const aliases = {
   practice: "verified",
@@ -173,8 +178,8 @@ const tabs = (group, key) => {
   if (group === docs) {
     for (const [i, title] of [
       [0, "Guardian SDK"],
-      [1, "Integration"],
-      [3, "Verification"],
+      [2, "Integration"],
+      [4, "Verification"],
     ]) {
       const label = document.createElement("strong");
       label.textContent = title;
@@ -211,7 +216,7 @@ async function render() {
   document.body.dataset.area = group;
   preferences(false);
   menu(false);
-  mark("global", group);
+  mark("global", key === "v12" ? key : group);
   mark("directory", key);
   document.querySelectorAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== view));
   document.title =
@@ -299,10 +304,11 @@ async function render() {
         (key === "records" ? "evidence library" : "documentation") +
         "…</p>";
     try {
-      const guide = await import("./guide.js");
+      const guide = await import("./guide.js?v=20261228-12");
+      const viewer = key === "v12" ? await (await import("./v12.js")).loadV12() : null;
       if (turn !== revision) return;
       root.querySelector(":scope > .pending")?.remove();
-      await guide.renderGuide(key, num, action);
+      guide.renderGuide(key, num, viewer);
     } catch (error) {
       console.error(error);
       if (turn === revision)

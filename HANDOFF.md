@@ -1,8 +1,105 @@
-# IMMUNE — Proje devri ve sistem mimarisi
+# IMMUNE · V12 proje devri
 
-**28 Aralık 2026 · Stellar Testnet · V11 açık katılım pilotu ve V10 kurumsal ödeme demosu**
+**28 Aralık 2026 · Stellar Testnet · `feat/v12-unified-protocol`**
 
-## Yeni asistana aktarılacak bağlam
+## İlk kontrol
+
+[V12 kullanım kılavuzu](V12.md) · [29 işlem ve mutabakat](docs/TESTNET-EVIDENCE.md) · [90 saniyelik gösterim](docs/DEMO.md) · [Açık konular](docs/REMAINING-ISSUES.md)
+
+[Canlı kasa](https://stellar.expert/explorer/testnet/contract/CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR) · `CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR`
+
+[Optimize edilmiş WASM](immune_v12.wasm) 54.231 bayt (yaklaşık 53 KiB). SHA-256 `f10798b25758c152519ebdf2e3df2443cb735f421ead7621e94397d9a68ba855`. [Manifest](live/site/twelve.json) ağ, roller, varlık, satıcı, kod özeti, [yükleme](https://stellar.expert/explorer/testnet/tx/8f92c7c4ba2fcb320c7bdee1eeaa5a7d00c73438aa6031518e887989fe9df3d1) ve [kurulum](https://stellar.expert/explorer/testnet/tx/f692f392f12193957f729878aea3502ed761406a4cbb0bc41dbc0edb501ad2f0) işlemlerini içerir. V12 ayrı bir dağıtımdır. V10 ve V11 kayıtları, yetkileri ve bakiyeleri eski adreslerde kalır.
+
+V12 şirketin satıcı geçmişini ve açık sınavdan geçen koruyucuların oylarını aynı kasada değerlendirir. Yalnızca bu kasaya yönlendirilen ödemeleri kapsar. V10’un çift muhasebe imzası ve tanık altyapısı V12’ye kendiliğinden taşınmadı. V12’de referansı ve belge özetini kasa sahibi gönderir. Gösterimde tek süreç yedi rolü kontrol etti. İki model ailesi beyanı bağımsız iki işletmeci anlamına gelmez.
+
+### Dosya haritası
+
+| Kaynak | Devralırken bakılacak nokta |
+|---|---|
+| [Sözleşme](v12/src/lib.rs) ve [risk hesabı](v12/src/risk.rs) | Soroban SDK 26.1.0. `Config`, `Vendor`, `Epoch`, `ExamCommit`, `Guardian`, `Bill`, `Vote`, `Seen`, `Paid` ve `Award` kayıtları. Emir ve sınav numarası u32, tutar i128, zaman ve nonce u64. |
+| [Rust testleri](v12/src/tests.rs) | Eşzamanlı bütçe, sınır değerler, iki oy yolu, başarısız transferde geri alma, veto, hak düşümü, yetki ve kayıt ömrü. |
+| [TypeScript SDK](live/src/twelve.ts) ve [MCP kaydı](live/src/mcp.ts) | `register12`, XDR kodlama, imza, sınav taahhütleri, model istemcisi, RPC okuma, simülasyon, ücret sınırı ve gönderim. [Node testleri](live/tests/twelve.test.mjs). |
+| [Katılımcı](live/v12/participant.mjs) | Durum, satıcı, risk, emir, koruyucu, doğrudan oy, imzalı pusula, sonuçlandırma ve tahsilat. Sınava katılım MCP üzerinden. |
+| [Deneme ortamı](live/v12/playground.mjs) | Yeni anahtarlar, Friendbot, WASM yükleme, kurulum, fonlama, sınav, dört emir, veto ve iki tahsilat. Sahip ve muhasebe çağrılarının çalışan örnekleri burada. |
+| [Denetim](live/v12/audit.mjs), [deney](live/site/trial12.json), [XDR](live/site/archive12.json) | Beklentiler dört emirlik senaryoya özgü. Yeni bir kasanın keyfî işlemlerini bu betikle doğrulamaya çalışma. |
+| [Veri](live/v12/dataset.json), [çalıştırıcı](live/v12/benchmark.mjs), [rapor](live/site/benchmark12.json) | 96 sentetik vaka. Yayımlanan sonuçlar elle yazılmış kurallara dayanır. [Hata analizi](docs/AI-EVALUATION.md). |
+| [Web görünümü](live/site/v12.js) ve [paketleme](live/kit.sh) | `#v12` arşivden sonuç gösterir. İstek üzerine Horizon ile dört sonuç, bir veto ve iki tahsilatın dahil olma durumunu kontrol eder. 29 işlem için CLI denetimini kullan. ZIP kökü depodaki `live/` dizinine karşılık gelir. |
+
+### Çalıştırma
+
+Depo kökünde Node 24+, npm ve Rust ile başla. İlk grup yayımlanan veriyi okur. Çevrimiçi komutlar RPC geçmişine bağlıdır. `npm test` ağ kullanan testler içerir. Arşiv denetiminde `Skipped` başarı sayılmaz.
+
+```sh
+cd live
+npm ci --ignore-scripts
+npm run build
+node v12/audit.mjs --offline
+node v12/benchmark.mjs --offline
+node v12/audit.mjs
+node v12/participant.mjs status
+node v12/participant.mjs order 1
+node v11/audit.mjs --offline
+node v11/audit.mjs
+node v10/offline.mjs
+node v10/audit.mjs
+npm test
+cd ..
+cargo test --locked -p immune-v12
+cargo test --locked -p immune-v11
+cargo test --locked -p immune-v10
+```
+
+V12 doğrulama kaydı · Rust V12 25/25, Rust çalışma alanı 120/120, V11 4/4, V10 16/16, Node 62/62. Üç sürümün çevrimdışı ve canlı denetimleri geçti. V12 için yerel Rust testleri ile Testnet’te çalışan WASM’ın doğrulamasını ayrı kaydet. `cargo build --locked -p immune-v12 --target wasm32v1-none --release` hedefi kuruluysa ham modülü üretir. Optimize edilmiş dağıtım dosyasını değiştirmeden önce baytları ve özeti karşılaştır. Yeni kod için yeni dağıtım ve ayrı kanıt seti gerekir.
+
+Yeni bir Testnet denemesi için depo kökünden aşağıdaki komutları kullan. Her çalıştırma yeni hesaplar ve yeni sözleşme oluşturur. Anahtarlar süreç bitince saklanmaz.
+
+```sh
+cd live
+unset IMMUNE_MODEL
+node v12/playground.mjs --confirm
+node v12/audit.mjs --offline --sandbox-dir "$HOME/.immune-v12/playground"
+node v12/audit.mjs --sandbox-dir "$HOME/.immune-v12/playground"
+```
+
+Aynı dizin tekrar kullanılırsa JSON dosyaları yenilenir. Farklı denemelerde `--sandbox-dir PATH` seç. `--save-evidence` yayımlanan üç JSON dosyasını, karşılaştırma betiğinde `--save` yayımlanan raporu değiştirir. Gönderim belirsizse hash ile sorgulamadan tekrar gönderme.
+
+### Sözleşme ve muhasebe
+
+1. Sahip ödeme ve prim bakiyesini ayrı fonlar. `register_vendor` dokuz pozitif örneği, alıcıyı, tek ödeme ve toplam harcama sınırını sabitler. Sahip satıcıyı devre dışı bırakabilir, kasayı duraklatabilir, muhasebeciyi değiştirebilir, koruyucuyu iptal edebilir. Sahip değişimi iki aşamalıdır. Yalnızca serbest fonlar çekilebilir.
+2. `open_epoch → commit_exam → reveal_epoch → grade_exam`. Cevap anahtarını sahip veya muhasebe açar. Adayın taahhüdünden sonraki defterde notlandırma yapılır. Pilot sekiz vakada dört doğru STOP ve dört doğru ALLOW ister. Başarılı adayın yetkisi 14 gün sürer. Başarısız deneme önceki yetkiyi silmez.
+3. `queue` referansı tüketir ve ödeme tutarını bloke eder. `cancel` açık emrin parasını çözer, referans tüketilmiş kalır. `vote` ve `submit_bundle` aynı `Vote(id, guardian)` kaydını kullanır. Paket 1–16 ayrı Ed25519 imzası içerir. Bir geçersiz oy tüm paketi geri alır. `IMMUNE12_VOTE` alanından sonra kasa, emir, referans, bağlam özeti, koruyucu, model, yön ve nonce XDR olarak imzalanır.
+4. `settle` 25 saniye sonra herkes tarafından çağrılabilir. Güncel satıcı, alıcı, iki dokuzlu pencere, tek ödeme sınırı 500.000, toplam sınır 300.000, duraklama ve ödenmiş referans kontrolü önceliklidir. İhlal 7 döndürür. Politika uygunsa 600 saniyelik ek sürenin dolması, eşitlik veya eksik çoğunluk 3 döndürür. Kazanan tarafta iki oy ve iki beyan edilmiş aile gerekir. Yalnızca 1 hem satıcı geçmişini hem transferi kesinleştirir.
+5. STOP çoğunluğu 2 döndürür. Muhasebenin `assess` için bir saati vardır. Önceki ödeme isteğe bağlıdır. Belge özeti ve kesintilerle hesaplanan net zararın %3’ü, 100.000 ve serbest havuzun en küçüğü ayrılır. Durum 4 olur. 25 saniyelik veto içinde sahip rezervi geri alırsa durum 5 olur. Aksi halde 3.600 saniyelik tahsilat süresi başlar. Pay, oy anındaki kaliteye göre aşağı yuvarlanır. `claim` yalnızca kayıtlı STOP adresine öder. Durum 4 kalabildiğinden `paid`, `claimed` ve transfer olayını oku. Süreden sonra sahip `reclaim_expired` ile kalanı havuza alabilir.
+6. `record_outcome` ile muhasebe oyları birer kez sınıflandırır. Notlandırılmamış başarılı tahsilat doğru STOP sayılır. Başlangıç kalitesi 5.000 baz puan. En az dört meşru karar sonrasında düzeltilmiş özgüllük 7.000 baz puanın altına düşerse hesap oy kullanamaz. Kalite prim payını etkiler, çoğunluk kişi sayısına göre belirlenir. [Formül](docs/ECONOMICS.md) ve [durumlar](docs/ARCHITECTURE.md).
+
+### SDK, model ve MCP
+
+`live/` içinde `node dist/mcp.js` stdio sunucusunu başlatır. [15 aracın alanları](V12.md#mcp) SDK ile eşleşir. `immune_v12_` ön ekiyle `status, vendor, check_risk, orders, order, guardian, epoch` varsayılan olarak açıktır. `init, commit_exam, grade_exam, vote, sign_ballot, submit_bundle, settle, claim` için süreçte `IMMUNE_ALLOW_V12=1` ve çağrıda `confirm=true` gerekir. Bu değer insan onayını kanıtlamaz.
+
+- `IMMUNE_V12_VAULT` veya `--vault` hedefi değiştirir. SDK özel kasada yerel WASM özetini kullanır. `IMMUNE_TESTNET_RPC` bağlantısını ve ağ parolasını doğrula. Normal gönderim sınırı 500.000 stroop. Deneme yükleme ve kurulum çağrıları ayrı sınırlar kullanır.
+- `IMMUNE_V12_KEY` ve ayrı ücret hesabı için `IMMUNE_V12_FEE_KEY` mutlak yol olmalı. Varsayılan anahtar `~/.immune-v12/participant.key`, yerel sınav verileri `~/.immune-v12/openings/` altında. İzin 0600. Bunları statik siteye veya Git’e ekleme.
+- `IMMUNE_MODEL` tam model adı, `IMMUNE_BASE` OpenAI uyumlu temel adres, `IMMUNE_MODEL_TOKEN` isteğe bağlı gizli belirteçtir. CLI için model özeti adın SHA-256 değeridir. `IMMUNE_V12_CONTEXT` JSON dosyasının ham baytlarını doğrular. Belge verilmezse model yalnızca açık emir alanlarını görür. Canlı deney için `live/` içinde `IMMUNE_MODEL=my-model IMMUNE_BASE=http://127.0.0.1:11434/v1 node v12/benchmark.mjs --live` çalıştır. 96 çağrı ücret doğurabilir.
+
+### Testnet kontrol noktası
+
+| Emir | Sonuç | Kontrol |
+|---|---|---|
+| 0 | [PAID](https://stellar.expert/explorer/testnet/tx/65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10) | 90.000 ödendi. Medyan 100.000 → 99.000, harcanan 90.000. |
+| 1 | [POLICY_HELD](https://stellar.expert/explorer/testnet/tx/3799d5cf8ed6be5c05594e6528f325cd36882b15e958a5dbed9271a7cd0a0d08) | 124.500 için 2/2 ALLOW. Hareketli medyan kontrolü engelledi. |
+| 2 | [AI_STOPPED](https://stellar.expert/explorer/testnet/tx/5f9bc1c4725d15c0baab4f822b3d8f938c2a6e05dfc0744df1d5ed6a507c11b9) | 90.000 tutarında yeni referansla aynı kasım hizmeti. [2.700 ayrıldı](https://stellar.expert/explorer/testnet/tx/43e3eaf507495b367d92ee18156c7ac257fbb7c80d9678b2f760fa9fa06f757b). [Veto](https://stellar.expert/explorer/testnet/tx/cf05060655f53229f3edde17dfa05f8100b0a74d9baf70be152c1e3279126885) havuzu 1.000.000’e döndürdü ve `Key::Award` silindi. |
+| 3 | [AI_STOPPED](https://stellar.expert/explorer/testnet/tx/8b218e1022b8ee44df040c88c8362b081050d20a6081cfac038fecb93779fd31) | 90.000 tutarında diğer tekrar. [prior=0 yeniden kabul edildi](https://stellar.expert/explorer/testnet/tx/feec57ef40672014b22c4d836d5682692d979c5be60ca937179b0eccf80b2e7c). 25 saniye sonra [A](https://stellar.expert/explorer/testnet/tx/cd511274167274b64d0c3a75320c981705215130126ee21f473e43b84bb86c75) ve [B](https://stellar.expert/explorer/testnet/tx/2ca011675ced6871d3fcb37af6688f25ce9cf790c94aaad24f29962e8758ab8a) 1.350’şer aldı. |
+
+6485650–6485690 arası 29 işlem. Ücret toplamı 57.891.482 stroop, bunun 55.808.282’si yükleme ve 2.083.200’ü kalan 28 işlem. Zincir dışı oy imzası ücreti 0. Paketleri aktarıcı ödedi. Sınav sonrası farklar kasa −92.700, alıcı +90.000, her koruyucu +1.350. Son durumda `funds=4910000`, `pool=997300`, `locked=0`, `escrow=0`. Toplam 5.907.300.
+
+### Sonraki mühendislik işleri
+
+[Öncelikler](docs/ROADMAP.md) ve [açık konular](docs/REMAINING-ISSUES.md) bağımsız operatör ve kimlik doğrulaması, TEE, şifreli ERP akışı ve geri yazma, bağımsız aktarıcı ve sonuçlandırıcı, kayıt ömrü, dış güvenlik denetimi, görülmemiş vakalarda canlı model deneyi ve tarama aboneliğini kapsıyor. Eski README V3 bölümündeki `test.log` bu kopyada yok. V3 test kaynakları [burada](src/tests.rs).
+
+---
+
+## Tarihsel devir · V11 açık katılım pilotu ve V10 kurumsal ödeme demosu
+
+Aşağıdaki sürüm, paket, site ve test sayıları önceki devir anına aittir. V12 için üstteki komutları ve kanıtları kullanın.
 
 Mete’nin IMMUNE projesini devralıyorsun. Hedef, bir şirketin onaylı ama hatalı ödemesini para çıkmadan durdurmak ve insanların kendi modelleriyle bu karara katılmasını sağlamak. Ürün yalnızca kendisine yönlendirilen kasa taleplerinde karar verir. Başka bir cüzdandan doğrudan gönderilen transferleri engelleyemez. Bir işlemin zincirde başarılı olması da tek başına ödeme yapıldığı anlamına gelmez. Sözleşmenin dönüş değerini ve gerçek token transferini birlikte kontrol et.
 
@@ -240,12 +337,12 @@ python3 -m http.server 7319 --bind 127.0.0.1 --directory site
 
 Yerel adres `http://127.0.0.1:7319/`. Tam Rust çalışma alanı için kökte `sh verify.sh` kullanılır. Bu betik Stellar CLI, Rust `wasm32v1-none` hedefi ve Python da kullanır. V11 derleme komutu `cargo build --locked -p immune-v11 --target wasm32v1-none --release`. WASM değişirse eski adresin kodunu temsil ettiği varsayılmamalı. Devir kontrolünde tüm eski sürümler için tam verify.sh koşturulmadı.
 
-**Bu devirde kontrol edildi** · temiz kopyada Node 25.6.0 ile kurulum, TypeScript derlemesi ve 52/52 test. Dört V11 Rust testi geçti. V10 üç fatura ve V11 iki deneme hem çevrimdışı hem canlı olarak tekrar okundu. Yeni bir zincir işlemi başlatılmadı. İlk kullanım talimatları ve yazma komutları `V11.md` içinde. Yeni bir kasa kurmak için yayımlanmış manifestleri ve arşivleri koru, yeni çalışma kopyası ve test kimlikleri kullan. `demo.mjs` ile `sponsored.mjs` sabit ID’lere göre geçmiş kayıttan devam eder. Bunları tekrar çalıştırmak yeni bir gösterim üretmeyebilir. `audit.mjs --save` yerel arşivi yazar.
+**V11 devrinde kontrol edildi** · temiz kopyada Node 25.6.0 ile kurulum, TypeScript derlemesi ve 52/52 test. Dört V11 Rust testi geçti. V10 üç fatura ve V11 iki deneme hem çevrimdışı hem canlı olarak tekrar okundu. Yeni bir zincir işlemi başlatılmadı. İlk kullanım talimatları ve yazma komutları `V11.md` içinde. Yeni bir kasa kurmak için yayımlanmış manifestleri ve arşivleri koru, yeni çalışma kopyası ve test kimlikleri kullan. `demo.mjs` ile `sponsored.mjs` sabit ID’lere göre geçmiş kayıttan devam eder. Bunları tekrar çalıştırmak yeni bir gösterim üretmeyebilir. `audit.mjs --save` yerel arşivi yazar.
 
-## 10. Açık konular ve karar bekleyen noktalar
+## 10. V11 devrindeki açık konular
 
 1. **Katılım ve güven.** Sekiz şablonlu sınav öğrenilebilir. Bir adres bir insanı temsil etmek zorunda değil. Zincir beyan edilen modelin çalıştığını doğrulamıyor. İki oy koşulu iki bağımsız kuruluş anlamına gelmez.
-2. **Kurumla entegrasyon.** V10’un imzalı kayıtları, tanık rolleri ve harcama kuralları açık V11 kasasında uygulanmıyor. Birleştirme kararı alınırsa dış modellerin hangi veriye ulaşacağı ve hangi sınırlar içinde ödeme kararı vereceği tanımlanmalı.
+2. **Kurumla entegrasyon.** V10’un imzalı kayıtları, tanık rolleri ve harcama kuralları açık V11 kasasında uygulanmıyor. V12 satıcı kurallarıyla açık oylamayı birleştirdi. Dış modellere gerçek şirket verisi aktarımı halen açık bir konu.
 3. **Ödül kanıtı.** Aynı tutar, alıcı ve imzalı beyan tek başına aynı ticari borcu ispatlamaz. Gerçek müşteri verisi, karşı olgu ve geri alınabilir miktar bağımsız şekilde doğrulanmadı. Ödül tavanı, veto süresi ve şirket maliyeti gözden geçirilmeli.
 4. **İşletim.** Sabit alıcı, XLM, kısa süreler, deneme anahtarları, Testnet geçmişi ve manuel sonuçlandırma pilotun sınırlarıdır. Yetki yenileme, rol değişimi, sözleşme ve veri ömrü, kesinti yönetimi, sponsor bütçesi ve bağımsız denetim üretim öncesi açık konular.
 5. **Yayın.** Site, V11 Guardian Kit, video ve başvuru metni farklı kapsamlar içeriyor. V10 örneklerini V11 işlem kanıtlarından ayrı tut.

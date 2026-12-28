@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import * as s from "./sdk.js";
-const m = new McpServer({ name: "immune-guardian", version: "0.11.0" });
+const m = new McpServer({ name: "immune-guardian", version: "0.12.0" });
 const out = async (p: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(await p) }],
 });
@@ -359,4 +359,6 @@ m.registerTool(
 );
 import { register11 } from "./eleven.js";
 register11(m);
+import { register12 } from "./twelve.js";
+register12(m);
 await m.connect(new StdioServerTransport());

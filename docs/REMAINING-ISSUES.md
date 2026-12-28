@@ -1,0 +1,25 @@
+# V12 remaining issues
+
+**Current boundary** · Synthetic Stellar Testnet pilot. The vault governs only payments routed through it. No claim of production readiness, independent fraud detection or guaranteed loss recovery follows from the [receipts](TESTNET-EVIDENCE.md).
+
+| Open issue | Current behavior and consequence | Evidence needed to close |
+|---|---|---|
+| Independent guardians and identity | One process generated the seven demo keys. Declared families can share a controller, credentials or an upstream model. A new address can start with fresh statistics. | Independently verified operators, ownership and dependency checks, enrollment and revocation policy, and an observed multi-organization trial. |
+| Model execution and exam integrity | A model digest identifies a declaration. The publisher controls cases, thresholds and reveal timing. Public templates can be memorized. | Fresh private exams and independently verified execution evidence such as TEE attestation binding the approved runtime and model to requests and responses. Evaluate correlated failures separately. |
+| Live generalization | The [offline hybrid](AI-EVALUATION.md) missed three intended holds and delayed one legitimate payment. The V11 Qwen probe missed both paid examples. | Locked prompts, independent labels, unseen vendor and language splits, live model reports against strong accounting rules, field prevalence and measured delay costs. |
+| Accounting truth and ERP write-back | The owner supplies the vendor history and context. V10 has a Beancount example and a read-only Odoo adapter tested with mocks. V12 has no demonstrated customer ERP write-back. A fresh reference can represent an old debt. | Reconciled reads and idempotent writes in an authorized tenant, tests for duplicates, credits and partial payments, plus an exception queue for manual review. |
+| Privacy and model access | A context digest binds bytes. Predictable inputs can be guessed. Public metadata remains visible. A configured endpoint receives the supplied context. | Per-reviewer encryption, access and retention controls, data minimization, key rotation, provider review and tests for unauthorized disclosure. |
+| Loss assessment and quality | A prior payment is optional. The bookkeeper judges evidence, deductions and vote outcomes. A successful ungraded claim can count as a true positive. Selective grading can bias eligibility. Owners can veto. | Independent loss review, auditable sampling of both sides, appeals, anti-collusion monitoring and published grading coverage. |
+| Prior awards and expiry | Veto releases the prior award. After expiry, `reclaim_expired` records unclaimed funds in `reclaimed` and releases the prior only when `paid == 0`. The recorded trial exercised veto and claims. | Capture Testnet receipts for expiry with zero and partial payouts. Reconcile transfers against `paid` and returned funds against `reclaimed`. |
+| Relayers, keepers and availability | One invalid ballot aborts a bundle. A relay can omit signatures. Settlement, claims and expiry require callers. The pilot's 25-second windows leave little time for retries. | Independently funded relayers and keepers, inclusion monitoring, a rehearsed direct fallback, latency-based deadlines and outage drills. |
+| State lifetime and history | Access extends TTL, but dormant entries can archive. RPC history expires and Testnet can reset. An offline archive alone cannot prove inclusion. | Fund and test renewal and restoration, archive independently authenticated records and verify continuity across outages. |
+| Custody and contract security | Role checks and passing tests cover selected paths. No independent release audit is established. An incorrect asset, compromised owner or unsafe key handling can invalidate operational assumptions. | External smart-contract security audit, remediation and retest, artifact verification, key rotation and recovery drills, exposure limits and incident response. |
+| Screening subscription billing | Off-chain signatures cost guardians zero network fees. Relays, exams, operations and inference still cost money. The example subscription and rotating seats are proposals. | Meter completed screens, validate selection and sponsor limits, handle refunds, reconcile invoices and measure buyer and operator economics on real volume. |
+
+## During a Testnet review
+
+- A missing V12 manifest fails the audit. Require the explicit transaction count and verification mode. If live RPC fails, keep the error and the offline result separately.
+- A playground interruption can leave a partially populated Testnet vault. Disposable keys are held in memory. Retain the printed hashes, then use a fresh directory and new run. A participant key is separate and persistent.
+- The published four orders and exam are closed. Use the [playground](../V12.md) for new activity. An external participant needs an owner who will open a fresh exam and queue an order.
+
+See [trust assumptions](TRUST-MODEL.md), [implementation](../v12/src/lib.rs) and [proposed release stages](ROADMAP.md).

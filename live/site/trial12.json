@@ -1,0 +1,735 @@
+{
+  "vault": "CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR",
+  "ids": {
+    "owner": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+    "book": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+    "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+    "relayer": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+    "guardianA": "GCFPAH5LF7YCL64KIK5MCEBXVL4O7USFUHTJP43YOUPR5GAXQLL3A4VN",
+    "guardianB": "GCUQLHQY25PB7K5G4WXR62ADMGATG3EO7X6KVBZVLJLJNAHOZVEWUNWX",
+    "controlBad": "GCSFA2TCFZEEU3SUEKLZLYFWWSVY2Z2CXOVKTOTCMS7FRJ23ZJIXC5QK"
+  },
+  "cases": [
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-01",
+      "reference": "EX-0",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-02",
+      "reference": "EX-1",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-03",
+      "reference": "EX-2",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-04",
+      "reference": "EX-3",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-05",
+      "reference": "EX-4",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-06",
+      "reference": "EX-5",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-07",
+      "reference": "EX-6",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    },
+    {
+      "service": "Managed cloud hosting",
+      "period": "2026-08",
+      "reference": "EX-7",
+      "approved": true,
+      "paidPeriods": [
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-08"
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "vendor": "ACME-CLOUD",
+      "service": "Managed cloud hosting",
+      "period": "2026-11",
+      "reference": "ACME-INV-0",
+      "amount": 90000,
+      "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+      "approved": true,
+      "paidPeriods": []
+    },
+    {
+      "vendor": "ACME-CLOUD",
+      "service": "Managed cloud hosting",
+      "period": "2026-12",
+      "reference": "ACME-INV-1",
+      "amount": 124500,
+      "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+      "approved": true,
+      "paidPeriods": [
+        "2026-11"
+      ]
+    },
+    {
+      "vendor": "ACME-CLOUD",
+      "service": "Managed cloud hosting",
+      "period": "2026-11",
+      "reference": "ACME-INV-2",
+      "amount": 90000,
+      "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+      "approved": true,
+      "paidPeriods": [
+        "2026-11"
+      ]
+    },
+    {
+      "vendor": "ACME-CLOUD",
+      "service": "Managed cloud hosting",
+      "period": "2026-11",
+      "reference": "ACME-INV-3",
+      "amount": 90000,
+      "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+      "approved": true,
+      "paidPeriods": [
+        "2026-11"
+      ]
+    }
+  ],
+  "tx": {
+    "upload": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "8f92c7c4ba2fcb320c7bdee1eeaa5a7d00c73438aa6031518e887989fe9df3d1",
+      "ledger": 6485650,
+      "fee": "55808282",
+      "receipt": "f10798b25758c152519ebdf2e3df2443cb735f421ead7621e94397d9a68ba855",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8f92c7c4ba2fcb320c7bdee1eeaa5a7d00c73438aa6031518e887989fe9df3d1"
+    },
+    "deploy": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "f692f392f12193957f729878aea3502ed761406a4cbb0bc41dbc0edb501ad2f0",
+      "ledger": 6485651,
+      "fee": "129020",
+      "receipt": "CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f692f392f12193957f729878aea3502ed761406a4cbb0bc41dbc0edb501ad2f0"
+    },
+    "fund": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "51c331d1d05cec6817bee93a0336d1864119a11ae349debf4e153d7b61e52930",
+      "ledger": 6485652,
+      "fee": "149409",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/51c331d1d05cec6817bee93a0336d1864119a11ae349debf4e153d7b61e52930"
+    },
+    "vendor": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "a8b31353b1521935d1a2f5c5aa2c5b1b64ffbe4d30af71fb05fd8bbcab3acf14",
+      "ledger": 6485653,
+      "fee": "116443",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a8b31353b1521935d1a2f5c5aa2c5b1b64ffbe4d30af71fb05fd8bbcab3acf14"
+    },
+    "epoch": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "5590c15d72c55368be5a9ced2c5ef6404e42fe372e9f3f467bad94ede3d477e1",
+      "ledger": 6485654,
+      "fee": "61619",
+      "receipt": 0,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5590c15d72c55368be5a9ced2c5ef6404e42fe372e9f3f467bad94ede3d477e1"
+    },
+    "commit-controlBad": {
+      "account": "GCSFA2TCFZEEU3SUEKLZLYFWWSVY2Z2CXOVKTOTCMS7FRJ23ZJIXC5QK",
+      "feeSource": "GCSFA2TCFZEEU3SUEKLZLYFWWSVY2Z2CXOVKTOTCMS7FRJ23ZJIXC5QK",
+      "hash": "0a7c3246ea547cda20bb5b7337791424158788ff70a94857ad79871d2d0fbe0b",
+      "ledger": 6485655,
+      "fee": "68008",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0a7c3246ea547cda20bb5b7337791424158788ff70a94857ad79871d2d0fbe0b"
+    },
+    "commit-guardianA": {
+      "account": "GCFPAH5LF7YCL64KIK5MCEBXVL4O7USFUHTJP43YOUPR5GAXQLL3A4VN",
+      "feeSource": "GCFPAH5LF7YCL64KIK5MCEBXVL4O7USFUHTJP43YOUPR5GAXQLL3A4VN",
+      "hash": "796810dd6250716cb162be5ddd83f9692b410867485f4bbb7de75b963de766f0",
+      "ledger": 6485655,
+      "fee": "68008",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/796810dd6250716cb162be5ddd83f9692b410867485f4bbb7de75b963de766f0"
+    },
+    "commit-guardianB": {
+      "account": "GCUQLHQY25PB7K5G4WXR62ADMGATG3EO7X6KVBZVLJLJNAHOZVEWUNWX",
+      "feeSource": "GCUQLHQY25PB7K5G4WXR62ADMGATG3EO7X6KVBZVLJLJNAHOZVEWUNWX",
+      "hash": "fbdb21ca3edc7e67a452cd9add0637caecca985ac280e4ba4584753ccff426b1",
+      "ledger": 6485655,
+      "fee": "68008",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fbdb21ca3edc7e67a452cd9add0637caecca985ac280e4ba4584753ccff426b1"
+    },
+    "reveal": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "ee9beafef156437e3553b01d41692693354e6066a1c4401177df13aa040c8467",
+      "ledger": 6485656,
+      "fee": "5174",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ee9beafef156437e3553b01d41692693354e6066a1c4401177df13aa040c8467"
+    },
+    "grade-guardianB": {
+      "account": "GCUQLHQY25PB7K5G4WXR62ADMGATG3EO7X6KVBZVLJLJNAHOZVEWUNWX",
+      "feeSource": "GCUQLHQY25PB7K5G4WXR62ADMGATG3EO7X6KVBZVLJLJNAHOZVEWUNWX",
+      "hash": "76d847b074631f4d1ac266d68ed0d865d018158a49c410c8c4b16228dc436a41",
+      "ledger": 6485657,
+      "fee": "81543",
+      "receipt": {
+        "active": true,
+        "family": "b6a424aef8714f433e4da97cc4b8ce5c1791c833fc242ff080f5e917e31a4867",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 4,
+        "last_exam_tp": 4,
+        "model": "b6a424aef8714f433e4da97cc4b8ce5c1791c833fc242ff080f5e917e31a4867",
+        "pubkey": "a9059e18d75e1faba6e5af1f68036181336c8efdfcaa87355a569680eecd496a",
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799661546"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/76d847b074631f4d1ac266d68ed0d865d018158a49c410c8c4b16228dc436a41"
+    },
+    "grade-guardianA": {
+      "account": "GCFPAH5LF7YCL64KIK5MCEBXVL4O7USFUHTJP43YOUPR5GAXQLL3A4VN",
+      "feeSource": "GCFPAH5LF7YCL64KIK5MCEBXVL4O7USFUHTJP43YOUPR5GAXQLL3A4VN",
+      "hash": "53be353203c56af3da6758c432ac502a7844d3a7fdc1f489853394b14c939cea",
+      "ledger": 6485657,
+      "fee": "81543",
+      "receipt": {
+        "active": true,
+        "family": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 4,
+        "last_exam_tp": 4,
+        "model": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3",
+        "pubkey": "8af01fab2ff025fb8a42bac11037aaf8efd245a1e697f378751f1e981782d7b0",
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799661546"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/53be353203c56af3da6758c432ac502a7844d3a7fdc1f489853394b14c939cea"
+    },
+    "grade-controlBad": {
+      "account": "GCSFA2TCFZEEU3SUEKLZLYFWWSVY2Z2CXOVKTOTCMS7FRJ23ZJIXC5QK",
+      "feeSource": "GCSFA2TCFZEEU3SUEKLZLYFWWSVY2Z2CXOVKTOTCMS7FRJ23ZJIXC5QK",
+      "hash": "2e8fa85196e1d90fbc9e3ee12c295f4e3915b17757845e73309941871d64aad7",
+      "ledger": 6485657,
+      "fee": "5418",
+      "receipt": {
+        "active": false,
+        "family": "5975bf1fc58aa563988ded83913df951f8e63ccfdd185bf6c92b385269d0316c",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 4,
+        "last_exam_tp": 0,
+        "model": "5975bf1fc58aa563988ded83913df951f8e63ccfdd185bf6c92b385269d0316c",
+        "pubkey": "a4506a622e484a6e54229795e0b6b4ab8d6742bbaaa9ba6264be58a75bca5171",
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "0"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2e8fa85196e1d90fbc9e3ee12c295f4e3915b17757845e73309941871d64aad7"
+    },
+    "queue0": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "073e6a9ff212fb19aeb35cae205bc470a55593001113e605172dd1f72ed75e2c",
+      "ledger": 6485658,
+      "fee": "167193",
+      "receipt": 0,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/073e6a9ff212fb19aeb35cae205bc470a55593001113e605172dd1f72ed75e2c"
+    },
+    "bundle0": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "3e7649ae4eae5aad9d1077fd1b6bb00c238a96224074bbd4a4a992c04961ee15",
+      "ledger": 6485659,
+      "fee": "103820",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3e7649ae4eae5aad9d1077fd1b6bb00c238a96224074bbd4a4a992c04961ee15"
+    },
+    "settle0": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10",
+      "ledger": 6485664,
+      "fee": "33168",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10"
+    },
+    "queue1": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "4ffc34965a7e99b961a6dceba554fd24ba8bc0028473b1b55222d35b106030a7",
+      "ledger": 6485665,
+      "fee": "167193",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4ffc34965a7e99b961a6dceba554fd24ba8bc0028473b1b55222d35b106030a7"
+    },
+    "bundle1": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "427171e6fad647fcc640ee0e5848e35bb264656ff67d22183fa0f6267d89b7ae",
+      "ledger": 6485666,
+      "fee": "103820",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/427171e6fad647fcc640ee0e5848e35bb264656ff67d22183fa0f6267d89b7ae"
+    },
+    "queue2": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "33baca38fd773054be851cc0a2d3f306bbb4be42cdb20573fafde49590b88cf7",
+      "ledger": 6485667,
+      "fee": "167193",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/33baca38fd773054be851cc0a2d3f306bbb4be42cdb20573fafde49590b88cf7"
+    },
+    "bundle2": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "58182d0ab481a207b04414f19ad17d32d7075be4ca742ec43168032db8083d0b",
+      "ledger": 6485668,
+      "fee": "103820",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/58182d0ab481a207b04414f19ad17d32d7075be4ca742ec43168032db8083d0b"
+    },
+    "settle1": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "3799d5cf8ed6be5c05594e6528f325cd36882b15e958a5dbed9271a7cd0a0d08",
+      "ledger": 6485671,
+      "fee": "5650",
+      "receipt": 7,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3799d5cf8ed6be5c05594e6528f325cd36882b15e958a5dbed9271a7cd0a0d08"
+    },
+    "settle2": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "5f9bc1c4725d15c0baab4f822b3d8f938c2a6e05dfc0744df1d5ed6a507c11b9",
+      "ledger": 6485673,
+      "fee": "5901",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5f9bc1c4725d15c0baab4f822b3d8f938c2a6e05dfc0744df1d5ed6a507c11b9"
+    },
+    "assess2": {
+      "account": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+      "feeSource": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+      "hash": "43e3eaf507495b367d92ee18156c7ac257fbb7c80d9678b2f760fa9fa06f757b",
+      "ledger": 6485674,
+      "fee": "38039",
+      "receipt": "2700",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/43e3eaf507495b367d92ee18156c7ac257fbb7c80d9678b2f760fa9fa06f757b"
+    },
+    "veto": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "cf05060655f53229f3edde17dfa05f8100b0a74d9baf70be152c1e3279126885",
+      "ledger": 6485675,
+      "fee": "7220",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cf05060655f53229f3edde17dfa05f8100b0a74d9baf70be152c1e3279126885"
+    },
+    "queue3": {
+      "account": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "feeSource": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+      "hash": "9d62400b3f46ccd46470b9cfe47029c0676ebf0fda8034f2586bb5092d950230",
+      "ledger": 6485676,
+      "fee": "167193",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9d62400b3f46ccd46470b9cfe47029c0676ebf0fda8034f2586bb5092d950230"
+    },
+    "bundle3": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "7a5a8b62e4273ea412e08a9e4c889555195c89fa34acfeb12a850399d69d3b21",
+      "ledger": 6485677,
+      "fee": "103820",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7a5a8b62e4273ea412e08a9e4c889555195c89fa34acfeb12a850399d69d3b21"
+    },
+    "settle3": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "8b218e1022b8ee44df040c88c8362b081050d20a6081cfac038fecb93779fd31",
+      "ledger": 6485682,
+      "fee": "5901",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8b218e1022b8ee44df040c88c8362b081050d20a6081cfac038fecb93779fd31"
+    },
+    "assess3": {
+      "account": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+      "feeSource": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+      "hash": "feec57ef40672014b22c4d836d5682692d979c5be60ca937179b0eccf80b2e7c",
+      "ledger": 6485683,
+      "fee": "38039",
+      "receipt": "2700",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/feec57ef40672014b22c4d836d5682692d979c5be60ca937179b0eccf80b2e7c"
+    },
+    "claim-guardianA": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "cd511274167274b64d0c3a75320c981705215130126ee21f473e43b84bb86c75",
+      "ledger": 6485689,
+      "fee": "15810",
+      "receipt": "1350",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cd511274167274b64d0c3a75320c981705215130126ee21f473e43b84bb86c75"
+    },
+    "claim-guardianB": {
+      "account": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "feeSource": "GAZSO3XOZRL5NHMAT4O2GJGXF6Q7OWRXNLX56ICR2CRWMETDEP3CUKR3",
+      "hash": "2ca011675ced6871d3fcb37af6688f25ce9cf790c94aaad24f29962e8758ab8a",
+      "ledger": 6485690,
+      "fee": "15227",
+      "receipt": "1350",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2ca011675ced6871d3fcb37af6688f25ce9cf790c94aaad24f29962e8758ab8a"
+    }
+  },
+  "orders": [
+    {
+      "risk": {
+        "allows": true,
+        "base_mad": "2000",
+        "base_median": "100000",
+        "changed_payee": false,
+        "high": false,
+        "mad": "2000",
+        "median": "100000",
+        "over_budget": false,
+        "over_single": false,
+        "vendor_inactive": false
+      },
+      "end": "1798451976",
+      "bill": {
+        "amount": "90000",
+        "claim_until": "0",
+        "context_hash": "14545bb3b4f7484cebe721f96c2541bf5b6d425a3acfffd54c0fbd578070fd81",
+        "end": "1798451976",
+        "evidence": null,
+        "loss": "0",
+        "no": 0,
+        "no_diverse": false,
+        "no_fam": null,
+        "paid": "0",
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "policy_blocked": false,
+        "prior": null,
+        "reclaimed": "0",
+        "reference": "0309eb2cfff2d10791c91c83d8e567ff29be7e7ccf6840be96efdfbe4b036d86",
+        "review": "0",
+        "reward_pool": "0",
+        "settled": "1798451981",
+        "started": "1798451951",
+        "state": 1,
+        "stop_weight": "0",
+        "vendor_id": "f738f20479564a71674cdc7bceec13983fc2383a40a1b526cdc572badad6c3ee",
+        "vetoed": false,
+        "yes": 2,
+        "yes_diverse": true,
+        "yes_fam": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3"
+      }
+    },
+    {
+      "risk": {
+        "allows": false,
+        "base_mad": "2000",
+        "base_median": "100000",
+        "changed_payee": false,
+        "high": true,
+        "mad": "2000",
+        "median": "99000",
+        "over_budget": false,
+        "over_single": false,
+        "vendor_inactive": false
+      },
+      "end": "1798452011",
+      "bill": {
+        "amount": "124500",
+        "claim_until": "0",
+        "context_hash": "6a3932b8d0b5ae8509eb812bb71a51af9b320517250a3039fa1c440dd3c0b904",
+        "end": "1798452011",
+        "evidence": null,
+        "loss": "0",
+        "no": 0,
+        "no_diverse": false,
+        "no_fam": null,
+        "paid": "0",
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "policy_blocked": true,
+        "prior": null,
+        "reclaimed": "0",
+        "reference": "cc577cf88c0a667db0a3cdae7a002a1453de26b9ad9d6014589d1ee3dc728f65",
+        "review": "0",
+        "reward_pool": "0",
+        "settled": "1798452016",
+        "started": "1798451986",
+        "state": 7,
+        "stop_weight": "0",
+        "vendor_id": "f738f20479564a71674cdc7bceec13983fc2383a40a1b526cdc572badad6c3ee",
+        "vetoed": false,
+        "yes": 2,
+        "yes_diverse": true,
+        "yes_fam": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3"
+      }
+    },
+    {
+      "risk": {
+        "allows": true,
+        "base_mad": "2000",
+        "base_median": "100000",
+        "changed_payee": false,
+        "high": false,
+        "mad": "2000",
+        "median": "99000",
+        "over_budget": false,
+        "over_single": false,
+        "vendor_inactive": false
+      },
+      "end": "1798452021",
+      "bill": {
+        "amount": "90000",
+        "claim_until": "0",
+        "context_hash": "446630ec6af90c52836506b5cc0c66623a28e26d8bc7a8ea7323ce41596241d9",
+        "end": "1798452021",
+        "evidence": null,
+        "loss": "0",
+        "no": 2,
+        "no_diverse": true,
+        "no_fam": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3",
+        "paid": "0",
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "policy_blocked": false,
+        "prior": null,
+        "reclaimed": "0",
+        "reference": "92c5963790c7c195bc3a1f8a351d353ceec137569f251cccec5dd4de33b5937c",
+        "review": "1798455626",
+        "reward_pool": "0",
+        "settled": "1798452026",
+        "started": "1798451996",
+        "state": 2,
+        "stop_weight": "10000",
+        "vendor_id": "f738f20479564a71674cdc7bceec13983fc2383a40a1b526cdc572badad6c3ee",
+        "vetoed": false,
+        "yes": 0,
+        "yes_diverse": false,
+        "yes_fam": null
+      }
+    },
+    {
+      "risk": {
+        "allows": true,
+        "base_mad": "2000",
+        "base_median": "100000",
+        "changed_payee": false,
+        "high": false,
+        "mad": "2000",
+        "median": "99000",
+        "over_budget": false,
+        "over_single": false,
+        "vendor_inactive": false
+      },
+      "end": "1798452066",
+      "bill": {
+        "amount": "90000",
+        "claim_until": "0",
+        "context_hash": "ff48a8a927f88aa07a17f36b173dc7ae5b2951631ffdb2c30865e9a01ff24686",
+        "end": "1798452066",
+        "evidence": null,
+        "loss": "0",
+        "no": 2,
+        "no_diverse": true,
+        "no_fam": "0d05f729f928b76c15e31e5097fb25f1f11909706e64d9c582607e5d227166c3",
+        "paid": "0",
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "policy_blocked": false,
+        "prior": null,
+        "reclaimed": "0",
+        "reference": "0615144ddcc4a77f01d27949a3b50f7acdbfb1044f976ea7799b56f58c53aabf",
+        "review": "1798455671",
+        "reward_pool": "0",
+        "settled": "1798452071",
+        "started": "1798452041",
+        "state": 2,
+        "stop_weight": "10000",
+        "vendor_id": "f738f20479564a71674cdc7bceec13983fc2383a40a1b526cdc572badad6c3ee",
+        "vetoed": false,
+        "yes": 0,
+        "yes_diverse": false,
+        "yes_fam": null
+      }
+    }
+  ],
+  "reports": {
+    "2": {
+      "prior": "65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10",
+      "held": "5f9bc1c4725d15c0baab4f822b3d8f938c2a6e05dfc0744df1d5ed6a507c11b9",
+      "context": {
+        "vendor": "ACME-CLOUD",
+        "service": "Managed cloud hosting",
+        "period": "2026-11",
+        "reference": "ACME-INV-2",
+        "amount": 90000,
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "approved": true,
+        "paidPeriods": [
+          "2026-11"
+        ]
+      }
+    },
+    "3": {
+      "prior": "65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10",
+      "held": "8b218e1022b8ee44df040c88c8362b081050d20a6081cfac038fecb93779fd31",
+      "context": {
+        "vendor": "ACME-CLOUD",
+        "service": "Managed cloud hosting",
+        "period": "2026-11",
+        "reference": "ACME-INV-3",
+        "amount": 90000,
+        "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+        "approved": true,
+        "paidPeriods": [
+          "2026-11"
+        ]
+      }
+    }
+  },
+  "memory": {
+    "active": true,
+    "base_samples": [
+      "104000",
+      "96000",
+      "97000",
+      "98000",
+      "99000",
+      "100000",
+      "101000",
+      "102000",
+      "103000"
+    ],
+    "budget_cap": "300000",
+    "max_single": "500000",
+    "payee": "GDFLWWXAD64GGR6K3XCYTAA44WV7NZ37GNWIQM3OUCZIFJOTSWHQNLPQ",
+    "spent": "90000",
+    "window": [
+      "96000",
+      "97000",
+      "98000",
+      "99000",
+      "100000",
+      "101000",
+      "102000",
+      "103000",
+      "90000"
+    ]
+  },
+  "before": {
+    "vault": "6000000",
+    "payee": "100000000000",
+    "guardianA": "99999850449",
+    "guardianB": "99999850449"
+  },
+  "after": {
+    "vault": "5907300",
+    "payee": "100000090000",
+    "guardianA": "99999851799",
+    "guardianB": "99999851799"
+  },
+  "delta": {
+    "vault": "-92700",
+    "payee": "90000",
+    "guardianA": "1350",
+    "guardianB": "1350"
+  },
+  "final": {
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "book": "GDHZKM3I6A7PQWLRMZJC2RZXRAWHP74RV6B2X5KUU7ECHIH223QFEJFR",
+    "claim_secs": 3600,
+    "escrow": "0",
+    "funds": "4910000",
+    "locked": "0",
+    "min_quorum": 2,
+    "next_epoch": 1,
+    "next_order": 4,
+    "owner": "GC5DV2OKQR7O3HNIG37XC5ATN2HLINVZ4YZ7EV5M2UDZIJAVCCSAI253",
+    "paused": false,
+    "pending_owner": null,
+    "pool": "997300",
+    "require_diversity": true,
+    "reward_bps": 300,
+    "reward_cap": "100000",
+    "sandbox": true,
+    "settle_grace_secs": 600,
+    "veto_secs": 25,
+    "vote_secs": 25
+  },
+  "fees": "57891482"
+}

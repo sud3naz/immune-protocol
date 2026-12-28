@@ -894,6 +894,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "immune-v12"
+version = "0.3.0"
+dependencies = [
+ "ed25519-dalek",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "immune-v7"
 version = "0.3.0"
 dependencies = [

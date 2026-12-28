@@ -1,1 +1,30 @@
-{"name":"immune-guardian","version":"0.11.0","type":"module","private":true,"scripts":{"build":"tsc","mcp":"node dist/mcp.js","test":"node --test tests/*.test.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"^1.32.3","@stellar/stellar-sdk":"^17.5.0","@types/node":"^24.19.5","esbuild":"^0.28.2","typescript":"^5.9.3","zod":"^4.6.7"},"overrides":{"axios":"1.23.0"}}
+{
+  "name": "immune-guardian",
+  "version": "0.12.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "mcp": "node dist/mcp.js",
+    "test": "node --test tests/*.test.mjs",
+    "v12:status": "node v12/participant.mjs status",
+    "v12:audit": "node v12/audit.mjs",
+    "v12:audit:offline": "node v12/audit.mjs --offline",
+    "v12:benchmark": "node v12/benchmark.mjs --offline",
+    "v12:playground": "node v12/playground.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

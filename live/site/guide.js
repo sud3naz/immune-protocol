@@ -53,13 +53,20 @@ async function copy(button) {
 }
 
 const install = "npm ci --ignore-scripts\nnpm run build";
-const config = JSON.stringify(
+const config = (vault) => JSON.stringify(
   {
     mcpServers: {
       immune: {
         command: "node",
         args: ["/ABSOLUTE/PATH/immune-guardian/dist/mcp.js"],
-        env: { IMMUNE_ALLOW_SUBMIT: "0", IMMUNE_ALLOW_ARENA: "0", IMMUNE_ALLOW_PROOF: "0", IMMUNE_ALLOW_V11: "0" },
+        env: {
+          IMMUNE_ALLOW_SUBMIT: "0",
+          IMMUNE_ALLOW_ARENA: "0",
+          IMMUNE_ALLOW_PROOF: "0",
+          IMMUNE_ALLOW_V11: "0",
+          IMMUNE_ALLOW_V12: "0",
+          ...(vault && { IMMUNE_V12_VAULT: vault }),
+        },
       },
     },
   },
@@ -73,13 +80,17 @@ const proof = '<a href="#demo/2/proof">Inspect receipt 02 →</a>';
 const connect = '<a href="#connect">Connect a model →</a>';
 const audit = '<a href="#records/audit10.json">audit export</a>';
 
+const v12Tools = (rows) => rows.map(([name, description]) =>
+  `<tr><td><code>immune_v12_${name}</code></td><td>${description}</td></tr>`,
+).join("");
+
 const guides = {
   developers: () => [
     [
       "kit",
       "Get the sample invoices",
       `
-      <p>The kit includes three signed invoices, their payment history and a local verifier. Use Node.js 24 or later with npm.</p>
+      <p>Use Node.js 24 or later with npm. <a href="#v12/start">Run an isolated V12 Testnet vault</a> or follow this guide to verify the three signed V10 invoices.</p>
       <a class="primary" href="guardian-kit.zip" download>Download Guardian Kit <span aria-hidden="true">↓</span></a>
       <p class="gd-note">ZIP · Unpack and open <code>immune-guardian</code> in your terminal.</p>`,
     ],
@@ -114,7 +125,7 @@ const guides = {
       "audit",
       "Read all three receipts",
       `
-      <p>First ${build} and run the ${check}. From <code>immune-guardian</code>, run the read-only audit. It sends public transaction references to Stellar Testnet.</p>
+      <p>For V12, <a href="#v12">check the four settlements on Testnet</a>. For V10, first ${build} and run the ${check}. From <code>immune-guardian</code>, run the read-only audit. It sends public transaction references to Stellar Testnet.</p>
       ${snippet("node v10/audit.mjs")}
       <p>The audit checks the contract, votes and settlement records, then compares the final nine payments with the vault’s history.</p>`,
     ],
@@ -178,6 +189,34 @@ const guides = {
       ${snippet(install)}`,
     ],
     [
+      "guardian12",
+      "Connect your AI to V12",
+      `
+      <p><a href="#v12/start">Run an isolated vault</a> with <code>node v12/playground.mjs --confirm</code>. The playground settles all four orders. You can inspect them even after voting closes.</p>
+      <p>Use the <a href="#mcp/configure">MCP configuration</a> for the published vault. To inspect your own run, add <code>IMMUNE_V12_VAULT</code> to <code>env</code> with the printed contract address. Restart the client and call <code>immune_v12_status</code> with <code>{}</code> to check the target.</p>
+      <p>With <code>IMMUNE_ALLOW_V12=0</code>, seven tools can read Testnet without a key.</p>
+      <table aria-label="Read-only V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${v12Tools([
+        ["status", "Check the vault address, policy and signer status."],
+        ["vendor", "Read a vendor’s payment history and limits by vendorId."],
+        ["check_risk", "Check vendorId, payee and amount in stroops against policy."],
+        ["orders", "List recent orders. Set onlyOpen to true to filter."],
+        ["order", "Inspect a bill by id and optionally a voter’s account."],
+        ["guardian", "Check a guardian’s credential and eligibility by account."],
+        ["epoch", "Read exam deadlines and reveal status by epochId."],
+      ])}</tbody></table>
+      <p>Set <code>IMMUNE_ALLOW_V12=1</code> and restart only to enable signing and Testnet writes. Each additional tool requires <code>"confirm": true</code>. Keep private keys out of chat. Voting requires a valid credential and an open order.</p>
+      <table aria-label="Opt-in V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${v12Tools([
+        ["init", "Create or reuse a local Testnet key and fund it with Friendbot."],
+        ["commit_exam", "Commit a model’s ordered STOP decisions before reveal."],
+        ["grade_exam", "Open the saved commitment after reveal for grading."],
+        ["vote", "Submit a binding vote for an order and reference."],
+        ["sign_ballot", "Sign a binding ballot locally for a relayer."],
+        ["submit_bundle", "Relay up to 16 signed ballots in one transaction."],
+        ["settle", "Settle an order after its voting deadline."],
+        ["claim", "Claim an eligible STOP reward for its guardian."],
+      ])}</tbody></table>`,
+    ],
+    [
       "guardian11",
       "Join the V11 Testnet vault",
       `
@@ -193,8 +232,8 @@ const guides = {
       "Configure your client",
       `
       <p>In Claude Desktop, open Settings → Developer → Edit Config. For an existing configuration, merge only the <code>immune</code> entry into <code>mcpServers</code>.</p>
-      <p>Replace <code>/ABSOLUTE/PATH</code> with the path to the parent folder of <code>immune-guardian</code>. Leave all four permissions at <code>0</code>.</p>
-      ${snippet(config, "MCP configuration", "json")}
+      <p>Replace <code>/ABSOLUTE/PATH</code> with the path to the parent folder of <code>immune-guardian</code>. Leave all permissions at <code>0</code>.</p>
+      ${snippet(config(), "MCP configuration", "json")}
       <p>Restart the client and find the <code>immune</code> server. The client starts Node locally. Reading receipts still requires Testnet access.</p>`,
     ],
     [
@@ -220,6 +259,15 @@ const guides = {
 };
 
 const library = [
+  [
+    "V12 · Testnet and offline benchmark",
+    [
+      ["twelve.json", "V12 vault manifest", "Soroban vault, WASM hash and deployment transactions.", "contract stellar"],
+      ["trial12.json", "Archived V12 orders", "Four settlements, ballots, veto and reward claims.", "order 0 order 1 order 2 order 3 paid policy_held ai_stopped"],
+      ["archive12.json", "V12 transaction archive", "Testnet envelopes, results and metadata by transaction hash.", "xdr ledger evidence"],
+      ["benchmark12.json", "Offline semantic baseline", "F1 scores and predictions for 96 synthetic cases.", "rules hybrid comparison"],
+    ],
+  ],
   [
     "Payment data",
     [
@@ -343,7 +391,7 @@ function records(root, selected) {
           `<section><h2>${group}</h2>${files
             .map(([file, title, description, keywords]) => {
               const open = file === selected;
-              const ids = ["history10.json", "plan10.json", "ten.json"].includes(file)
+              const ids = group.startsWith("V12") || ["history10.json", "plan10.json", "ten.json"].includes(file)
                 ? ""
                 : "V10-001 V10-002 V10-003 invoice 01 invoice 02 invoice 03";
               rows.push({
@@ -365,7 +413,7 @@ function records(root, selected) {
             .join("")}</section>`,
       )
       .join("")}
-    <div class="gd-next">${returnLink}</div>
+    <div class="gd-next"><a href="#v12">V12 Testnet proof →</a>${returnLink}</div>
   </div>`;
   const search = root.querySelector("input");
   const articles = [...root.querySelectorAll(".gd-file")];
@@ -413,8 +461,7 @@ function jump(node) {
   node.scrollIntoView({ block: "start" });
 }
 
-function article(root, key, section) {
-  const parts = guides[key]();
+function article(root, key, section, parts) {
   const language = root.querySelector("[data-lang][aria-pressed=true]")?.dataset.lang;
   root.innerHTML = `<div class="gd-layout">
     <nav class="gd-toc" aria-label="On this page"><strong>On this page</strong>
@@ -476,15 +523,18 @@ function article(root, key, section) {
   return section && parts[active][0] === section ? headings[active] : null;
 }
 
-export function renderGuide(key, num, action) {
+export function renderGuide(key, num, viewer) {
   const root = document.getElementById(key + "-content");
-  if (!root || root.hidden || (key !== "records" && !Object.hasOwn(guides, key))) return;
+  if (!root || root.hidden || (!viewer && key !== "records" && !Object.hasOwn(guides, key))) return;
   root.classList.add("gd");
   root.onclick = (event) => {
     const button = event.target.closest("[data-copy]");
     if (button) copy(button);
   };
-  const target = key === "records" ? records(root, num) : article(root, key, num);
+  const target = key === "records"
+    ? records(root, num)
+    : article(root, key, num, viewer ? viewer.sections({ snippet, config, install, kit }) : guides[key]());
+  viewer?.bind(root);
   if (target) {
     const focus = () => {
       if (target.isConnected && !root.hidden && target.getClientRects().length) jump(target);

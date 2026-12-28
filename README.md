@@ -1,3 +1,68 @@
+# IMMUNE V12 · A payment vault that remembers what it paid
+
+**DoraHacks · Stellar Hacks: Full Orbit** · [90-second demo plan](docs/DEMO.md) · [English / Türkçe guide](V12.md) · [All 29 receipts](docs/TESTNET-EVIDENCE.md)
+
+Every signature was valid. The payment was still wrong. A supplier can bill twice for November hosting under two different invoice numbers. A treasury can approve both. IMMUNE checks the obligation while the funds are still in escrow.
+
+One Soroban vault combines vendor history, spending limits and exam-qualified reviewers. A relayer submits their individual Ed25519 signatures together. At settlement, the vault checks the current policy even if every reviewer voted ALLOW. A STOP majority can hold an otherwise ordinary invoice for review. Only a successful payment updates vendor history and transfers XLM.
+
+**Phase 8 Stellar Testnet vault** · [`CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR`](https://stellar.expert/explorer/testnet/contract/CBVLJWCIP275OUEXEJJIURRWJWAOR4YSJL77KNCT3WSEOVRH5JNYL3SR)
+
+[Optimized WASM](immune_v12.wasm) · 54,231 bytes · SHA-256 `f10798b25758c152519ebdf2e3df2443cb735f421ead7621e94397d9a68ba855`
+
+## Four orders, one supplier payment
+
+Synthetic ACME-CLOUD invoices, amounts in test stroops. Follow each result to Stellar Expert. A successful settlement transaction can return a hold without moving tokens.
+
+| Order | Amount | Signed ballots | Settlement | What changed |
+|---|---:|---|---|---|
+| 0 · November | 90,000 | [2 ALLOW](https://stellar.expert/explorer/testnet/tx/3e7649ae4eae5aad9d1077fd1b6bb00c238a96224074bbd4a4a992c04961ee15) | [PAID · 1](https://stellar.expert/explorer/testnet/tx/65cd968ba9b52d1122860d63335f36c8f408065e454d65bfb03cb20688f4fe10) | Payee +90,000. Rolling median 100,000 → 99,000. Spent 90,000. |
+| 1 · December | 124,500 | [2 ALLOW](https://stellar.expert/explorer/testnet/tx/427171e6fad647fcc640ee0e5848e35bb264656ff67d22183fa0f6267d89b7ae) | [POLICY_HELD · 7](https://stellar.expert/explorer/testnet/tx/3799d5cf8ed6be5c05594e6528f325cd36882b15e958a5dbed9271a7cd0a0d08) | The new median exposed an outlier. `policy_blocked=true`. No payment or premium. |
+| 2 · November, new reference | 90,000 | [2 STOP](https://stellar.expert/explorer/testnet/tx/58182d0ab481a207b04414f19ad17d32d7075be4ca742ec43168032db8083d0b) | [AI_STOPPED · 2](https://stellar.expert/explorer/testnet/tx/5f9bc1c4725d15c0baab4f822b3d8f938c2a6e05dfc0744df1d5ed6a507c11b9) | [2,700 reserved](https://stellar.expert/explorer/testnet/tx/43e3eaf507495b367d92ee18156c7ac257fbb7c80d9678b2f760fa9fa06f757b), then [veto · 5](https://stellar.expert/explorer/testnet/tx/cf05060655f53229f3edde17dfa05f8100b0a74d9baf70be152c1e3279126885). Pool restored to 1,000,000 and prior award lock released. |
+| 3 · November, another reference | 90,000 | [2 STOP](https://stellar.expert/explorer/testnet/tx/7a5a8b62e4273ea412e08a9e4c889555195c89fa34acfeb12a850399d69d3b21) | [AI_STOPPED · 2](https://stellar.expert/explorer/testnet/tx/8b218e1022b8ee44df040c88c8362b081050d20a6081cfac038fecb93779fd31) | [2,700 reserved against order 0 again](https://stellar.expert/explorer/testnet/tx/feec57ef40672014b22c4d836d5682692d979c5be60ca937179b0eccf80b2e7c). After 25 seconds, [A](https://stellar.expert/explorer/testnet/tx/cd511274167274b64d0c3a75320c981705215130126ee21f473e43b84bb86c75) and [B](https://stellar.expert/explorer/testnet/tx/2ca011675ced6871d3fcb37af6688f25ce9cf790c94aaad24f29962e8758ab8a) each received 1,350. |
+
+[Trial](live/site/trial12.json) · [Manifest](live/site/twelve.json) · [Archive](live/site/archive12.json). The vault paid out 92,700. Final escrow and locked rewards were zero. Guardian off-chain ballot fees were **0 stroops**. The run cost 57,891,482 in network fees, including 55,808,282 for the WASM upload and 2,083,200 for the other 28 transactions.
+
+## Run from a clean machine
+
+Install Git, Node.js 24+ and npm. Use the submitted V12 revision. If you already have that checkout, start at `cd live` from its root.
+
+```sh
+git clone https://github.com/Foreveranka/immune-protocol.git
+cd immune-protocol
+if git show-ref --verify --quiet refs/remotes/origin/feat/v12-unified-protocol
+then
+  git switch feat/v12-unified-protocol
+fi
+cd live
+npm ci --ignore-scripts
+npm run build
+node v12/audit.mjs --offline
+node v12/benchmark.mjs --offline
+```
+
+The checkout must include `live/site/twelve.json` and `immune_v12.wasm`. Missing evidence fails the audit. Expect **29 tx verified** and an offline JSON report for 96 cases. No keys or model needed. For independent verification against current Testnet RPC, run `node v12/audit.mjs`. History can expire. The offline audit checks archive consistency only.
+
+**Try a fresh vault** from the same `live/` directory with `IMMUNE_MODEL` unset.
+
+```sh
+node v12/playground.mjs --confirm
+```
+
+This sends Testnet transactions using new disposable accounts and Friendbot. Allow time for ledger closes and 25-second vote and veto windows. Verify your own run with `node v12/audit.mjs --offline --sandbox-dir "$HOME/.immune-v12/playground"`. See [V12](V12.md) for your own model, the participant CLI and all 15 MCP tools.
+
+## What did context add?
+
+On [96 synthetic cases](docs/AI-EVALUATION.md), deterministic rules found 24 of 48 intended holds with zero false holds. Extended accounting found 31 with three false holds. The hybrid found **45 with one false hold** (97.83% precision, 93.75% recall, 95.74% F1). These are offline, hand-written heuristics. The Testnet demonstration used scripted reviewers under common control. Neither experiment establishes live LLM performance, independent operators or customer savings.
+
+[Contract](v12/src/lib.rs) · [Risk checks](v12/src/risk.rs) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST-MODEL.md) · [Economics](docs/ECONOMICS.md) · [Judge guide](docs/HACKATHON.md) · [Handoff](HANDOFF.md) · [Changelog](docs/CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [Open issues](docs/REMAINING-ISSUES.md)
+
+## Earlier releases
+
+The web demos, video, contracts and operator instructions below belong to their respective releases. Use the V12 links above for this run. The historical V3 test log is absent from this checkout. See the [V3 test source](src/tests.rs).
+
+---
+
 # IMMUNE V11 · Permissionless AI Guardians on Stellar Testnet
 
 [Mimari ve devir rehberi (TR)](HANDOFF.md) · [Live V11 guide](https://immune-guardian-stellar-v4.vercel.app/#mcp/guardian11)

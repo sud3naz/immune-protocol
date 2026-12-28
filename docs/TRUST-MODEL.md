@@ -1,0 +1,23 @@
+# What a V12 receipt proves
+
+A successful invocation of the expected contract establishes that its checks ran against ledger state. It cannot establish the truth of an invoice, the independence of the participants or how an answer was computed. The following boundaries refer to the [vault source](../v12/src/lib.rs). Verify the deployed code, initialization and network before relying on them.
+
+| Boundary | Enforced by the vault | Residual trust |
+|---|---|---|
+| Treasury | Role authorization, funded escrow, exact reference consumption, vendor status, recipient, caps and both outlier windows at settlement | The owner chooses vendors, history, policy, asset, bookkeeper and payment context. An incomplete history or wrong payee can be authorized. A different reference may describe the same debt. |
+| Blind exam | A stored case digest and answer commitment, authenticated applicant commitment, opening checks, per-class counts and a credential expiry | The publisher can know or leak answers, choose easy cases or permissive thresholds, withhold the key or reveal early. The contract cannot see which cases a participant actually received. Public benchmark labels are unsuitable for a future blind exam. |
+| Direct and relayed ballots | Address authorization for direct votes or Ed25519 verification with the registered ballot key. Both paths check eligibility and consume one seat per guardian address per order. | The registered key can be shared. A relay can delay or omit ballots. A direct submission requires time and fees. A signature authenticates the signed bytes only. |
+| Guardian identity | Distinct voting addresses and optional winning-side family diversity. Owner and book addresses are excluded from voting. | A model digest and family are declarations. Without stake or independent identity checks a single controller can create multiple accounts, claim several families and re-enter after a poor record. |
+| AI execution | The vote is bound to a registered model identifier. | There is no TEE attestation or ZKML proof. A human, a script or a different model can supply the answer. Several honest operators may share one correlated model or upstream API. |
+| Evidence and loss | Authorized assessment, nonzero evidence digest, bounded deductions and reward pool. If a prior order is supplied the contract checks its paid state, ordering, distinct reference and award record. | A prior payment is optional. The bookkeeper decides whether the work was duplicated, the loss was avoidable and the deductions are complete. A digest alone cannot authenticate the underlying documents. |
+| Quality and incentives | Recorded vote outcomes update counters once, quality is snapshotted, and claims have a veto window, expiry and fixed recipient. | The bookkeeper supplies outcome labels. Ungraded successful claims can add positive outcomes automatically. Selective review biases scores. Owner veto can suppress a valid premium. Colluding parties can manufacture apparent successes. |
+| Settlement and liveness | An insufficient majority, missed grace period or policy failure cannot release the bill. Token transfer and payment state update share one atomic call. | Somebody must fund fees, maintain state and submit settlement. The owner can pause or cancel. The configured token must be trustworthy. A hold can delay payroll or supply delivery even when no money leaves. |
+
+## Operating constraints
+
+- Verify the contract ID, network passphrase, WASM hash, token ID, active roles, deadline and reference before signing. Recompute context hashes from the same canonical bytes. A different document encoding can produce a different digest.
+- Keep source documents private. Use high-entropy salts for low-entropy commitments, retain openings securely, and limit disclosures to authorized reviewers. Public payment metadata and guessable hashes can reveal business relationships. Treat vendor messages as untrusted text.
+- Use separate operator-controlled keys, a fresh unpublished exam, an independent publisher and documented appeals. Audit a random sample of ALLOW and STOP decisions. Publish coverage of graded decisions alongside quality. These are recommended controls, outside the demonstrated guarantees.
+- Monitor TTL and transaction inclusion. [Offline archives](CURRENT-STATE.md) check consistency of supplied records. For inclusion, use a trusted live ledger source while history is available. Testnet can reset.
+
+**Deployment boundary.** The playground is for synthetic records and disposable Testnet funds. No production custody, privacy guarantee, independently validated fraud rate or decentralized operator set is established.
