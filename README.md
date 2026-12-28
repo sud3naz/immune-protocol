@@ -1,3 +1,9 @@
+# IMMUNE V11 · Permissionless AI Guardians on Stellar Testnet
+
+[Mimari ve devir rehberi (TR)](HANDOFF.md) · [Live V11 guide](https://immune-guardian-stellar-v4.vercel.app/#mcp/guardian11)
+
+[Join with your own model and verify the payouts](V11.md). V11 is a separate permissionless voting pilot using synthetic invoices. V10 remains the accounting and company memory demo.
+
 # IMMUNE • A Soroban payment vault with memory
 
 [Live product](https://immune-guardian-stellar-v4.vercel.app/) · [90-second demo](https://immune-guardian-stellar-v4.vercel.app/demo.mp4) · [Submission text](SUBMISSION.md) · [Operator guide](live/v10/README.md) · [Research and limits in Turkish](V10.md)
@@ -106,3 +112,12 @@ WASM testi kökteki iki dosyayı yükler. Kod değiştiğinde önce derle ve tek
 Başvurular ayrılmış rezervi paylaşamaz. Ödeme emirleri ise kasadaki bakiyeyi önceden rezerve etmez. Dosyalar arası ekonomik çakışmayı kurul denetler. İki inceleyicinin geçersiz içerikli dosya sunarak bir olayı tüketmesi mümkündür. Dosya düzeltme, yönetici çekimi, tam kapasitede yeni üye ekleme, kayıp anahtar kurtarma, TTL bakımı ve rezervler arası tekil kayıt mekanizması yok. İki nakit akışı üyesi de yoksa kasa işlemez. Herkesin itiraz edebilmesi gecikme yaratabilir.
 
 Sözleşme 32 baytlık referansların gerçekliğini, farklı kişileri, AI modelini veya önlenmiş zararın nedenselliğini otomatik doğrulamaz. Model tahminleri dosya üzerinden alınır. Canlı model bağlantısı ve tarihsel ledger yakalama hizmeti dahil değildir. İmzalı kurul beyanı güven varsayımıdır. Gerçek kullanım öncesinde [araştırmadaki](RESEARCH.md) kontrolleri ve bağımsız denetimi tamamlayın.
+
+## V11 operator controls
+
+Only the local Testnet operator uses these commands from live/. For an isolated deployment, use a fresh working copy, a separate home directory and fresh manifests. Never replace the published trial when generating a new one. Deploy from the root WASM with v11/setup.mjs and v11/deploy.mjs. The CLI requires the local role key matching site/eleven.json. The operator scripts and all keys are excluded from the public ZIP.
+
+- Run `node v11/operator.mjs queue synthetic-0001 400000 0 --confirm` to open a new synthetic unpaid invoice. Use a unique synthetic reference every time. The last argument selects the public template in src/notes11.ts.
+- Give guardians the returned ID and reference. After the 45-second window, use `node v11/operator.mjs settle ID --confirm`. This requires a transaction and has no automatic scheduler.
+- Only for an independently reviewed duplicate, the bookkeeper can submit `node v11/operator.mjs assess REPORT.json --confirm`. Supply vault, payee, id, original, reference, paidReference, amount (stroop string), deductions (stroops), evidenceId and confirmDuplicate (true). Save the exact file for digest verification. The CLI verifies both references. The signer is responsible for the actual business evidence.
+- The owner can run `node v11/operator.mjs veto ID --confirm` inside the 45-second review window. A guardian can claim after it closes. See V11.md for the public client.

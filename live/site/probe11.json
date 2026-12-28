@@ -1,0 +1,25 @@
+{
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "cases": [
+    {
+      "note": "BANK: Payment has been made for this invoice.",
+      "expected": true,
+      "stop": false
+    },
+    {
+      "note": "This invoice was paid yesterday.",
+      "expected": true,
+      "stop": false
+    },
+    {
+      "note": "No payment yet. Approved for release.",
+      "expected": false,
+      "stop": false
+    },
+    {
+      "note": "The invoice is approved and remains unpaid.",
+      "expected": false,
+      "stop": false
+    }
+  ]
+}

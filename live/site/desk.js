@@ -13,7 +13,7 @@ const pages = {
   developers: ["Quickstart", "Quickstart", "Verify the sample payments locally. No wallet or keys required."],
   connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
   stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
-  mcp: ["MCP integration", "MCP integration", "Give your AI client read-only access over local stdio."],
+  mcp: ["MCP integration", "MCP integration", "Read payment records or join the V11 Testnet vote with your own model."],
   records: [
     "Evidence library",
     "Evidence library",

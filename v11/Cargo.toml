@@ -1,0 +1,15 @@
+[package]
+name = "immune-v11"
+version = "0.3.0"
+edition = "2021"
+publish = false
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+soroban-sdk = { version = "=26.1.0", features = ["hazmat-address"] }
+[dev-dependencies]
+soroban-sdk = { version = "=26.1.0", features = ["testutils"] }
+
+# Keep the token transfer arguments identical to the published WASM.
+[lints.clippy]
+needless_borrows_for_generic_args = "allow"

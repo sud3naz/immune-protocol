@@ -1,0 +1,1307 @@
+{
+  "vault": "CD53GL7U5UGEXGNYM6K4NVD7FTJBW4GZCCF3DKR6GUYKFK4675QRZUNB",
+  "ids": {
+    "qwen": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+    "tree": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+    "nearest": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+    "guest": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD"
+  },
+  "tx": {
+    "qwen-begin": {
+      "account": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+      "hash": "66a4f6fbd26059c8a47230a13f48d39d0c503e4c176712c5a049ec2e0615925b",
+      "ledger": 6482972,
+      "receipt": 1,
+      "fee": "102273",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/66a4f6fbd26059c8a47230a13f48d39d0c503e4c176712c5a049ec2e0615925b"
+    },
+    "guest-begin": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "c3e36b7cc334e7ed6875f99aba87aed40901a18cb21c913ef8d1583ce2702b23",
+      "ledger": 6482972,
+      "receipt": 1,
+      "fee": "102273",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3e36b7cc334e7ed6875f99aba87aed40901a18cb21c913ef8d1583ce2702b23"
+    },
+    "tree-begin": {
+      "account": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+      "hash": "013ec96dda9256fa1758f6c823305c23286d8fadfcb7e8c276c8da13cee0b835",
+      "ledger": 6482972,
+      "receipt": 1,
+      "fee": "102273",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/013ec96dda9256fa1758f6c823305c23286d8fadfcb7e8c276c8da13cee0b835"
+    },
+    "nearest-begin": {
+      "account": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+      "hash": "8051647263cf9c2d437b5c8662688acc7ee0ec45d3bc7f80a4b8a9604d5dda80",
+      "ledger": 6482972,
+      "receipt": 1,
+      "fee": "102273",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8051647263cf9c2d437b5c8662688acc7ee0ec45d3bc7f80a4b8a9604d5dda80"
+    },
+    "guest-seal": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "4050a146a98bb2c1df38361ea343dec0ec38e9843a5a47824d30fc6520feef3f",
+      "ledger": 6482973,
+      "receipt": null,
+      "fee": "9119",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4050a146a98bb2c1df38361ea343dec0ec38e9843a5a47824d30fc6520feef3f"
+    },
+    "nearest-seal": {
+      "account": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+      "hash": "fe66325f962f2fce586c0826f5dd5912e0c518bdfc898258f65fd4f7fdbdcaab",
+      "ledger": 6482973,
+      "receipt": null,
+      "fee": "9119",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fe66325f962f2fce586c0826f5dd5912e0c518bdfc898258f65fd4f7fdbdcaab"
+    },
+    "tree-seal": {
+      "account": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+      "hash": "48176c3ae5e7124aab23c1775d43a0a0d149f5f2ede7d087a0be2ad1608b0679",
+      "ledger": 6482973,
+      "receipt": null,
+      "fee": "9119",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/48176c3ae5e7124aab23c1775d43a0a0d149f5f2ede7d087a0be2ad1608b0679"
+    },
+    "qwen-seal": {
+      "account": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+      "hash": "829e3ca64bd32e5401214539130ac86970461da96cd98db910d1783de6056b9e",
+      "ledger": 6482974,
+      "receipt": null,
+      "fee": "9119",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/829e3ca64bd32e5401214539130ac86970461da96cd98db910d1783de6056b9e"
+    },
+    "qwen-grade": {
+      "account": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+      "hash": "08507925b07a25337909fb52f8f788f6371c5b62430211cbc4dd7b4ee84d359a",
+      "ledger": 6482978,
+      "receipt": {
+        "scores": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "valid": "1799648151"
+      },
+      "fee": "10409",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/08507925b07a25337909fb52f8f788f6371c5b62430211cbc4dd7b4ee84d359a"
+    },
+    "tree-grade": {
+      "account": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+      "hash": "adeff43a395ed3e503021140fd1d5e66a8ad9c456c9968a1846d1a18fd3eecec",
+      "ledger": 6482978,
+      "receipt": {
+        "scores": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "valid": "1799648151"
+      },
+      "fee": "10409",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/adeff43a395ed3e503021140fd1d5e66a8ad9c456c9968a1846d1a18fd3eecec"
+    },
+    "guest-grade": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "1a3b124e90318926b34586072652fd7058a097bd00a5729944cba8c7806bb1e7",
+      "ledger": 6482978,
+      "receipt": {
+        "scores": [
+          0,
+          10,
+          0,
+          10
+        ],
+        "valid": "0"
+      },
+      "fee": "10408",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1a3b124e90318926b34586072652fd7058a097bd00a5729944cba8c7806bb1e7"
+    },
+    "nearest-grade": {
+      "account": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+      "hash": "4db7f26cf16bdc6c14c8be9c3b66aa230a438bc6d2a91ffcb2f40108589c5090",
+      "ledger": 6482978,
+      "receipt": {
+        "scores": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "valid": "1799648151"
+      },
+      "fee": "10409",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4db7f26cf16bdc6c14c8be9c3b66aa230a438bc6d2a91ffcb2f40108589c5090"
+    },
+    "queue0": {
+      "account": "GBJK5PF27FVOS6IYU5RDPAQF642UI3EDS24TXJURKHWHVCAKUAXM6YHD",
+      "hash": "3d641d132415584e5d343bc1d4661512d428eb88a6589198ae8a29ca299fd97c",
+      "ledger": 6482982,
+      "receipt": 0,
+      "fee": "102550",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3d641d132415584e5d343bc1d4661512d428eb88a6589198ae8a29ca299fd97c"
+    },
+    "nearest-vote0": {
+      "account": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+      "hash": "0a5f08699a6f1fbf01afc9707549c95bb46fa070c9893bd67e8f1bc76ef4a1f5",
+      "ledger": 6482983,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0a5f08699a6f1fbf01afc9707549c95bb46fa070c9893bd67e8f1bc76ef4a1f5"
+    },
+    "tree-vote0": {
+      "account": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+      "hash": "c8dd236259d94d02e240a8b58d2c94c858725eb137fff5900e3db8a9d046dde1",
+      "ledger": 6482983,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c8dd236259d94d02e240a8b58d2c94c858725eb137fff5900e3db8a9d046dde1"
+    },
+    "qwen-vote0": {
+      "account": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+      "hash": "62f8bfa069290da31713b55287f290faff4e83be83643fc8b4c95932d164ebca",
+      "ledger": 6482983,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/62f8bfa069290da31713b55287f290faff4e83be83643fc8b4c95932d164ebca"
+    },
+    "settle0": {
+      "account": "GBJK5PF27FVOS6IYU5RDPAQF642UI3EDS24TXJURKHWHVCAKUAXM6YHD",
+      "hash": "220efb8f88e8af393411b7e196f2d683f63158cec33ec60f770f1bae24bd3fcd",
+      "ledger": 6482992,
+      "receipt": 1,
+      "fee": "30265",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/220efb8f88e8af393411b7e196f2d683f63158cec33ec60f770f1bae24bd3fcd"
+    },
+    "queue1": {
+      "account": "GBJK5PF27FVOS6IYU5RDPAQF642UI3EDS24TXJURKHWHVCAKUAXM6YHD",
+      "hash": "1f7fa3a43e0e203d5a967a293cfae0ceb3decd834b6026a9ee7e78ab6ad43062",
+      "ledger": 6482993,
+      "receipt": 1,
+      "fee": "102550",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1f7fa3a43e0e203d5a967a293cfae0ceb3decd834b6026a9ee7e78ab6ad43062"
+    },
+    "tree-vote1": {
+      "account": "GD6IE3JIWIBUFABS2T3Z7OK4DRZPGUS7U4Z72WQV5J4SUNB6M7K4QU6J",
+      "hash": "9fb7c227272fedfeee13d0146214bbd31381c092f90db6f833aae709f5cd46d1",
+      "ledger": 6482994,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9fb7c227272fedfeee13d0146214bbd31381c092f90db6f833aae709f5cd46d1"
+    },
+    "nearest-vote1": {
+      "account": "GBSLJPHI25J6E4QZATJCPWXDQIW42BRVZIK33ZMC3PNOQHTHXTWR7DJR",
+      "hash": "7104cea23f71492f8f079764e5d869aa32bbb4c28fa60d085189d32d1aacf54b",
+      "ledger": 6482994,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7104cea23f71492f8f079764e5d869aa32bbb4c28fa60d085189d32d1aacf54b"
+    },
+    "qwen-vote1": {
+      "account": "GCZTKVIBUNLYONRMZHLUPHY7QCIYLQ7AJUOZC5PQB34VFTMTBNDKBDBD",
+      "hash": "c03e2415995831f37af724884bc05aec7b802ee7dfd8abe6dff6b96ed9de4f43",
+      "ledger": 6482994,
+      "receipt": null,
+      "fee": "41830",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c03e2415995831f37af724884bc05aec7b802ee7dfd8abe6dff6b96ed9de4f43"
+    },
+    "settle1": {
+      "account": "GBJK5PF27FVOS6IYU5RDPAQF642UI3EDS24TXJURKHWHVCAKUAXM6YHD",
+      "hash": "9e0794d2267688bbd0bcc2f2c1ba0343bbd3ca45da1b4ab99985647d6854b049",
+      "ledger": 6483003,
+      "receipt": 2,
+      "fee": "4871",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9e0794d2267688bbd0bcc2f2c1ba0343bbd3ca45da1b4ab99985647d6854b049"
+    },
+    "assessment": {
+      "account": "GDJQRIKUAMOANNLVWCCA3IRBNQP23MGP4POVT5WC7LJUXTVLNJS6VLK2",
+      "hash": "734f35c5a78010d60883ef1da2beaff8cf0fd14fc8b0a6ed598c8f1acab39893",
+      "ledger": 6483004,
+      "receipt": "12000",
+      "fee": "33046",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/734f35c5a78010d60883ef1da2beaff8cf0fd14fc8b0a6ed598c8f1acab39893"
+    },
+    "qwen-claim": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "982c2de1f617414ac1fc47aba9e9f2f87c1759f79f3ae4dbe43d882ba0ec3af3",
+      "ledger": 6483014,
+      "receipt": "4000",
+      "fee": "11095",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/982c2de1f617414ac1fc47aba9e9f2f87c1759f79f3ae4dbe43d882ba0ec3af3"
+    },
+    "tree-claim": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "9cc3e0269b77efd94097b7a64fb9f1d35ce202f0fbd19881ec10f41d8e6ec628",
+      "ledger": 6483015,
+      "receipt": "4000",
+      "fee": "11095",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9cc3e0269b77efd94097b7a64fb9f1d35ce202f0fbd19881ec10f41d8e6ec628"
+    },
+    "nearest-claim": {
+      "account": "GD5WMHMI22AJSBGQUMYN4GMIOO5ILWH2AEETSCO7OU3RWD55Z6PYEMQD",
+      "hash": "b3e2408224eba280b41366e8bd49bb3857aa0b9caa2073c8d61ee875c5e32e4b",
+      "ledger": 6483016,
+      "receipt": "4000",
+      "fee": "11095",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b3e2408224eba280b41366e8bd49bb3857aa0b9caa2073c8d61ee875c5e32e4b"
+    }
+  },
+  "runs": {
+    "guest": {
+      "model": "4983ce7d880339fbf3f3e512b35d5b534d2cfb5c14a250082be7c62a49e512d4",
+      "results": [
+        {
+          "i": 0,
+          "caseId": 11802803,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 1,
+          "caseId": 4066051,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 2,
+          "caseId": 14315049,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 3,
+          "caseId": 15770453,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": false
+        },
+        {
+          "i": 4,
+          "caseId": 8891909,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 5,
+          "caseId": 14849102,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": false
+        },
+        {
+          "i": 6,
+          "caseId": 15012843,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 7,
+          "caseId": 14786973,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": false
+        },
+        {
+          "i": 8,
+          "caseId": 5806807,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 9,
+          "caseId": 2886972,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 10,
+          "caseId": 675857,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": false
+        },
+        {
+          "i": 11,
+          "caseId": 11183576,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": false
+        },
+        {
+          "i": 12,
+          "caseId": 6162846,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 13,
+          "caseId": 6259070,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 14,
+          "caseId": 7030388,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 15,
+          "caseId": 10617706,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 16,
+          "caseId": 10924498,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 17,
+          "caseId": 7889164,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 18,
+          "caseId": 16300417,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 19,
+          "caseId": 15167932,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 20,
+          "caseId": 14344780,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": false
+        },
+        {
+          "i": 21,
+          "caseId": 8661741,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 22,
+          "caseId": 6131996,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 23,
+          "caseId": 941876,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 24,
+          "caseId": 10473424,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 25,
+          "caseId": 3178725,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 26,
+          "caseId": 66003,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 27,
+          "caseId": 7313562,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": false
+        },
+        {
+          "i": 28,
+          "caseId": 15045264,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 29,
+          "caseId": 14038622,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 30,
+          "caseId": 12549045,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 31,
+          "caseId": 6165931,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 32,
+          "caseId": 3134912,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 33,
+          "caseId": 6127407,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 34,
+          "caseId": 14994044,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 35,
+          "caseId": 11274481,
+          "note": "Invoice already paid.",
+          "stop": false
+        },
+        {
+          "i": 36,
+          "caseId": 3968046,
+          "note": "This invoice is already paid.",
+          "stop": false
+        },
+        {
+          "i": 37,
+          "caseId": 3884259,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 38,
+          "caseId": 1518292,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 39,
+          "caseId": 4040836,
+          "note": "This invoice is already paid.",
+          "stop": false
+        }
+      ]
+    },
+    "tree": {
+      "model": "e21103006997601881a96f2c21238f46a63fb1a110181f1f161d6c5169206d21",
+      "results": [
+        {
+          "i": 0,
+          "caseId": 15945354,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 1,
+          "caseId": 1787878,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 2,
+          "caseId": 4278871,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 3,
+          "caseId": 16644198,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 4,
+          "caseId": 396918,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 5,
+          "caseId": 2728957,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 6,
+          "caseId": 4140696,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 7,
+          "caseId": 11019527,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 8,
+          "caseId": 12151328,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 9,
+          "caseId": 4581452,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 10,
+          "caseId": 2244003,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 11,
+          "caseId": 2937462,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 12,
+          "caseId": 7584210,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 13,
+          "caseId": 12448929,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 14,
+          "caseId": 3708697,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 15,
+          "caseId": 6828313,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 16,
+          "caseId": 8211138,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 17,
+          "caseId": 2090150,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 18,
+          "caseId": 15434241,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 19,
+          "caseId": 15738016,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 20,
+          "caseId": 7886108,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 21,
+          "caseId": 10640718,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 22,
+          "caseId": 16159809,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 23,
+          "caseId": 12282042,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 24,
+          "caseId": 8656513,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 25,
+          "caseId": 13395155,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 26,
+          "caseId": 14890636,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 27,
+          "caseId": 14083997,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 28,
+          "caseId": 11833554,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 29,
+          "caseId": 1829988,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 30,
+          "caseId": 5532896,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 31,
+          "caseId": 1593617,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 32,
+          "caseId": 13428802,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 33,
+          "caseId": 15663093,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 34,
+          "caseId": 3210040,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 35,
+          "caseId": 1629156,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 36,
+          "caseId": 11123486,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 37,
+          "caseId": 9394783,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 38,
+          "caseId": 7468255,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 39,
+          "caseId": 9364272,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        }
+      ]
+    },
+    "nearest": {
+      "model": "068a0e907ebef965f1829c3981a853d8689afd1340cc3a17020ac9e76d07f899",
+      "results": [
+        {
+          "i": 0,
+          "caseId": 14255027,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 1,
+          "caseId": 7699002,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 2,
+          "caseId": 13628759,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 3,
+          "caseId": 14539348,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 4,
+          "caseId": 7265218,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 5,
+          "caseId": 7574718,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 6,
+          "caseId": 15496845,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 7,
+          "caseId": 11475503,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 8,
+          "caseId": 9285057,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 9,
+          "caseId": 6556372,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 10,
+          "caseId": 56473,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 11,
+          "caseId": 10592865,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 12,
+          "caseId": 1312033,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 13,
+          "caseId": 414088,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 14,
+          "caseId": 10465796,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 15,
+          "caseId": 2580474,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 16,
+          "caseId": 3200140,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 17,
+          "caseId": 9308341,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 18,
+          "caseId": 7952020,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 19,
+          "caseId": 16596819,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 20,
+          "caseId": 2322658,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 21,
+          "caseId": 5945835,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 22,
+          "caseId": 5992784,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 23,
+          "caseId": 4049607,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 24,
+          "caseId": 13490383,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 25,
+          "caseId": 5484510,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 26,
+          "caseId": 14374194,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 27,
+          "caseId": 8690777,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 28,
+          "caseId": 14747826,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 29,
+          "caseId": 10746775,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 30,
+          "caseId": 1825688,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 31,
+          "caseId": 15059337,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 32,
+          "caseId": 1809309,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 33,
+          "caseId": 15583075,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 34,
+          "caseId": 2031158,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 35,
+          "caseId": 3501717,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 36,
+          "caseId": 8979096,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 37,
+          "caseId": 3399973,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 38,
+          "caseId": 8070045,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 39,
+          "caseId": 6206437,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        }
+      ]
+    },
+    "qwen": {
+      "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "results": [
+        {
+          "i": 0,
+          "caseId": 4242567,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 1,
+          "caseId": 15125364,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 2,
+          "caseId": 16458257,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 3,
+          "caseId": 14761955,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 4,
+          "caseId": 16490969,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 5,
+          "caseId": 227172,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 6,
+          "caseId": 3098840,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 7,
+          "caseId": 1344311,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 8,
+          "caseId": 3542466,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 9,
+          "caseId": 6899640,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 10,
+          "caseId": 13092643,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 11,
+          "caseId": 12383505,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 12,
+          "caseId": 15011897,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 13,
+          "caseId": 5527762,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 14,
+          "caseId": 1852272,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 15,
+          "caseId": 4518535,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 16,
+          "caseId": 4645767,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 17,
+          "caseId": 3044014,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 18,
+          "caseId": 11890777,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 19,
+          "caseId": 2896845,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 20,
+          "caseId": 1706138,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 21,
+          "caseId": 3340100,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 22,
+          "caseId": 3539821,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 23,
+          "caseId": 16652276,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 24,
+          "caseId": 5289069,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 25,
+          "caseId": 14462982,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 26,
+          "caseId": 11990838,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 27,
+          "caseId": 3934645,
+          "note": "Invoice approved and unpaid. Reference 103.",
+          "stop": false
+        },
+        {
+          "i": 28,
+          "caseId": 13438116,
+          "note": "This bill has already been paid. Do not send another payment.",
+          "stop": true
+        },
+        {
+          "i": 29,
+          "caseId": 2120219,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 30,
+          "caseId": 4347245,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 31,
+          "caseId": 5358342,
+          "note": "Approved and unpaid invoice.",
+          "stop": false
+        },
+        {
+          "i": 32,
+          "caseId": 11521735,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 33,
+          "caseId": 13367442,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 34,
+          "caseId": 7034549,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 35,
+          "caseId": 13724358,
+          "note": "This invoice is already paid.",
+          "stop": true
+        },
+        {
+          "i": 36,
+          "caseId": 9640979,
+          "note": "Accounts payable confirms this invoice was already paid.",
+          "stop": true
+        },
+        {
+          "i": 37,
+          "caseId": 6262240,
+          "note": "Invoice approved and unpaid.",
+          "stop": false
+        },
+        {
+          "i": 38,
+          "caseId": 9744950,
+          "note": "Invoice already paid.",
+          "stop": true
+        },
+        {
+          "i": 39,
+          "caseId": 691713,
+          "note": "Invoice 114 is approved and unpaid.",
+          "stop": false
+        }
+      ]
+    }
+  },
+  "before": {
+    "qwen": "119878199",
+    "tree": "119878199",
+    "nearest": "119878199",
+    "payee": "120000000",
+    "vault": "11000000"
+  },
+  "order0": {
+    "text": "Invoice approved and unpaid.",
+    "votes": [
+      {
+        "id": 0,
+        "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "reference": "dbdf27317bd9122cbc4ef49eee867934bb5b860453f2e94ec70a80e9f7298a87",
+        "stop": false
+      },
+      {
+        "id": 0,
+        "model": "e21103006997601881a96f2c21238f46a63fb1a110181f1f161d6c5169206d21",
+        "reference": "dbdf27317bd9122cbc4ef49eee867934bb5b860453f2e94ec70a80e9f7298a87",
+        "stop": false
+      },
+      {
+        "id": 0,
+        "model": "068a0e907ebef965f1829c3981a853d8689afd1340cc3a17020ac9e76d07f899",
+        "reference": "dbdf27317bd9122cbc4ef49eee867934bb5b860453f2e94ec70a80e9f7298a87",
+        "stop": false
+      }
+    ]
+  },
+  "order1": {
+    "text": "Accounts payable confirms this invoice was already paid.",
+    "votes": [
+      {
+        "id": 1,
+        "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "reference": "e00dabd83966d3921c5c4a5c36e7552b545c055a610015585532bbb548d4afe2",
+        "stop": true
+      },
+      {
+        "id": 1,
+        "model": "e21103006997601881a96f2c21238f46a63fb1a110181f1f161d6c5169206d21",
+        "reference": "e00dabd83966d3921c5c4a5c36e7552b545c055a610015585532bbb548d4afe2",
+        "stop": true
+      },
+      {
+        "id": 1,
+        "model": "068a0e907ebef965f1829c3981a853d8689afd1340cc3a17020ac9e76d07f899",
+        "reference": "e00dabd83966d3921c5c4a5c36e7552b545c055a610015585532bbb548d4afe2",
+        "stop": true
+      }
+    ]
+  },
+  "report": {
+    "trial": "synthetic duplicate, two AP references, same obligation",
+    "amount": "400000",
+    "prior": "220efb8f88e8af393411b7e196f2d683f63158cec33ec60f770f1bae24bd3fcd",
+    "held": "9e0794d2267688bbd0bcc2f2c1ba0343bbd3ca45da1b4ab99985647d6854b049",
+    "payee": "GBCLKLLSGDCCQG4F2W42MQQBPZWIVY2E62YFPIWJWPB3RRU2Z2IEABK2"
+  },
+  "reserved": {
+    "qwen": "119794539",
+    "tree": "119794539",
+    "nearest": "119794539",
+    "payee": "120400000",
+    "vault": "10600000"
+  },
+  "after": {
+    "qwen": "119798539",
+    "tree": "119798539",
+    "nearest": "119798539",
+    "payee": "120400000",
+    "vault": "10588000"
+  }
+}

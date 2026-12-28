@@ -5,7 +5,7 @@ cargo fmt --all -- --check
 cargo build --locked --workspace --exclude immune-v7 --exclude immune-v8 --exclude immune-v9 --exclude immune-v10 --target wasm32v1-none --release >build.log 2>&1
 cargo build --locked -p immune-v7 -p immune-v8 -p immune-v9 -p immune-v10 --target wasm32v1-none --release >>build.log 2>&1
 dir=${CARGO_TARGET_DIR:-target}
-for name in immune_pilot immune_rewards immune_shadow immune_proof immune_v7 immune_v8; do cmp "$dir/wasm32v1-none/release/$name.wasm" "$name.wasm"; done
+for name in immune_pilot immune_rewards immune_shadow immune_proof immune_v7 immune_v8 immune_v11; do cmp "$dir/wasm32v1-none/release/$name.wasm" "$name.wasm"; done
 stellar contract optimize --wasm "$dir/wasm32v1-none/release/immune_v9.wasm" --wasm-out "$dir/immune_v9.opt.wasm"
 cmp "$dir/immune_v9.opt.wasm" immune_v9.wasm
 stellar contract optimize --wasm "$dir/wasm32v1-none/release/immune_v10.wasm" --wasm-out "$dir/immune_v10.opt.wasm"

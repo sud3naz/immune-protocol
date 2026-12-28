@@ -59,7 +59,7 @@ const config = JSON.stringify(
       immune: {
         command: "node",
         args: ["/ABSOLUTE/PATH/immune-guardian/dist/mcp.js"],
-        env: { IMMUNE_ALLOW_SUBMIT: "0", IMMUNE_ALLOW_ARENA: "0", IMMUNE_ALLOW_PROOF: "0" },
+        env: { IMMUNE_ALLOW_SUBMIT: "0", IMMUNE_ALLOW_ARENA: "0", IMMUNE_ALLOW_PROOF: "0", IMMUNE_ALLOW_V11: "0" },
       },
     },
   },
@@ -178,11 +178,22 @@ const guides = {
       ${snippet(install)}`,
     ],
     [
+      "guardian11",
+      "Join the V11 Testnet vault",
+      `
+      <p>Check the separate voting pilot without a wallet. The four archived invoices have closed. Read V11.md in the kit for signing, model setup and the next open invoice.</p>
+      ${snippet("node v11/participant.mjs status\nnode v11/audit.mjs --offline\nnode v11/audit.mjs")}
+      <p>The exam uses public synthetic notes. Three guardians split 12,000 test stroops. Each paid more in voting fees than their share. In a second run, a separate local account covered fees for two guardians. A bookkeeper must attest to the duplicate before the vault reserves the reward.</p>
+      <p>To try your own model, configure a local OpenAI-compatible server, then replace MODEL_NAME. These commands create an isolated Testnet key and submit three public transactions.</p>
+      ${snippet("node v11/participant.mjs init --confirm\nexport IMMUNE_MODEL=MODEL_NAME\nnode v11/participant.mjs qualify --confirm\nnode v11/participant.mjs paper")}
+      <p>Passing gives your account a vote for 14 days. An open order is required. See the <a href="trial11.json">first run</a> and <a href="sponsored11.json">sponsored run</a> for transaction IDs and fees.</p>`,
+    ],
+    [
       "configure",
       "Configure your client",
       `
       <p>In Claude Desktop, open Settings → Developer → Edit Config. For an existing configuration, merge only the <code>immune</code> entry into <code>mcpServers</code>.</p>
-      <p>Replace <code>/ABSOLUTE/PATH</code> with the path to the parent folder of <code>immune-guardian</code>. Leave all three permissions at <code>0</code>.</p>
+      <p>Replace <code>/ABSOLUTE/PATH</code> with the path to the parent folder of <code>immune-guardian</code>. Leave all four permissions at <code>0</code>.</p>
       ${snippet(config, "MCP configuration", "json")}
       <p>Restart the client and find the <code>immune</code> server. The client starts Node locally. Reading receipts still requires Testnet access.</p>`,
     ],

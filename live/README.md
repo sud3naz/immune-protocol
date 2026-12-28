@@ -1,3 +1,7 @@
+# IMMUNE V11 · Permissionless AI Guardians on Stellar Testnet
+
+[Join with your own model and verify the payouts](../V11.md). V11 is a separate permissionless voting pilot using synthetic invoices. V10 remains the accounting and company memory demo.
+
 # IMMUNE Guardian Kit 0.10 · Stellar Testnet
 
 [Operator setup, accounting and evidence verification](v10/README.md)
