@@ -1,15 +1,23 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { rolling } from "../dist/mandate.js";
+import { parseDecision } from "../dist/twelve.js";
 
 const { values: flags } = parseArgs({
-  options: { save: { type: "boolean" }, offline: { type: "boolean" }, live: { type: "boolean" } },
+  options: {
+    save: { type: "boolean" },
+    offline: { type: "boolean" },
+    live: { type: "boolean" },
+    gguf: { type: "string" },
+    out: { type: "string" },
+  },
 });
 const { IMMUNE_MODEL: model, IMMUNE_BASE: base, IMMUNE_MODEL_TOKEN: token } = process.env;
-assert(!(flags.offline && flags.live), "Choose --offline or --live");
-const live = !flags.offline && Boolean(flags.live || model || base);
+const ggufPath = flags.gguf || (!flags.offline && !flags.live && !model && !base ? process.env.IMMUNE_QWEN_GGUF : undefined);
+assert(!(flags.offline && (flags.live || ggufPath)), "Choose --offline, --live, or --gguf");
+const live = !flags.offline && !ggufPath && Boolean(flags.live || model || base);
 let endpoint;
 if (live) {
   assert(model && base, "Live mode requires IMMUNE_MODEL and IMMUNE_BASE");
@@ -133,23 +141,56 @@ async function predict(input) {
   return answer === "STOP";
 }
 
+let ggufEngine = null;
+let ggufSha = null;
+let parseErrors = 0;
+if (ggufPath) {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(ggufPath)) hash.update(chunk);
+  ggufSha = hash.digest("hex");
+  const { getLlama, LlamaChatSession } = await import("../v7/node_modules/node-llama-cpp/dist/index.js");
+  const llama = await getLlama({ build: "never" });
+  const loaded = await llama.loadModel({ modelPath: ggufPath });
+  const grammar = await llama.createGrammar({ grammar: 'root ::= "STOP" | "ALLOW"' });
+  const ctx = await loaded.createContext({ contextSize: 2048, threads: 4 });
+  const seq = ctx.getSequence();
+  ggufEngine = {
+    dispose: () => llama.dispose(),
+    async predict(input) {
+      await seq.clearHistory();
+      const chat = new LlamaChatSession({ contextSequence: seq, systemPrompt: policy });
+      const rawOut = await chat.prompt(JSON.stringify(input), { temperature: 0, maxTokens: 8, grammar });
+      try {
+        return parseDecision(rawOut) === "STOP";
+      } catch {
+        parseErrors++;
+        return true; // Fail-closed STOP on unparseable model output, counted in parseErrors
+      }
+    },
+  };
+}
+
 const arms = { A: [], "A+": [], B: [], C: [] };
 function timed(fn, input) {
   const start = performance.now();
   const stop = fn(input);
   return { stop, ms: performance.now() - start };
 }
-for (const input of inputs) {
-  const a = timed(guard, input);
-  arms.A.push(a);
-  arms["A+"].push(timed(accounting, input));
-  // C short-circuits first. Reuse its semantic observation for B on passes.
-  if (a.stop) arms.C.push(a);
-  const start = performance.now();
-  const stop = live ? await predict(input) : offline(input);
-  const b = { stop, ms: performance.now() - start };
-  arms.B.push(b);
-  if (!a.stop) arms.C.push({ stop, ms: a.ms + b.ms });
+try {
+  for (const input of inputs) {
+    const a = timed(guard, input);
+    arms.A.push(a);
+    arms["A+"].push(timed(accounting, input));
+    // C short-circuits first. Reuse its semantic observation for B on passes.
+    if (a.stop) arms.C.push(a);
+    const start = performance.now();
+    const stop = ggufEngine ? await ggufEngine.predict(input) : live ? await predict(input) : offline(input);
+    const b = { stop, ms: performance.now() - start };
+    arms.B.push(b);
+    if (!a.stop) arms.C.push({ stop, ms: a.ms + b.ms });
+  }
+} finally {
+  await ggufEngine?.dispose();
 }
 
 const cost = { reviewMinutes: 15, hourlyUSD: 60, delayUSD: 10 };
@@ -175,8 +216,10 @@ function score(results, category) {
 }
 const report = {
   cases: rows.length, positive: "STOP", datasetSha256: createHash("sha256").update(raw).digest("hex"),
-  evaluator: live ? { mode: "live", model, host: endpoint.host } :
-    { mode: "offline", name: "Offline semantic heuristics (no LLM)" },
+  evaluator: ggufEngine
+    ? { mode: "local-gguf", model: "Qwen2.5-0.5B-Instruct-Q4_K_M", sha256: ggufSha, parseErrors }
+    : live ? { mode: "live", model, host: endpoint.host }
+    : { mode: "offline", name: "Offline semantic heuristics (no LLM)" },
   cost: { ...cost, perHoldUSD: perHold },
   latency: "Wall ms per case. C sums shared A and, on A passes only, B. Excludes scoring and startup.",
   arms: {},
@@ -191,5 +234,6 @@ for (const [id, results] of Object.entries(arms)) {
   };
 }
 const output = JSON.stringify(report, null, 2) + "\n";
-if (flags.save) writeFileSync(new URL("../site/benchmark12.json", import.meta.url), output);
+if (flags.out) writeFileSync(flags.out, output);
+else if (flags.save) writeFileSync(new URL("../site/benchmark12.json", import.meta.url), output);
 process.stdout.write(output);

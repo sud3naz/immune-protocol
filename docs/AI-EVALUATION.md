@@ -75,6 +75,15 @@ In the [V11 trial](../live/site/trial11.json) the local Qwen participant scored 
 
 Both paid examples slipped through. Qualification demonstrated performance on the exam templates. Four extra notes are too few to estimate field performance. Keep mandatory policy checks independent of a model's confidence and measure errors after qualification.
 
+## Local 0.5B LLM control (`Qwen2.5-0.5B-Instruct` on all 96 cases)
+
+We also ran the pinned local `Qwen2.5-0.5B-Instruct-Q4_K_M` GGUF model (`74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`) across all 96 V12 cases via `node v12/benchmark.mjs --gguf ... --out site/benchmark12-qwen.json` ([report](../live/site/benchmark12-qwen.json)):
+
+- **Unconstrained output:** 95/96 responses failed strict `STOP`/`ALLOW` parsing (chatty prose), confirming why fail-closed parsing (`parseDecision`) and structured decoding are required.
+- **Grammar-constrained (`root ::= "STOP" | "ALLOW"`, 0 parse errors, mean `265.5 ms`/case):** Qwen2.5-0.5B predicted `STOP` on **96/96** cases (**48 TP, 48 FP, 0 TN, 0 FN**, Precision `50.00%`, Recall `100.00%`, Specificity **`0.00%`**, F1 `66.67%`, false-hold cost `$1,200`).
+
+**Architectural conclusion:** A 0.5B model that scored 40/40 on V11's 8-template exam collapses to indiscriminate `always-STOP` on structured multi-field corporate invoices. V12's balanced blind exam (`min_pos` and `min_neg`) and live specificity cutoff (`S < 70%`) are designed specifically to reject and disqualify models with this failure mode before they can cause false payment holds.
+
 ## Reproduce or run a live model
 
 From a V12 checkout with Node 24+ and npm, run
