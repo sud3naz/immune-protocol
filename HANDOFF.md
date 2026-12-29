@@ -1,3 +1,5 @@
+> **Arşiv** · Bu devir notu önceki V13 deneyine aittir. Güncel NOVA ve Reconcile sürümü için [ana sayfaya](README.md) ve [başvuru kılavuzuna](SUBMISSION.md) bakın.
+
 # IMMUNE V13 · Proje devri
 
 **Stellar Testnet** · `feat/v13-financial-intelligence` · [Durum kaydı](docs/v13/state.json) · [Çalıştırma kılavuzu](V13.md) · [Bağımsız değerlendirmeler](docs/v13/AGENT-REVIEWS.md)
