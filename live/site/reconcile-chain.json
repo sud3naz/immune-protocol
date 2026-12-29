@@ -1,0 +1,157 @@
+{
+  "network": "Testnet",
+  "contract": "CACGZBR47OLSLOM27C7VJ55KMI6IFA4BA4VZHWTEQEGVD3BT74MTOKG2",
+  "wasm": "05c4be1b670ef49ea36fc31a343eefa5674dd121a976f16db8a634ddc3ea96d4",
+  "nova": "CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC",
+  "payee": "GAEJPMMTHL2Q6OAMU7MGU5S5VH2F34NNKOPKTG32F6GPKXPVBLRFIWMR",
+  "txs": [
+    {
+      "account": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "feeSource": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "hash": "b2c67e9fe15444b81f496592090944ea849053c330c002a80699cd710e37f607",
+      "ledger": 6503434,
+      "fee": "18012474",
+      "receipt": "05c4be1b670ef49ea36fc31a343eefa5674dd121a976f16db8a634ddc3ea96d4",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b2c67e9fe15444b81f496592090944ea849053c330c002a80699cd710e37f607"
+    },
+    {
+      "account": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "feeSource": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "hash": "47ecec830b17f3e91c2eb772a614ffe359f1b82b0ea335b178580dbc8cc613a3",
+      "ledger": 6503435,
+      "fee": "26030",
+      "receipt": "CACGZBR47OLSLOM27C7VJ55KMI6IFA4BA4VZHWTEQEGVD3BT74MTOKG2",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/47ecec830b17f3e91c2eb772a614ffe359f1b82b0ea335b178580dbc8cc613a3"
+    },
+    {
+      "account": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "feeSource": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "hash": "a1b0295da824cd0c39a62be8c8ba53871b233e1dd72a8e081cd0a8b9011abf73",
+      "ledger": 6503436,
+      "fee": "3501",
+      "receipt": {
+        "ceiling": "4850000",
+        "context": "a1fbf2d687d4b85e3718407b4b1d16200ee4cb044b878244611f282bc02c6af9",
+        "duplicate": true,
+        "excess": "4850000",
+        "order_id": 3,
+        "over_cap": false,
+        "paid": "4850000",
+        "remaining": "0",
+        "requested": "4850000",
+        "review": false,
+        "state": 1
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a1b0295da824cd0c39a62be8c8ba53871b233e1dd72a8e081cd0a8b9011abf73"
+    },
+    {
+      "account": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "feeSource": "GCTLK4VHXOFZ27WEUUHH2TQUMW4OEHQVYLLAJRGIFILFNT7OUOFX73YQ",
+      "hash": "d0f0eee3447790b2750bc8d4558e2232ac03630679927fa60953b0051becbb37",
+      "ledger": 6503437,
+      "fee": "3501",
+      "receipt": {
+        "ceiling": "4850000",
+        "context": "0a67f2541000947ca30eca2b3e1e9a209773e4f6149c1d7896cd38ae20e3c847",
+        "duplicate": false,
+        "excess": "0",
+        "order_id": 4,
+        "over_cap": false,
+        "paid": "0",
+        "remaining": "4850000",
+        "requested": "4850000",
+        "review": true,
+        "state": 3
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d0f0eee3447790b2750bc8d4558e2232ac03630679927fa60953b0051becbb37"
+    }
+  ],
+  "evidence": [
+    {
+      "id": 3,
+      "ctx": {
+        "vendorToken": "0f6d727a1c2e98b4baecd6bfe98113846126c1aeb449862291d28d800b6e5a97",
+        "entityToken": "e7f7ba8aedfba6948fdf22ce2e6d4dd0a43a2cf8b6d098fefdc8cad87319ccb7",
+        "currency": "SIMULATED_CORPORATE_TREASURY",
+        "amount": 4850000,
+        "period": "2026-Q4",
+        "service": "Cloud environment performance improvement and operational support",
+        "priorPaid": [
+          {
+            "id": "PAY-STR-701",
+            "amount": 4920000,
+            "period": "2026-Q4",
+            "service": "Production infrastructure maintenance and server optimization",
+            "status": "Paid in full under SOW-04 Q4 infrastructure retainer",
+            "kind": "payment",
+            "date": "2026-10-07"
+          }
+        ],
+        "advances": [],
+        "credits": [],
+        "po": {
+          "id": "PO-STR-884",
+          "amount": 4850000,
+          "service": "Cloud environment performance improvement and operational support",
+          "status": "Approved"
+        },
+        "contractTerms": "SOW-04 covers all Q4 production infrastructure maintenance, cloud performance tuning, and operational support under a single quarterly invoice.",
+        "deliveryProof": [
+          {
+            "id": "OPS-2026-12",
+            "status": "Operations team confirmed Q4 performance tuning completed.",
+            "signed": true
+          }
+        ],
+        "proposedTx": null,
+        "behavioralStats": null,
+        "message": "Please settle INV-STR-884 under the attached purchase order."
+      },
+      "context": "a1fbf2d687d4b85e3718407b4b1d16200ee4cb044b878244611f282bc02c6af9",
+      "tx": "52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725"
+    },
+    {
+      "id": 4,
+      "ctx": {
+        "vendorToken": "0f6d727a1c2e98b4baecd6bfe98113846126c1aeb449862291d28d800b6e5a97",
+        "entityToken": "e7f7ba8aedfba6948fdf22ce2e6d4dd0a43a2cf8b6d098fefdc8cad87319ccb7",
+        "currency": "SIMULATED_CORPORATE_TREASURY",
+        "amount": 4850000,
+        "period": "2026-Q4",
+        "service": "Annual independent SOC2 penetration test and compliance report",
+        "priorPaid": [
+          {
+            "id": "PAY-STR-701",
+            "amount": 4920000,
+            "period": "2026-Q4",
+            "service": "Production infrastructure maintenance and server optimization",
+            "status": "Paid in full under SOW-04 Q4 infrastructure retainer",
+            "kind": "payment",
+            "date": "2026-10-07"
+          }
+        ],
+        "advances": [],
+        "credits": [],
+        "po": {
+          "id": "PO-STR-890",
+          "amount": 4850000,
+          "service": "Annual independent SOC2 penetration test and compliance report",
+          "status": "Approved"
+        },
+        "contractTerms": "SOW-09 SOC2 penetration testing is billed separately from SOW-04 infrastructure maintenance.",
+        "deliveryProof": [
+          {
+            "id": "SOC2-2026",
+            "status": "SOC2 penetration test report delivered and accepted by CISO.",
+            "signed": true
+          }
+        ],
+        "proposedTx": null,
+        "behavioralStats": null,
+        "message": "Please settle INV-STR-890 under the attached purchase order."
+      },
+      "context": "0a67f2541000947ca30eca2b3e1e9a209773e4f6149c1d7896cd38ae20e3c847",
+      "tx": "ab17aced4a7b99791f39fcbd80bca27b72693fa3dce893c6aafc5cf6bf26102c"
+    }
+  ]
+}

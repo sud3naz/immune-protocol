@@ -16,6 +16,9 @@ files.extend(Path(f) for f in [
  'v12/participant.mjs', 'v12/playground.mjs', 'v12/audit.mjs', 'v12/benchmark.mjs', 'v12/dataset.json',
  'site/twelve.json', 'site/trial12.json', 'site/archive12.json', 'site/benchmark12.json',
 ])
+files.extend(Path('nova').glob('match*'))
+files.extend(Path('site').glob('reconcile*.json'))
+files.extend([Path('site/match-policy.js'),Path('site/match-compare.js'),Path('nova/audit-reconcile.mjs'), Path('nova/reconcile-chain.mjs')])
 for d in ('src','dist','python','tests','v7','v8','v9','v10'):
  files.extend(f for f in Path(d).iterdir() if f.suffix in {'.ts','.js','.py','.mjs'})
 # Never package a partial Testnet run.
@@ -27,7 +30,7 @@ if evidence.is_file() and json.loads(evidence.read_text()).get('complete') is Tr
 from io import BytesIO
 output=BytesIO()
 with ZipFile(output,'w',ZIP_DEFLATED) as kit:
- for name in ('immune_v13_val.wasm', 'immune_v13_nova.wasm'):
+ for name in ('immune_reconcile.wasm', 'immune_v13_val.wasm', 'immune_v13_nova.wasm'):
   kit.write('../'+name,'immune-guardian/'+name)
  if Path('../V13.md').is_file():
   kit.write('../V13.md','immune-guardian/V13.md')

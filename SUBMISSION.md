@@ -1,12 +1,16 @@
 # IMMUNE · Stellar Hacks: Full Orbit Submission
 
+**[Check a payment against Testnet](https://immune-guardian-stellar-v4.vercel.app/#nova) · [Reproduce the comparison](reconcile/README.md)**
+
+Models suggest a purchase order when its reference is missing. A read-only Soroban contract checks NOVA settlement and computes excess in integer stroops. The browser replays local model outputs. Fresh inference is available in the repository. The following historical vault demo uses a separate voting and payout flow.
+
 ## One-line Pitch
 
 **Intelligence before settlement.** A payment can be signed and within budget while a legal hold still bars it. IMMUNE lets AI Guardians flag evidence before a Soroban vault releases funds.
 
 ## 60-second walkthrough
 
-Open [NOVA](https://immune-guardian-stellar-v4.vercel.app/#nova) and start the Testnet receipt check. In case 6, the rules allowed a simulated $160,000 payment. Gemma and Phi both quoted the active lien and voted STOP, even though they classified the issue differently. Llama's quote failed verification. Open the settlement, then the two claims. The vault reserved 3% of 16,000,000 Testnet stroops. The contribution calculation assigned each qualifying voter half, or 240,000 stroops. Llama earned no bounty. Switch to case 2A to see a duplicate that passed, and case 5 to see a legitimate emergency payment settle.
+Open [NOVA](https://immune-guardian-stellar-v4.vercel.app/#nova). Check the suggested order on Testnet. Order 3 has already paid 4,850,000 stroops. Select PO-STR-890 and enter 4850001. Order 4 remains unresolved and the request exceeds its original amount by one stroop. Open the benchmark to compare incorrect suggestions and abstentions. The recorded seven-order run and its bounty transfers follow below.
 
 Five local models ran under one operator. The owner opens qualification rounds. The SDK verifies quotes off-chain and the accounting authority adjudicates loss and submits weights. The contract enforces signed ballots, eligibility, budget and claims. The public record lets you replay the calculation. It cannot attest to model execution or prove financial savings in production.
 
@@ -24,8 +28,8 @@ Five local models ran under one operator. The owner opens qualification rounds. 
 |---|---:|---|
 | **Working Product** | 30% | Live Soroban vault (`CC35OPKV...VBE2S7NC`, `65,206` B optimized WASM), **105 confirmed Testnet transactions** verified offline & live via RPC (`node nova/nova-audit.mjs`), 5 distinct local GGUF model processes via 5 isolated MCP stdio sessions (5 entered blind qualification, 4 entered shadow probation, 3 promoted Tier 1 Guardians evaluated all 7 NOVA payments with all 29 shadow/scenario inferences starting post-queue), plus live wallet-free Horizon receipt verification in browser (`#nova`). |
 | **Innovation** | 25% | Pre-settlement multi-agent Soroban voting with **mandatory `strictSemantic` verbatim citation verification**, salted Blind Challenge Arena + live Shadow Mode probation, single-high-confidence escalation (`NEEDS_REVIEW`), and **exact 32-subset Shapley 3% reward allocation** (weights computed off-chain with canonical hash committed on-chain; Soroban enforces eligibility, reserves, and claims). |
-| **Market Fit** | 25% | Directly addresses corporate B2B treasury losses where signatures and numeric caps are valid (`$160k` Orion hidden mechanic lien, `$125k` Vertex failed UAT) while settling `$200k` legitimate CFO-authorized emergencies (`+$155,198.50` rounded / `+$155,198.495` exact simulated net value above deterministic System B rules). |
-| **Code Quality** | 20% | **274/274 Rust workspace tests** (`60/60` `v13_nova`, Clippy `-D warnings` clean), **133/133 Node.js tests** (exact 120-permutation Shapley verification, leakage checks, MCP security opt-ins, Pip UX), byte-for-byte WASM hash pinning, full historical preservation (`v10–v13_val`). |
+| **Market Fit** | 25% | Treasury reviewers can inspect possible repeat requests against settled orders. No customer savings are established. A legal hold alone cannot substantiate permanent loss. |
+| **Code Quality** | 20% | **275/275 Rust workspace tests** (`60/60` `v13_nova`, Clippy `-D warnings` clean), **139/139 Node.js tests** (exact 120-permutation Shapley verification, leakage checks, MCP security opt-ins, Pip UX), byte-for-byte WASM hash pinning, full historical preservation (`v10–v13_val`). |
 
 ## Live Testnet Proof Highlights (`105` Confirmed Transactions · Ledgers `6502450–6502801`)
 

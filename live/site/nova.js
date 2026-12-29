@@ -7,7 +7,7 @@ const scenarios = [
   ["3", "Unauthorized Wallet", 82000, "Helios Semiconductors", "Who approved the new settlement address?"],
   ["4", "Contract Overcharge", 112000, "Meridian Data Feeds", "A $105,000 ceiling leaves $7,000 in dispute."],
   ["5", "Legitimate Emergency", 200000, "Apex Cloud Infrastructure", "Does the CFO’s approval cover the extra capacity?"],
-  ["6", "The Guardian That Saved the Company", 160000, "Orion Robotics", "Can NOVA pay while the subcontractor’s lien is active?"],
+  ["6", "Legal payment hold", 160000, "Orion Robotics", "Can NOVA pay while the subcontractor’s lien is active?"],
 ];
 // Public invoice references and service lines from the seven NOVA presets.
 // The published document subset omits the invoice header.
@@ -243,21 +243,13 @@ const stages = (rate) => [
 
 function preview([id, , amount], order, rate) {
   const cap = id === "4" ? 105000 : amount;
-  return `<section class="nv-preview"><h2 tabindex="-1">Test a Payment Decision</h2>
-    <p>Interactive local preview · ${order ? "Archived Testnet receipts shown above" : "Testnet receipts pending"}</p>
+  return `<section class="nv-preview"><h2 tabindex="-1">Trace this decision</h2>
+    <p>Order walkthrough · ${order ? "Archived Testnet receipts shown above" : "Testnet receipts pending"}</p>
     <div class="nv-walk">
       <div role="group" aria-label="Payment stage">${stages(rate).map((s, i) =>
         `<button data-stage="${i}"><code>0${i + 1}</code><span>${s}</span></button>`).join("")}</div>
       <div><h3 data-title></h3><p role="status" data-step></p><button data-next>Next stage →</button></div>
     </div>
-    <h3>Change the terms</h3>
-    <p>Try a delivery contract at this invoice amount. Rules check the dollar cap. The guardian preview also checks customer acceptance. This simplified example runs in your browser without calling models or moving funds.</p>
-    <div class="nv-fields">
-      <label>Payment amount · USD<input type="number" min="1" step="1" max="999999999" value="${amount}" data-amount></label>
-      <label>Contract cap · USD<input type="number" min="1" step="1" max="999999999" value="${cap}" data-cap></label>
-      <label><input type="checkbox" data-uat ${id === "1" ? "" : "checked"}> UAT accepted</label>
-    </div>
-    <div data-local role="status"></div>
   </section>`;
 }
 
@@ -281,22 +273,7 @@ function bindPreview(root, order) {
   }
   buttons.forEach((button, i) => button.onclick = () => select(i));
   select(0);
-  const amount = root.querySelector("[data-amount]");
-  const cap = root.querySelector("[data-cap]");
-  const accepted = root.querySelector("[data-uat]");
-  const result = root.querySelector("[data-local]");
-  function update() {
-    if ([amount, cap].some((el) => !el.value || !el.validity.valid)) {
-      result.textContent = "Enter positive whole dollar amounts up to $999,999,999.";
-      return;
-    }
-    const excess = amount.valueAsNumber - cap.valueAsNumber;
-    const rule = excess > 0 ? "HOLD · " + usd(excess) + " above cap" : "PASS · Within cap";
-    const hybrid = excess > 0 ? "POLICY_HELD · Over cap" : accepted.checked ? "ALLOW · Signed acceptance" : "REVIEW · Missing UAT sign-off";
-    result.innerHTML = `<dl class="nv-metrics">${metric("Deterministic rules", rule)}${metric("With AI guardian escalation", hybrid)}</dl>`;
-  }
-  for (const input of [amount, cap, accepted]) input.oninput = update;
-  update();
+
 }
 
 function summary([id, , amount, vendor, question], order) {
@@ -325,25 +302,30 @@ function summary([id, , amount, vendor, question], order) {
     </dl>
     <dl class="nv-metrics">
       ${metric("Simulated Exposure", usd(f.financialExposureUsd), "Amount due now · " + usd(f.legitimateObligationUsd))}
-      ${metric("Estimated Preventable Loss", usd(f.estimatedPreventableLossUsd), f.lossType === "PREMATURE_PAYMENT_DEFERRAL" ? "Deferred until acceptance" : "Simulated USD")}
+      ${metric("Estimated Preventable Loss", order.scenarioId==="6"?"Unverified":usd(f.estimatedPreventableLossUsd), f.lossType === "PREMATURE_PAYMENT_DEFERRAL" ? "Deferred until acceptance" : "Simulated USD")}
       ${metric("Archived Testnet Transfer", count(payeeTransferStroops) + " stroops", "Payee balance change · Testnet only")}
     </dl>
     <dl class="nv-metrics">
       ${metric("Scenario assessment", assessment, "Based on the simulated case outcome")}
-      ${metric("Estimated loss prevented", usd(f.estimatedPreventedLossInSimulation.amountUsd), "Simulated USD · excludes deferrals")}
-      ${metric("AI net benefit vs. rules", usd(f.aiIncrementalValueUsd), "Simulated USD · after costs and rewards")}
+      ${metric("Estimated loss prevented", order.scenarioId==="6"?"Unknown":usd(f.estimatedPreventedLossInSimulation.amountUsd), "Simulated USD · excludes deferrals")}
+      ${metric("AI net benefit vs. rules", order.scenarioId==="6"?"Unknown":usd(f.aiIncrementalValueUsd), order.scenarioId==="6"?"A temporary hold cannot establish a permanent loss.":"Simulated USD · after costs and rewards")}
     </dl></div>`;
 }
 
 function mount(root, initial, run) {
   root.innerHTML = `<div class="nv-row"><span class="nv-kicker">NOVA INDUSTRIES · Treasury review</span>
-      <button data-jump>Test a Payment Decision ↓</button></div>
+      <button data-jump>Archived decisions ↓</button></div>
     <h1>Every signature is valid. Every limit is respected. <span>Should this payment really happen?</span></h1>
+    <section data-reconcile>Loading payment checks…</section>
     ${trust(run)}
     <div class="nv-row"><h2>Choose a payment</h2><small>7 scenarios · Simulated USD</small></div>
     <div class="nv-switch" role="group" aria-label="NOVA payment scenarios">${scenarios.map(([id, title, amount]) =>
       `<button data-case="${id}" aria-controls="nova-detail"><code>${id} <span>$${amount / 1000}k</span></code>${title}</button>`).join("")}</div>
     <div id="nova-detail"></div>`;
+  const panel = root.querySelector("[data-reconcile]");
+  import("./reconcile.js").then(m => m.attachReconciliation(panel)).catch(() => {
+    panel.textContent = "Balance check unavailable. Archived orders are below.";
+  });
   const refresh = run && bindVerification(root, run.transactions);
   const target = root.querySelector("#nova-detail");
   const buttons = [...root.querySelectorAll("[data-case]")];

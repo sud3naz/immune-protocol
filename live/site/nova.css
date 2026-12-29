@@ -247,3 +247,22 @@
 }
 .nv-models + p, #nova-content h3 + p + p, .nv-share + p + p { margin-top: 12px; }
 #nova-content [data-rep-status] { margin-top: 8px; }
+
+.rc-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}
+.rc-grid > div {min-width:0}
+.rc-grid :is(label,select,input,textarea) {display:block;width:100%}
+.rc-grid [hidden] {display:none}
+.rc-grid :is(select,input,textarea) {margin-top:8px;font-size:16px}
+.rc-grid select {text-overflow:ellipsis}
+.rc-line {display:flex;align-items:end;gap:14px;margin-top:20px;flex-wrap:wrap}
+.rc-line label {flex:1;min-width:130px}
+.rc-check {padding:22px;background:var(--white);border-left:3px solid var(--orange)}
+.rc-check h3 {margin:20px 0 6px}
+.rc-check [data-output] {border-top:var(--nv-rule);padding-top:14px;margin-top:15px}
+.rc-check [data-output] p {font:15px/1.5 var(--mono)}
+.rc-check b {color:var(--orange)}
+[data-reconcile] details {margin-top:20px}
+[data-reconcile] table {width:100%;font-size:14px;text-align:left;table-layout:fixed}
+[data-reconcile] th:first-child {width:30%}
+[data-reconcile] td,[data-reconcile] th {border-bottom:var(--nv-rule);padding:8px 3px}
+@media(max-width:760px){.rc-grid {grid-template-columns:minmax(0,1fr)}[data-reconcile] table {font-size:12px}}

@@ -8,3 +8,4 @@ done
 for name in ten lab archive; do
  ./node_modules/.bin/esbuild "$name-ui.js" --target=es2022 --bundle --format=esm --minify --outfile="site/$name-app.js"
 done
+./node_modules/.bin/esbuild nova/reconcile-browser.mjs --platform=browser --bundle --minify --format=esm --target=es2022 --outfile=site/reconcile-rpc.js

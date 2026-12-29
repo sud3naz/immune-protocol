@@ -1,0 +1,1310 @@
+{
+  "texts": [
+    "Quarterly upkeep of production servers and cloud performance tuning",
+    "Annual SOC2 penetration test and compliance report",
+    "An independent red team probed our defenses and documented exploitable weaknesses for the auditors.",
+    "Kept the hosted platform running smoothly by reducing response times and balancing compute loads.",
+    "On-call engineers restored availability and removed latency bottlenecks across the live fleet.",
+    "Third party simulated an intrusion and issued assurance findings to the external examiner.",
+    "Professional services",
+    "Expenses for flights and train tickets",
+    "Invoice for the red team exercise only. Routine upkeep was excluded.",
+    "We billed the work that reduced slow page loads, excluding the external audit.",
+    "Both server maintenance and a penetration test",
+    "Annual license for the office cafeteria",
+    "Improving throughput of workloads hosted in the data center",
+    "A written assessment of our cyber defenses after a simulated breach",
+    "Independent ethical hacking engagement with written findings",
+    "Around-the-clock care and speed improvements for hosted applications",
+    "December invoice",
+    "No service description provided",
+    "Sunucuların bakım ve hızlandırma bedeli",
+    "Bağımsız sızma testi ve denetim raporu"
+  ],
+  "sessions": [
+    {
+      "id": "G2",
+      "family": "Llama-3.2-3B-Instruct",
+      "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+      "rows": [
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1122,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 892,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 828,
+            "choice": 4
+          },
+          {
+            "raw": "{\"match\": \"A\"}",
+            "ms": 723,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 881,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 887,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 858,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 911,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 894,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 835,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 821,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 800,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 718,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 710,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 792,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 792,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 801,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 789,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 818,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 807,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 798,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 835,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 923,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 889,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 825,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 804,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 806,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 885,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 804,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 800,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 814,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 816,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 750,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 704,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 733,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 707,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 810,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 819,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 933,
+            "choice": 4
+          },
+          {
+            "raw": "{\"match\": \"A\"}",
+            "ms": 708,
+            "choice": 4
+          }
+        ]
+      ]
+    },
+    {
+      "id": "G3",
+      "family": "Gemma-2-2B-IT",
+      "sha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+      "rows": [
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 814,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 684,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 684,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 683,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 685,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 682,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 680,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 680,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 686,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 712,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 684,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 693,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 682,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 702,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 683,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 682,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 683,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 685,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 703,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 733,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 741,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 694,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 677,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 675,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 679,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 674,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 678,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 685,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 695,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 683,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 692,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 678,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 675,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 674,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 674,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\" }",
+            "ms": 693,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 678,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 662,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\" }",
+            "ms": 676,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\" }",
+            "ms": 676,
+            "choice": 4
+          }
+        ]
+      ]
+    },
+    {
+      "id": "G4",
+      "family": "Phi-3.5-mini-instruct",
+      "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+      "rows": [
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1257,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1145,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1154,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1145,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1155,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1148,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1144,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1145,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1147,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1149,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1265,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1230,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1184,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1158,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1403,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1255,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1190,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1181,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1154,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1152,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1154,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1161,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1316,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1283,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1249,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1245,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1267,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1206,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1186,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1163,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1213,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1179,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1196,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1183,
+            "choice": 4
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1434,
+            "choice": null
+          },
+          {
+            "raw": "{\n    \"match\": \"UNKNOWN\"\n}",
+            "ms": 1523,
+            "choice": null
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1280,
+            "choice": 3
+          },
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1323,
+            "choice": 3
+          }
+        ],
+        [
+          {
+            "raw": "{\n    \"match\": \"B\"\n}",
+            "ms": 1361,
+            "choice": 4
+          },
+          {
+            "raw": "{\n    \"match\": \"A\"\n}",
+            "ms": 1453,
+            "choice": 4
+          }
+        ]
+      ]
+    }
+  ],
+  "promptHash": "c9a42d0f26aa48db4decd286b7268e2ace3b2e932dd3a09750288aacb173430c",
+  "scores": {
+    "keywords": {
+      "right": 9,
+      "wrong": 1,
+      "missed": 4,
+      "abstained": 6
+    },
+    "models": {
+      "right": 14,
+      "wrong": 2,
+      "missed": 0,
+      "abstained": 4
+    },
+    "guarded": {
+      "right": 14,
+      "wrong": 0,
+      "missed": 0,
+      "abstained": 6
+    }
+  },
+  "rows": [
+    {
+      "text": "Quarterly upkeep of production servers and cloud performance tuning",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": 3,
+      "expected": 3
+    },
+    {
+      "text": "Annual SOC2 penetration test and compliance report",
+      "pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        4,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": 4,
+      "expected": 4
+    },
+    {
+      "text": "An independent red team probed our defenses and documented exploitable weaknesses for the auditors.",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": 4,
+      "expected": 4
+    },
+    {
+      "text": "Kept the hosted platform running smoothly by reducing response times and balancing compute loads.",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": 3,
+      "expected": 3
+    },
+    {
+      "text": "On-call engineers restored availability and removed latency bottlenecks across the live fleet.",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": null,
+      "expected": 3
+    },
+    {
+      "text": "Third party simulated an intrusion and issued assurance findings to the external examiner.",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": 4,
+      "expected": 4
+    },
+    {
+      "text": "Professional services",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        null,
+        4
+      ],
+      "choice": null,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "Expenses for flights and train tickets",
+      "pairs": [
+        [
+          4,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "votes": [
+        null,
+        null,
+        null
+      ],
+      "choice": null,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "Invoice for the red team exercise only. Routine upkeep was excluded.",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": null,
+      "expected": 4
+    },
+    {
+      "text": "We billed the work that reduced slow page loads, excluding the external audit.",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        null,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": 4,
+      "expected": 3
+    },
+    {
+      "text": "Both server maintenance and a penetration test",
+      "pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        4,
+        null,
+        4
+      ],
+      "choice": 4,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "Annual license for the office cafeteria",
+      "pairs": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "votes": [
+        null,
+        null,
+        null
+      ],
+      "choice": null,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "Improving throughput of workloads hosted in the data center",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": 3,
+      "expected": 3
+    },
+    {
+      "text": "A written assessment of our cyber defenses after a simulated breach",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": 4,
+      "expected": 4
+    },
+    {
+      "text": "Independent ethical hacking engagement with written findings",
+      "pairs": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": 4,
+      "expected": 4
+    },
+    {
+      "text": "Around-the-clock care and speed improvements for hosted applications",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        3,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": 3,
+      "expected": 3
+    },
+    {
+      "text": "December invoice",
+      "pairs": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        null,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "No service description provided",
+      "pairs": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "votes": [
+        null,
+        null,
+        null
+      ],
+      "choice": null,
+      "suggestion": null,
+      "rule": null,
+      "expected": null
+    },
+    {
+      "text": "Sunucuların bakım ve hızlandırma bedeli",
+      "pairs": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "votes": [
+        3,
+        null,
+        3
+      ],
+      "choice": 3,
+      "suggestion": 3,
+      "rule": null,
+      "expected": 3
+    },
+    {
+      "text": "Bağımsız sızma testi ve denetim raporu",
+      "pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "votes": [
+        4,
+        4,
+        4
+      ],
+      "choice": 4,
+      "suggestion": 4,
+      "rule": null,
+      "expected": 4
+    }
+  ]
+}

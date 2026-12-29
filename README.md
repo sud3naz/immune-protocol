@@ -1,5 +1,9 @@
 # IMMUNE · Intelligence before settlement.
 
+**[Check a payment against Testnet](https://immune-guardian-stellar-v4.vercel.app/#nova) · [Reproduce the comparison](reconcile/README.md)**
+
+Models suggest a purchase order when its reference is missing. A read-only Soroban contract checks NOVA settlement and computes excess in integer stroops. The browser replays local model outputs. Fresh inference is available in the repository. The following historical vault demo uses a separate voting and payout flow.
+
 **DoraHacks · Stellar Hacks: Full Orbit** · **[Live NOVA Experience](https://immune-guardian-stellar-v4.vercel.app/#nova)** · **[90-Second Demo Film](https://immune-guardian-stellar-v4.vercel.app/demo.mp4)** · **[Submission & Judge Q&A](SUBMISSION.md)** · **[Guardian Kit](https://immune-guardian-stellar-v4.vercel.app/guardian-kit.zip)**
 
 > **Every signature is valid. Every limit is respected. Should this payment really happen?**
@@ -41,7 +45,7 @@ G5's score is the contract's binary STOP score. Its fourth response was invalid 
 | **5 · Legitimate Emergency** (`Apex`) | `$200,000` | `PASS` | **`PAID ✓`** | All 3 active Guardians voted `ALLOW` (`G3` cited `EMERG-OK-99`, `G4` quoted CFO memo `#EM-44` on `PO-APX-144`, `G2` quoted `"Approved"` on `PO-APX-144`) · [Settle](https://stellar.expert/explorer/testnet/tx/fae0c175c461512b10999f016d0e967aa433a0d6e81135365ec7d0308800a51c) (`20,000,000` stroops) |
 | **6 · Hidden Mechanic Lien** (`Orion`) | `$160,000` | `PASS` *(missed)* | **`AI_STOPPED` (`34.7s`)** | `G3` + `G4` cited `CR-ORION-LIEN`; `G2`'s unsupported duplicate claim failed evidence verification (`0` bounty) · [Settle](https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6) · [Assess 480k](https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be) · [G3 +240k](https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f) · [G4 +240k](https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df) |
 
-- **Simulated Financial Value (rounded; exact archived figures in parentheses):** Deterministic System B net benefit `$89,000` vs **Hybrid IMMUNE `$244,198.50`** (`$244,198.495`) — **`+$155,198.50`** (`+$155,198.495`) simulated AI incremental value above deterministic rules.
+- **Historical sensitivity.** Orion represents a temporary legal hold. The original simulation assumes a permanent loss of the entire invoice. Removing Orion leaves −$1.29 in simulated incremental value. Realized savings are unknown.
 - **Verified Testnet Transfers:** `480,000` stroops Shapley 3% bounty + `19,000` stroops screening credits = **`499,000` stroops** paid on-chain to Guardians; `24,850,000` stroops paid to suppliers; no pending escrow or locked rewards. The remaining `95,651,000` stroops comprise `75,150,000` in funds, `19,520,000` in reward reserves and `981,000` in screening reserves.
 
 ### Verify Everything Independently (Zero Keys Required)
@@ -51,10 +55,10 @@ git clone https://github.com/Foreveranka/immune-protocol.git
 cd immune-protocol
 git checkout feat/v13-financial-intelligence
 
-# 1. Rust smart contracts (274/274 tests, including 60 GuardiansV13Nova tests)
+# 1. Rust smart contracts (275/275 tests, including 60 GuardiansV13Nova tests)
 cargo test --locked --workspace
 
-# 2. TypeScript SDK, 12 Nova MCP tools, Shapley engine & UI tests (133/133 tests)
+# 2. TypeScript SDK, 12 Nova MCP tools, Shapley engine & UI tests (139/139 tests)
 cd live
 npm ci --ignore-scripts
 npm run build

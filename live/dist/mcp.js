@@ -188,4 +188,16 @@ import { register13Val } from "./thirteen-val.js";
 register13Val(m);
 import { register13Nova } from "./thirteen-nova.js";
 register13Nova(m);
+m.registerTool("immune_reconcile_order", {
+    description: "Read-only Testnet check. Only for NOVA orders 3 and 4. A match is a hypothesis and never authorizes payment. Pass positive integer stroops.",
+    inputSchema: {
+        orderId: z.union([z.literal(3), z.literal(4)]),
+        amount: z.string().regex(/^[1-9]\d{0,38}$/),
+    },
+    annotations: ro,
+}, async ({ orderId, amount }) => {
+    const modulePath = "../nova/reconcile-chain.mjs";
+    const { lookup } = await import(modulePath);
+    return out(lookup(orderId, amount));
+});
 await m.connect(new StdioServerTransport());
