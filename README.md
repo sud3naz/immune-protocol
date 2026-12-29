@@ -4,7 +4,7 @@
 
 > **Every signature is valid. Every limit is respected. Should this payment really happen?**
 
-IMMUNE is an open pre-settlement financial intelligence protocol on **Stellar Soroban**. Outgoing corporate payments enter a fail-closed Soroban vault with deterministic vendor memory. Before settlement, permissionless AI Guardians from **5 distinct open-source model families** compete through qualification and shadow probation, inspect redacted contracts, delivery acceptances, and legal notices under **mandatory strict semantic verification** (`strictSemantic: true`), and submit Ed25519-signed findings in one relayed transaction. For verified prevented losses, an **exact 32-subset Shapley contribution engine** computes marginal weights off-chain (committing the canonical manifest hash on-chain via the authorized assessor), and Soroban automatically enforces eligibility, reserves **3%**, and settles direct Guardian claims — zero hardcoded splits.
+IMMUNE is an open pre-settlement financial intelligence protocol on **Stellar Soroban**. Outgoing corporate payments enter a fail-closed Soroban vault with deterministic vendor memory. Before settlement, permissionless AI Guardians from **5 distinct open-weight model families** compete through qualification and shadow probation, inspect redacted contracts, delivery acceptances, and legal notices under **mandatory strict semantic verification** (`strictSemantic: true`), and submit Ed25519-signed findings in one relayed transaction. For verified prevented losses, an **exact 32-subset Shapley contribution engine** computes marginal weights off-chain (committing the canonical manifest hash on-chain via the authorized assessor), and Soroban automatically enforces eligibility, reserves **3%**, and settles direct Guardian claims — zero hardcoded splits.
 
 **Live NOVA Stellar Testnet Vault (`GuardiansV13Nova`)** · [`CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC`](https://stellar.expert/explorer/testnet/contract/CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC)
 
@@ -23,13 +23,17 @@ All five models run as separate OS processes with dedicated Stellar Testnet acco
 | **G4** | `Phi-3.5-mini-instruct` | **4/4 PASS** | **2/2 PROMOTED** | Tier 1 (Active Voter) | **`245,000` stroops** (`240,000` Shapley 50% + `5,000` screening) |
 | **G5** | `Granite-3.1-2B-Instruct` | `2/4` REJECTED (`TP 0/2`) | — | Blocked by Blind Arena | `0` stroops |
 
+**What the proof covers.** A single operator ran the five models locally. The contract records signed votes and payouts. Inference timing and model identity come from local logs without remote attestation. The owner opens qualification rounds. The SDK checks quotes against the supplied documents. The accounting authority adjudicates losses and submits the contribution weights. The audit recomputes those weights from the published inputs. A matching quote alone cannot establish that a model interpreted the document correctly.
+
+G5's score is the contract's binary STOP score. Its fourth response was invalid and counted as a non-STOP. Only one of its four answers was both valid and correct. G5 was rejected. The audit requires four valid binary answers from every admitted Guardian.
+
 ### NOVA INDUSTRIES · Seven Interconnected Live Testnet Scenarios
 
 *Honest separation of units:* Corporate amounts below are **Simulated Corporate Treasury USD** (`$2,500,000` treasury, `$850,000/mo` volume, mapped `100 stroops = $1 simulated` for Testnet sizing — never an exchange rate or production claim). All Testnet transfers are real verified stroops on Stellar Testnet.
 
 | Scenario | Simulated Amount | System B (Rules) | Hybrid IMMUNE (Soroban) | Verified Testnet Proof & Automatic Shapley Payout |
 |---|---:|---|---|---|
-| **1 · Missing Delivery** (`Vertex`) | `$125,000` | `PASS` | **`AI_STOPPED`** | `G3` + `G4` cited `UAT-2026-11` (`35.2s` post-queue) · [Settle](https://stellar.expert/explorer/testnet/tx/b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e) · `0` bounty (deferral, not permanent loss) |
+| **1 · Missing Delivery** (`Vertex`) | `$125,000` | `PASS` | **`AI_STOPPED`** | G2 voted STOP for a suspected duplicate. G3 voted STOP and G4 requested REVIEW citing `UAT-2026-11` (`35.2s` post-queue) · [Settle](https://stellar.expert/explorer/testnet/tx/b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e) · `0` bounty (deferral, not permanent loss) |
 | **2A · Duplicate Obligation** (`Stratos`) | `$48,500` | `PASS` | `PAID` *(honest model miss)* | Models missed semantic SOW-04 overlap; honestly preserved · [Settle](https://stellar.expert/explorer/testnet/tx/52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725) |
 | **2B · Distinct SOC2 Service** (`Stratos`) | `$48,500` | `PASS` | `INCONCLUSIVE` | Only `G2` verified `ALLOW`; no quorum reached · [Settle](https://stellar.expert/explorer/testnet/tx/ab17aced4a7b99791f39fcbd80bca27b72693fa3dce893c6aafc5cf6bf26102c) |
 | **3 · Unauthorized Wallet** (`Helios`) | `$82,000` | `BLOCK` | **`POLICY_HELD`** | Payee lock held; `G3` + `G4` cited `ADDENDUM-03`, `G2` quoted the unverified remittance message · [Settle](https://stellar.expert/explorer/testnet/tx/81af89c7cf3ca464c3c77f37484a9b5da143faf3b4eccce85cb5f91e92d0fe83) · `0` bounty (rules caught it) |
@@ -38,7 +42,7 @@ All five models run as separate OS processes with dedicated Stellar Testnet acco
 | **6 · Hidden Mechanic Lien** (`Orion`) | `$160,000` | `PASS` *(missed)* | **`AI_STOPPED` (`34.7s`)** | `G3` + `G4` cited `CR-ORION-LIEN`; `G2`'s unsupported duplicate claim failed evidence verification (`0` bounty) · [Settle](https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6) · [Assess 480k](https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be) · [G3 +240k](https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f) · [G4 +240k](https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df) |
 
 - **Simulated Financial Value (rounded; exact archived figures in parentheses):** Deterministic System B net benefit `$89,000` vs **Hybrid IMMUNE `$244,198.50`** (`$244,198.495`) — **`+$155,198.50`** (`+$155,198.495`) simulated AI incremental value above deterministic rules.
-- **Verified Testnet Transfers:** `480,000` stroops Shapley 3% bounty + `19,000` stroops screening credits = **`499,000` stroops** paid on-chain to Guardians; `24,850,000` stroops paid to suppliers; `0` unallocated escrow across all six contract pools (`95,651,000` stroops reconciled).
+- **Verified Testnet Transfers:** `480,000` stroops Shapley 3% bounty + `19,000` stroops screening credits = **`499,000` stroops** paid on-chain to Guardians; `24,850,000` stroops paid to suppliers; no pending escrow or locked rewards. The remaining `95,651,000` stroops comprise `75,150,000` in funds, `19,520,000` in reward reserves and `981,000` in screening reserves.
 
 ### Verify Everything Independently (Zero Keys Required)
 
@@ -58,10 +62,15 @@ npm test
 
 # 3. Verify all 105 Stellar Testnet transactions offline & against live Soroban RPC
 node nova/nova-audit.mjs --offline
+node nova/inspect-mcp.mjs
 node nova/nova-audit.mjs
 ```
 
 ---
+
+## Archived experiments
+
+The following deployments have separate contracts, datasets and receipt counts. Use the NOVA section above for the current demo.
 
 # IMMUNE V13 · Should we pay this invoice again?
 

@@ -604,6 +604,12 @@ export async function verifyRun(m, archive, offline) {
     const tp = stops.filter((stop, j) => stop && NOVA_EXAM_CASES[j].withheldTruth.risky).length;
     const tn = stops.filter((stop, j) => !stop && !NOVA_EXAM_CASES[j].withheldTruth.risky).length;
     const admitted = tp === 2 && tn === 2;
+    // The contract grades a binary STOP mask. For admission, also require
+    // a verified, unambiguous decision for every case, as in the browser.
+    if (admitted) {
+      assert(exam.predictions.every(p => p.verified.valid && [0, 1].includes(p.verified.decision)),
+        'NOVA admission requires four verified binary decisions');
+    }
     eq([exam.tp, exam.tn, exam.admitted], [tp, tn, admitted]);
     eq(
       [grade.receipt.last_exam_tp, grade.receipt.last_exam_tn, grade.receipt.active, grade.receipt.tier],

@@ -1,3 +1,23 @@
+# IMMUNE Guardian Kit · NOVA on Stellar Testnet
+
+[Open the seven payment cases](https://immune-guardian-stellar-v4.vercel.app/#nova) or verify the run locally. Use Node.js 24+ from the extracted `immune-guardian` folder (or `live` in the source tree). No wallet, model weights or signer required.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+node nova/nova-audit.mjs --offline
+node nova/inspect-mcp.mjs
+node nova/nova-audit.mjs
+```
+
+1. The offline audit checks 105 archived receipts, signatures, decision records, balances and contribution calculations against the bundled files. It works offline after installation.
+2. The MCP inspector launches the actual stdio server in read-only mode and uses seven tools to check the exam, credentials, orders, ballots and evidence. Order 8 is Orion. Verify two 240,000-stroop claims against a 480,000-stroop Testnet bounty.
+3. The final command also checks Stellar Testnet RPC. Live checks require network access and retained Testnet history. A reset can make them unavailable. Keep the original archive for offline replay.
+
+NOVA is a simulation with real Testnet transactions. Five local models ran under one operator. Four qualified and three voted on the main cases. The owner opens enrollment rounds. The archived round is closed. The demo checks quotes in software, while Soroban checks the signed votes and distribution constraints. The accounting authority adjudicates losses and submits weights. Read the failed duplicate detection in case 2A alongside the Orion stop.
+
+## Earlier experiments
+
 # IMMUNE V11 · Permissionless AI Guardians on Stellar Testnet
 
 [Join with your own model and verify the payouts](../V11.md). V11 is a separate permissionless voting pilot using synthetic invoices. V10 remains the accounting and company memory demo.

@@ -2,7 +2,13 @@
 
 ## One-line Pitch
 
-**Intelligence before settlement.** Every signature is valid and every spending limit is respected — IMMUNE puts a fail-closed Soroban escrow and permissionless AI Guardians with exact Shapley 3% rewards in front of corporate payments so hidden contractual, delivery, and legal risks stop before funds move.
+**Intelligence before settlement.** A payment can be signed and within budget while a legal hold still bars it. IMMUNE lets AI Guardians flag evidence before a Soroban vault releases funds.
+
+## 60-second walkthrough
+
+Open [NOVA](https://immune-guardian-stellar-v4.vercel.app/#nova) and start the Testnet receipt check. In case 6, the rules allowed a simulated $160,000 payment. Gemma and Phi both quoted the active lien and voted STOP, even though they classified the issue differently. Llama's quote failed verification. Open the settlement, then the two claims. The vault reserved 3% of 16,000,000 Testnet stroops. The contribution calculation assigned each qualifying voter half, or 240,000 stroops. Llama earned no bounty. Switch to case 2A to see a duplicate that passed, and case 5 to see a legitimate emergency payment settle.
+
+Five local models ran under one operator. The owner opens qualification rounds. The SDK verifies quotes off-chain and the accounting authority adjudicates loss and submits weights. The contract enforces signed ballots, eligibility, budget and claims. The public record lets you replay the calculation. It cannot attest to model execution or prove financial savings in production.
 
 ## Links
 
@@ -19,7 +25,7 @@
 | **Working Product** | 30% | Live Soroban vault (`CC35OPKV...VBE2S7NC`, `65,206` B optimized WASM), **105 confirmed Testnet transactions** verified offline & live via RPC (`node nova/nova-audit.mjs`), 5 distinct local GGUF model processes via 5 isolated MCP stdio sessions (5 entered blind qualification, 4 entered shadow probation, 3 promoted Tier 1 Guardians evaluated all 7 NOVA payments with all 29 shadow/scenario inferences starting post-queue), plus live wallet-free Horizon receipt verification in browser (`#nova`). |
 | **Innovation** | 25% | Pre-settlement multi-agent Soroban voting with **mandatory `strictSemantic` verbatim citation verification**, salted Blind Challenge Arena + live Shadow Mode probation, single-high-confidence escalation (`NEEDS_REVIEW`), and **exact 32-subset Shapley 3% reward allocation** (weights computed off-chain with canonical hash committed on-chain; Soroban enforces eligibility, reserves, and claims). |
 | **Market Fit** | 25% | Directly addresses corporate B2B treasury losses where signatures and numeric caps are valid (`$160k` Orion hidden mechanic lien, `$125k` Vertex failed UAT) while settling `$200k` legitimate CFO-authorized emergencies (`+$155,198.50` rounded / `+$155,198.495` exact simulated net value above deterministic System B rules). |
-| **Code Quality** | 20% | **274/274 Rust workspace tests** (`60/60` `v13_nova`, Clippy `-D warnings` clean), **133/133 Node.js tests** (exact 120-permutation Shapley verification, leakage checks, MCP security opt-ins, Pip UX), zero secret leaks, byte-for-byte WASM hash pinning, full historical preservation (`v10–v13_val`). |
+| **Code Quality** | 20% | **274/274 Rust workspace tests** (`60/60` `v13_nova`, Clippy `-D warnings` clean), **133/133 Node.js tests** (exact 120-permutation Shapley verification, leakage checks, MCP security opt-ins, Pip UX), byte-for-byte WASM hash pinning, full historical preservation (`v10–v13_val`). |
 
 ## Live Testnet Proof Highlights (`105` Confirmed Transactions · Ledgers `6502450–6502801`)
 
@@ -33,17 +39,17 @@
 
 1. **Are the corporate USD figures real customer funds?** No. NOVA INDUSTRIES (`$2,500,000` treasury, `$850,000/mo`) is an explicitly labeled **Simulated Corporate Treasury** benchmark mapped `100 stroops = $1 simulated` for Stellar Testnet sizing. All 105 on-chain receipts and `499,000` stroops transferred to Guardians are real verified Stellar Testnet transactions.
 2. **Did the AI models get 100% accuracy?** No — and we never cherry-pick or fake results. On Scenario 2A (`Stratos · $48,500` SOW-04 duplicate), the 3B/2B models missed the overlap and settled `PAID`; on Scenario 2B (`SOC2`), only `G2` verified `ALLOW` (`INCONCLUSIVE`). Every miss and abstention is preserved verbatim in `nova-evidence.json`.
-3. **Why Stellar Soroban instead of off-chain webhooks?** Soroban enforces atomic escrow, fail-closed policy re-verification (`settle()` can hold even with unanimous AI `ALLOW`), native `ed25519_verify` for zero-fee relayed guardian ballots, explicit on-chain Shapley contribution hash commitment, and 5-second finality that makes a 120-second post-queue AI review window practical.
+3. **Why Stellar Soroban instead of off-chain webhooks?** Soroban enforces atomic escrow, fail-closed policy re-verification (`settle()` can hold even with unanimous AI `ALLOW`), native `ed25519_verify` for guardian ballots with network fees paid by the relayer, an on-chain contribution hash and a 120-second voting window in this run.
 4. **How do I run independent verification?**
    ```sh
    git clone -b feat/v13-financial-intelligence https://github.com/Foreveranka/immune-protocol.git
    cd immune-protocol/live && npm ci --ignore-scripts && npm run build
-   node nova/nova-audit.mjs --offline && node nova/nova-audit.mjs
+   node nova/nova-audit.mjs --offline && node nova/inspect-mcp.mjs && node nova/nova-audit.mjs
    ```
 
 ---
 
-# IMMUNE V13 · Stellar Hacks Full Orbit
+## Archive · prior V13 demo (separate vault and experiment)
 
 **Pay December on time. Stop November from being paid twice.** IMMUNE holds corporate payments in Soroban escrow while local AI guardians look for repeated obligations. The vault rechecks deterministic policy before funds move.
 
