@@ -7,7 +7,7 @@
     <title>IMMUNE · Payment checks on Stellar</title>
     <meta
       name="description"
-      content="IMMUNE V12 combines corporate financial memory and permissionless AI guardians on Stellar Soroban. Verify four Testnet orders or replay V10 invoices."
+      content="Verify five IMMUNE V13 orders on Stellar Testnet, compare model performance on synthetic invoices or replay V10 payments."
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -16,16 +16,39 @@
     <link rel="stylesheet" href="review.css" />
 
     <style>
-      @media (min-width: 841px) and (max-width: 920px) {
-        #global { gap: 14px; margin-left: 10px; }
+      @media (min-width: 841px) and (max-width: 980px) {
+        #global { gap: 12px; margin-left: 4px; }
+        .mast .bound { gap: 10px; }
       }
       #v12-content td:first-child,
       #v12-content .scores td:nth-child(2) { white-space: nowrap; }
       #v12-content .orders td:last-child { font-family: inherit; }
       #v12-content td a { padding-right: 0; white-space: nowrap; }
+      #v13-content .orders td:first-child,
+      #v13-content .orders a { white-space: nowrap; }
+      #v13-content .orders td:last-child { font-family: inherit; }
+      #v13-content td a { padding-right: 0; }
+      #v13-content .gd-langs { gap: 0 16px; flex-wrap: wrap; }
+      #v13-content .gd-langs button { min-width: 44px; }
+      #v13-content .scores :is(th, td):not(:first-child) { text-align: right; }
+      #v13-content .scores td:not(:first-child) { white-space: nowrap; font: 14px var(--mono); }
+      #v13-content .scores small { display: block; color: var(--muted); white-space: normal; font-size: 13px; line-height: 1.5; }
+      #v13-content .scores small span { white-space: nowrap; }
+      #v13-content .scores tr:last-child td { color: var(--ink); font-weight: 600; }
+      #v13-content .shares { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0; }
+      #v13-content .shares dt { color: var(--muted); font-size: 14px; }
+      #v13-content .shares dd { font: 15px/1.7 var(--mono); margin: 0; }
+      @container guide (max-width: 400px) {
+        #v13-content .shares { grid-template-columns: 1fr 1fr; row-gap: 10px; }
+      }
+      @container guide (max-width: 520px) {
+        #v13-content .scores :is(th, td) { padding-right: 4px; font-size: 13px; }
+        #v13-content .scores td:not(:first-child), #v13-content .scores small { font-size: 12px; }
+        #v13-content .gd-langs { justify-content: space-between; gap: 0; }
+      }
     </style>
     <script type="module" src="flight.js?v=20261228-04"></script>
-    <script type="module" src="desk.js?v=20261228-12"></script>
+    <script type="module" src="desk.js?v=20261229-13"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -36,7 +59,7 @@
           <span></span>
         </button>
         <nav id="global" aria-label="Main">
-          <a href="#home">Product</a><a href="#demo">Replay</a><a href="#v12">V12</a><a href="#lab">Guardian Lab</a
+          <a href="#home">Product</a><a href="#demo">Replay</a><a href="#v13">V13</a><a href="#v12">V12</a><a href="#lab">Guardian Lab</a
           ><a href="#developers">Developers</a>
           <div id="directory"></div>
         </nav>
@@ -87,18 +110,17 @@
                 <path
                   d="M1 14 19 5M1 16.8l18-9M2.7 10.7a7.3 7.3 0 0 1 12-6.4M17.3 9.3a7.3 7.3 0 0 1-12 6.4"
                 /></svg
-              >IMMUNE V12 · Stellar Soroban
+              >IMMUNE V13 · Stellar Soroban
             </div>
             <h1>Two votes to pay.<br />The vault said <em>no.</em></h1>
             <p>
-              In the V12 Testnet demo, two scripts checked billing periods and
-              both voted ALLOW on order 1. The vault held the payment because
-              it exceeded the vendor’s limit. V10 witnesses also returned ALLOW
-              on payments the policy held. Connect your own LLM via MCP or <code>IMMUNE_MODEL</code>.
+              Qwen and Llama both voted to pay order 1. The vault held it because
+              the amount exceeded the vendor’s limit. See how the same models
+              caught a duplicate bill on Stellar Testnet.
             </p>
             <div class="heroActions">
-              <a class="primary" href="#v12"
-                >Verify V12 orders
+              <a class="primary" href="#v13"
+                >Verify V13 orders
                 <svg
                   width="18"
                   height="18"
@@ -112,7 +134,8 @@
               ><a href="#demo/2">Replay invoice 02</a>
             </div>
             <small>Stellar Testnet · Synthetic invoices · No wallet needed</small>
-            <p><small><a href="#v12/benchmark">96-case offline benchmark</a> · <a href="#v12/start">Run a vault + MCP</a></small></p>
+            <p><small><a href="#v13/benchmark">540-case benchmark</a> · <a href="#v13/start">Run V13 + MCP</a></small></p>
+            <p><small>V12 · <a href="#v12/benchmark">96-case offline benchmark</a> · <a href="#v12/start">Run a vault + MCP</a></small></p>
           </div>
           <div data-perch="vault" aria-hidden="true"></div>
         </section>
@@ -183,6 +206,7 @@ node v10/offline.mjs</code></pre>
         <div id="rank-content" hidden></div>
         <div id="proof-content" hidden></div>
         <div id="archive-content" hidden></div>
+        <div id="v13-content" class="article" hidden></div>
         <div id="v12-content" class="article" hidden></div>
         <div id="developers-content" class="article" hidden></div>
         <div id="stellar-content" class="article" hidden></div>

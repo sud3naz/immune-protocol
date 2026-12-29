@@ -1,3 +1,41 @@
+# IMMUNE V13 · Proje devri
+
+**Stellar Testnet** · `feat/v13-financial-intelligence` · [Durum kaydı](docs/v13/state.json) · [Çalıştırma kılavuzu](V13.md) · [Bağımsız değerlendirmeler](docs/v13/AGENT-REVIEWS.md)
+
+**Kasa** · [`CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R`](https://stellar.expert/explorer/testnet/contract/CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R)
+
+[Dağıtım kaydı](live/site/thirteen.json) ile [optimize edilmiş WASM](immune_v13.wasm) eşleşmeli. Boyut 61.287 bayt, SHA-256 `0a87725b7bf9aef2ab3df519eaedda6907c90964da52bd6010006d750009b5a5`. İlk kayıt sırasında HEAD, V12 tabanına işaret ediyordu. V13 dosyaları henüz commit edilmemişti. Yayımlanan revizyonu teslim sırasında ayrıca kaydet.
+
+## İlk doğrulama
+
+Depo kökünden Node 24+ ve npm ile başla. İlk denetim arşivin iç tutarlılığını, ikinci denetim ayrıca canlı RPC kayıtlarını ve kurulu kodu sınar. Ağ geçmişi silinirse iki sonucu ayrı raporla.
+
+```sh
+cd live
+npm ci --ignore-scripts
+npm run build
+node v13/audit.mjs --offline
+node v13/audit.mjs
+node v13/participant.mjs order 2
+npm test
+cd ..
+cargo test --locked -p immune-v13
+```
+
+[36 işlem](docs/v13/TESTNET-EVIDENCE.md) için toplam ücret 74.811.536 stroop. Beş emrin sonuç kodları sırasıyla 1, 7, 2, 1 ve 2. İkinci numaralı emrin ilk sonucu 2, veto sonrası durumu 5. Alıcı +180.000, koruyucu A +3.120, koruyucu B +2.580, kasa −185.700. Sınav ücretleri ilk bakiye ölçümünden önce ödendi.
+
+## Dosya haritası ve açık işler
+
+- [Sözleşme](v13/src/lib.rs) ve [risk hesabı](v13/src/risk.rs) için [durum geçişlerini](docs/v13/ARCHITECTURE.md) izle. Kasa sahibinin yetkileri, muhasebecinin kararları ve oyların sınırları [güven modelinde](docs/v13/PRIVACY-AND-TRUST.md).
+- [SDK ve MCP](live/src/thirteen.ts) varsayılan olarak V13 okuma araçlarını açar. Yazma için `IMMUNE_ALLOW_V13=1` ve açık onay gerekir. [Katılımcı CLI](live/v13/participant.mjs) ile imza atmak için yeni bir sınav, uygun kimlik ve açık emir gerekir. Yayımlanan sınav kapalı.
+- [Deneme ortamında](live/v13/playground.mjs) gerçek model için `--mode local-llm` seç. `--save-evidence` yayımlanmış kanıtların üzerine yazar. Model dosyalarını, anahtarları veya gerçek faturaları depoya ekleme.
+- [Laboratuvar](live/v13/lab.mjs) sonuçları yeniden yazar. Ayrı kopyada çalış. [Deney kaydı](docs/v13/AI-BENCHMARK.md) ve [mali hesap](docs/v13/FINANCIAL-VALUE.md) sentetik veriye dayanır. [Katkı analizi](docs/v13/GUARDIAN-CONTRIBUTION.md) zincir dışındadır. Canlı prim ağırlıklarını muhasebeci belirledi.
+- Önce avans kontrolünü temel muhasebe kurallarına ekleyip yeni tedarikçilerle karşılaştır. Ardından SDK ve deney doğrulayıcılarını uyumlu hale getir. Bağımsız işletmecilerle gölge deneme yap. Gerçek tahsilat, gecikme ve yanlış alarm maliyetlerini ölçmeden ana ağa geçme.
+
+Aşağıdaki tarihsel kayıtlar kendi sürümlerine aittir. [V12](V12.md), [V11](V11.md) ve [V10](live/v10/README.md) için önceki bağlantılar korunmuştur.
+
+---
+
 # IMMUNE · V12 proje devri
 
 **28 Aralık 2026 · Stellar Testnet · `feat/v12-unified-protocol`**

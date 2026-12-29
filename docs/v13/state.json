@@ -1,0 +1,394 @@
+{
+  "version": "V13",
+  "phase": "testnet_and_synthetic_value_validation",
+  "branch": "feat/v13-financial-intelligence",
+  "base_commit": "3c98b00f3b1e0ef0d744c6106b92f877b14f720d",
+  "current_commit": "3c98b00f3b1e0ef0d744c6106b92f877b14f720d",
+  "implementation_commit": null,
+  "revision_note": "HEAD at evidence capture. V13 implementation and reports were uncommitted. Identify this trial by deployment, WASM and input hashes.",
+  "completed_tasks": [
+    "Implemented GuardiansV13, SDK, CLI and MCP integration",
+    "Ran frozen bilingual specialist comparison and coalition scoring",
+    "Ran the targeted evidence-first follow-up",
+    "Reconciled five Testnet orders, veto, weighted claims and screening credits",
+    "Verified archived receipts and live RPC deployment"
+  ],
+  "active_tasks": [
+    "Evaluate incremental buyer value and false holds"
+  ],
+  "blocked_tasks": [
+    "Production loss estimates require independently adjudicated buyer records"
+  ],
+  "verified_results": {
+    "testnet": {
+      "network": "Testnet",
+      "vault": "CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "wasm_bytes": 61287,
+      "wasm_sha256": "0a87725b7bf9aef2ab3df519eaedda6907c90964da52bd6010006d750009b5a5",
+      "transactions": 36,
+      "transaction_hashes": {
+        "upload": "7b77cdbf94523ebe825f22d73e03dd7af004704a25be085b8047d0dbbd71cde3",
+        "deploy": "77be972899eeb0d69bdfdc306c1fc76f418b5f654e366d80cec4e43dd5497a38",
+        "fund": "61737359354324c13d586c7973acf85cfa80048e8de40ef140eae0bc1dbca2bc",
+        "vendor": "7bfe340c607aa6194fbf6af5b69c702d77f118b88bcf897b2ba130c549a71682",
+        "epoch": "b9b96c81dd31aa227fb0832aeef9313fd41560178389ff8eef2428018fdc9ba5",
+        "commit-guardianB": "5b64e91cc4e14e5438ef5c46fdd97b0c93658d65943a1100943653bf21c88605",
+        "commit-guardianA": "f9b0d77b1c25cb80c01fcd952e7e7c7adccecfbee1145fad020dd1662ca3ff39",
+        "reveal": "c2093ab4c32235d4e9fd954cdbef467339573cd65aa83849ebc25bd662ca4e0f",
+        "grade-guardianA": "c4f0c8558e764626005a7e90765fcf77868d7cd7781d87922156fcecbf3b557c",
+        "grade-guardianB": "798095f830190058c832199d95bdfffd94a9997f4ce96dc0c8575510384fa5c1",
+        "queue0": "ffcf6badeb3f865ad772abede24510c60c0685855c3d626ac45f967c03dac099",
+        "bundle0": "20c7e7820a6db7780c465cd4367dd2cb4df65183588531517a061d5999c37299",
+        "settle0": "95be723fd6ea4ac40030497529f9a6ad2861ffaa8b49393e6cb28496941113e2",
+        "outcome0-guardianA": "b1de7dd69704704aba82a49f705067627165fbda666501f95faf528b1e663ae1",
+        "outcome0-guardianB": "3a1c702681b69997a68596912c95133fedf3dc64bd4c7a5af261c0161f21e357",
+        "queue1": "8384f487c3ca8ffa0343a4f4cdc4dec5e74636488a1c84d90747a713ab61fb7f",
+        "bundle1": "2de6090b9a075b4f21a3ecc6252d803f5da900462ee8f9517538cfd0e37596e3",
+        "queue2": "b661d3fe656b22dbe148ad08bcc283068b7245798d612e8e6bffb7f6830f02d4",
+        "bundle2": "1cd6642d689265c11785db4deea53d7bdcf1927c98e7ec376b327eced1eeb77d",
+        "settle1": "8199e8472156c6b65a94d0d3985bd616c51ad948453fd9404c23914f414f5b81",
+        "settle2": "6700bca641d173f209a5b04c0e07f63d67fd916974df6844f1c78b11baf0cb56",
+        "queue3": "2387dfa011023b061bd2b9920dd283cc7cbd2e52ba07233257c498ab69e2c824",
+        "bundle3": "f19f55fc55cc995d4b705ed95e3314b7d87bf7c93733a371bfe8f04a868178b6",
+        "settle3": "003c4243e54596c6aefc0d0f4c20ef4f029bb25db1f2fe6b7b95d4f935572736",
+        "outcome3-guardianA": "c495fd2ca4e3cddcd0660545b23353b63aec095d5dfbaf4eab2a5e863a90a25f",
+        "outcome3-guardianB": "3f99302a464c2eaf935cc435a789040763881425882956b3080b8a85c4385637",
+        "assess2": "e0d86ba91efc0a32389f54df323d27460f92af73f38adb34031e681b55ab6c4e",
+        "veto": "bda5354c5246c9dc33f800edddde8ca6d9d81d3b5429015af6b3340e02a2820f",
+        "queue4": "e70a373b88dfd0d5a75a6a501d26f5dee891b60e946abee55b44947b8d23777c",
+        "bundle4": "deb9006f22f58da65e1cbd934de37151ded7a0792064cefd9b7389fb0960622f",
+        "settle4": "2743d1630ec9080f4bf32e5af6f6c294aa311957944873b66616f33b56de0f14",
+        "assess4": "aaa475bc04a209b85001ad344657e832000e39c046285b04fed3576d8d9bb0ae",
+        "claim-guardianA": "0eef6af7d92b90b82b3d06cb95f60f6285cd73e2bdffe56661ab57185848847a",
+        "claim-guardianB": "2f072d5350cf8d03e0e71f39fe05b2a412a0ae0d4761f86cc6996eb3abe77058",
+        "screening-guardianA": "13cf120c4161393f4849edae41429a59eefbf2d04a78f0ee911523474366318e",
+        "screening-guardianB": "21c37d56c202c1652bce91003b42fb391d381c4c07f0bae9da0e93f26a90fac6"
+      },
+      "fees_stroops": {
+        "total": 74811536,
+        "upload": 71558388,
+        "excluding_upload": 3253148,
+        "bundles": 930106,
+        "guardian_ballots": 0
+      },
+      "delta_stroops": {
+        "vault": "-185700",
+        "payee": "180000",
+        "guardianA": "3120",
+        "guardianB": "2580"
+      },
+      "settlement_codes": [
+        1,
+        7,
+        2,
+        1,
+        2
+      ],
+      "inference_mode": "real-local-llm",
+      "inference_attested": false,
+      "offline_audit": "passed",
+      "live_rpc_audit": "passed",
+      "evidence": [
+        "live/site/thirteen.json",
+        "live/site/trial13.json",
+        "live/site/archive13.json"
+      ]
+    },
+    "tests": {
+      "source": "Implementation run report, targeted suites",
+      "rust_passed": {
+        "immune-v13": 40,
+        "immune-v12": 25,
+        "immune-v11": 4,
+        "immune-v10": 16
+      },
+      "node_passed": 71
+    },
+    "benchmark": {
+      "artifact": "live/site/benchmark13.json",
+      "contribution": "live/site/contribution13.json",
+      "version": 13,
+      "synthetic": true,
+      "languages": [
+        "EN",
+        "TR"
+      ],
+      "train": 240,
+      "test": 300,
+      "split_sha256": {
+        "train": "ff6366499b86a8c46c149dc3d6ab1b5c95fc9af6c4209ed43128985609d8d2a1",
+        "test": "301094f80a8231091394e07ca459a050af459939bbb266d48510f845101f90f9"
+      },
+      "models": {
+        "M2": {
+          "path": "~/.cache/immune13/nomic-embed-text-v1.5.Q4_K_M.gguf",
+          "sha256": "d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac"
+        },
+        "M1": {
+          "path": "~/.immune-v11/qwen.gguf",
+          "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+        },
+        "M4": {
+          "path": "~/.cache/immune13/qwen2.5-3b-instruct-q4_k_m.gguf",
+          "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+        },
+        "M5": {
+          "path": "~/.cache/immune13/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+          "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff"
+        }
+      },
+      "ml": {
+        "columns": [
+          "payee",
+          "cap",
+          "budget",
+          "outlier",
+          "reference",
+          "policy",
+          "po",
+          "credit",
+          "currency",
+          "entity",
+          "literal",
+          "accounting",
+          "advance",
+          "similarity",
+          "maxSimilarity",
+          "priorCount",
+          "samePeriod",
+          "poUsage",
+          "ratio"
+        ],
+        "trainRows": 240,
+        "trainVendors": 12,
+        "sklearn": "1.6.1",
+        "numpy": "2.0.2",
+        "scipy": "1.13.1",
+        "routeThreshold": 0.4749999999999999,
+        "devPasses": 160,
+        "devRouteF2": 0.966183574879227
+      },
+      "runtime": {
+        "hardware": "Apple M2",
+        "gpu": "metal",
+        "node": "v25.6.0",
+        "llamaCpp": "3.22.5"
+      },
+      "prompts": {
+        "lab": "live/site/benchmark13.json#/methodology/prompts",
+        "trial": "live/src/thirteen.ts#prompt13",
+        "follow_up": "live/v13/ablation.mjs#systemPrompt"
+      },
+      "parameters": {
+        "temperature": 0,
+        "binaryMaxTokens": 8,
+        "pairedMaxTokens": 48
+      },
+      "routing": {
+        "budget": 30,
+        "eligible": 41,
+        "routed": 30,
+        "rule": "D passes with M2 alert or ML probability at least train-only F2 threshold. Take lowest payload SHA-256 hashes up to budget. No hidden fields used for routing. Diagnostic selection uses language, pair and stratum only.",
+        "byCategory": {
+          "advance": 5,
+          "service": 15,
+          "period": 9,
+          "payee": 1
+        },
+        "verification": "Reject unknown nonempty IDs, unsupported actions, incompatible records and invalid confidence. Message existence and record attributes can be checked, semantic equivalence and intent remain model judgments. Parse or evidence failures abstain."
+      },
+      "residual_prevalence": 0.001,
+      "unit": "Scenario USD per D pass",
+      "policies": {
+        "A": {
+          "TP": 50,
+          "TN": 150,
+          "FP": 0,
+          "FN": 100,
+          "accuracy": 0.6666666666666666,
+          "rejected": 0,
+          "buyerNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV": 0
+        },
+        "D": {
+          "TP": 100,
+          "TN": 150,
+          "FP": 0,
+          "FN": 50,
+          "accuracy": 0.8333333333333334,
+          "rejected": 0,
+          "buyerNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV": 0
+        },
+        "M2": {
+          "TP": 130,
+          "TN": 140,
+          "FP": 10,
+          "FN": 20,
+          "accuracy": 0.9,
+          "rejected": 0,
+          "buyerNFV": 7.48780616,
+          "buyerNFV95CI": [
+            4.365352756116722,
+            10.601342453588256
+          ],
+          "systemNFV": 7.9872905
+        },
+        "M3": {
+          "TP": 130,
+          "TN": 139,
+          "FP": 11,
+          "FN": 20,
+          "accuracy": 0.8966666666666666,
+          "rejected": 0,
+          "buyerNFV": 7.33171241,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV": 7.79119675
+        },
+        "M1a": {
+          "TP": 110,
+          "TN": 120,
+          "FP": 30,
+          "FN": 40,
+          "accuracy": 0.7666666666666667,
+          "rejected": 0,
+          "buyerNFV": -2.0305648999999995,
+          "buyerNFV95CI": [
+            -4.097522407285258,
+            0.12447480951328636
+          ],
+          "systemNFV": -1.8987949999999996
+        },
+        "M1b": {
+          "TP": 110,
+          "TN": 120,
+          "FP": 30,
+          "FN": 40,
+          "accuracy": 0.7666666666666667,
+          "rejected": 0,
+          "buyerNFV": -2.0305648999999995,
+          "buyerNFV95CI": [
+            -4.097522407285258,
+            0.12447480951328636
+          ],
+          "systemNFV": -1.8987949999999996
+        },
+        "M4": {
+          "TP": 100,
+          "TN": 150,
+          "FP": 0,
+          "FN": 50,
+          "accuracy": 0.8333333333333334,
+          "rejected": 2,
+          "buyerNFV": -0.3,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV": -0.13177124999999998
+        },
+        "M5": {
+          "TP": 100,
+          "TN": 150,
+          "FP": 0,
+          "FN": 50,
+          "accuracy": 0.8333333333333334,
+          "rejected": 29,
+          "buyerNFV": -0.3,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV": -0.13177124999999998
+        },
+        "V13": {
+          "TP": 130,
+          "TN": 139,
+          "FP": 11,
+          "FN": 20,
+          "accuracy": 0.8966666666666666,
+          "rejected": 0,
+          "buyerNFV": 7.33171241,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV": 7.78765425
+        }
+      },
+      "shapley": {
+        "prevalence": 0.001,
+        "buyerNFV": {
+          "M2": 3.81890308,
+          "M3": 3.6628093299999995,
+          "M4": -0.075,
+          "M5": -0.075
+        },
+        "systemNFV": {
+          "M2": 4.01614525,
+          "M3": 3.8467181666666668,
+          "M4": -0.037604583333333344,
+          "M5": -0.037604583333333344
+        },
+        "avoidedUSD": {
+          "M2": 4.824739,
+          "M3": 4.824739,
+          "M4": 0,
+          "M5": 0
+        }
+      },
+      "follow_up": {
+        "artifact": "live/site/ablation13.json",
+        "selected_test_subset": 40,
+        "independent_holdout": false,
+        "accuracy": {
+          "Qwen2.5-3B-Instruct": 0.825,
+          "Llama-3.2-3B-Instruct": 1
+        }
+      }
+    }
+  },
+  "failed_experiments": [
+    {
+      "id": "M1a_M1b",
+      "finding": "Both 0.5B prompts returned 60 STOPs on the same 60 cases. Capacity was not isolated."
+    },
+    {
+      "id": "action_first",
+      "finding": "No new verified detections. M4 rejected two ALLOW/NONE responses with citations. M5 rejected 29 contradictory ALLOW responses."
+    },
+    {
+      "id": "date_bleed",
+      "finding": "Calendar context distorted raw Nomic similarity during exploration. The lab uses service-only text and separate period alignment."
+    }
+  ],
+  "agent_reviews": [
+    "Gemini Neon, chief architect",
+    "Astra 6.3 Team A+E, financial value and CFO critique",
+    "Astra 6.3 Team B+C+D, independent blueprint",
+    "Astra 6.3 Team F+G, Phase 11 independent audit & jury simulation (62/100; caught 300/300 deterministic comparator parity with M2, per-order outcome consistency gap, account-scoped renewal, and pre-queue inference timing)"
+  ],
+  "review_record": "docs/v13/AGENT-REVIEWS.md",
+  "current_score": 62,
+  "internal_provisional_score": 76,
+  "score_type": "Independent Astra 6.3 Phase 11 jury score (62/100) alongside provisional internal score (76/100)",
+  "next_action": "Freeze a stronger baseline with deterministic advance reconciliation and evaluate specialist lift on new vendors.",
+  "next_actions": [
+    "Align SDK and lab verification and test evidence-first prompts on fresh data",
+    "Run shadow reviews with independent operators and outcome adjudication",
+    "Measure costs, recoveries and disputed holds before enabling custody",
+    "Record the release commit and rerun audits on the published checkout"
+  ]
+}

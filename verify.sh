@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 cargo fmt --all -- --check
-# Keep the hazmat-address SDK feature out of the V3–V6 and V12 binaries.
+# Keep the hazmat-address SDK feature out of the V3–V6 and V12–V13 binaries.
 cargo build --locked --workspace --exclude immune-v7 --exclude immune-v8 --exclude immune-v9 --exclude immune-v10 --exclude immune-v11 --target wasm32v1-none --release >build.log 2>&1
 cargo build --locked -p immune-v7 -p immune-v8 -p immune-v9 -p immune-v10 -p immune-v11 --target wasm32v1-none --release >>build.log 2>&1
 dir=${CARGO_TARGET_DIR:-target}
@@ -13,8 +13,11 @@ stellar contract optimize --wasm "$dir/wasm32v1-none/release/immune_v10.wasm" --
 cmp "$dir/immune_v10.opt.wasm" immune_v10.wasm
 stellar contract optimize --wasm "$dir/wasm32v1-none/release/immune_v12.wasm" --wasm-out "$dir/immune_v12.opt.wasm"
 cmp "$dir/immune_v12.opt.wasm" immune_v12.wasm
+stellar contract optimize --wasm "$dir/wasm32v1-none/release/immune_v13.wasm" --wasm-out "$dir/immune_v13.opt.wasm"
+cmp "$dir/immune_v13.opt.wasm" immune_v13.wasm
 cargo test --locked -p immune-v12 >test.log 2>&1 || { tail -50 test.log;exit 1; }
-cargo test --workspace --locked --exclude immune-v12 >>test.log 2>&1 || { tail -50 test.log;exit 1; }
+cargo test --locked -p immune-v13 >>test.log 2>&1 || { tail -50 test.log;exit 1; }
+cargo test --workspace --locked --exclude immune-v12 --exclude immune-v13 >>test.log 2>&1 || { tail -50 test.log;exit 1; }
 grep 'test result' test.log
 cargo clippy --all-targets --workspace --locked -- -D warnings
 cargo build --locked --profile test --example replay -p immune-rewards

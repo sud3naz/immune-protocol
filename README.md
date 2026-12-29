@@ -1,3 +1,47 @@
+# IMMUNE V13 · Should we pay this invoice again?
+
+**[Start here](V13.md) · [36 Testnet receipts](docs/v13/TESTNET-EVIDENCE.md) · [Model benchmark](docs/v13/AI-BENCHMARK.md) · [90-second demo and judge Q&A](docs/v13/HACKATHON-QA.md)**
+
+A new invoice number can hide work you already paid for. IMMUNE holds funds in a Soroban vault while guardians compare the request against prior payments. Before releasing XLM, the vault checks the latest payee, currency, budget and amount history.
+
+**Stellar Testnet** · [`CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R`](https://stellar.expert/explorer/testnet/contract/CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R)
+
+| Synthetic request | Qwen 3B and Llama 3B | Settlement |
+|---|---|---|
+| November hosting · 90,000 stroops | Both approve | [Paid](https://stellar.expert/explorer/testnet/tx/95be723fd6ea4ac40030497529f9a6ad2861ffaa8b49393e6cb28496941113e2) · rolling median falls from 100,000 to 99,000 |
+| December spike · 124,500 | Both approve | [Policy held](https://stellar.expert/explorer/testnet/tx/8199e8472156c6b65a94d0d3985bd616c51ad948453fd9404c23914f414f5b81) · updated amount rule blocks payment |
+| Reworded November charge · 90,000 | Both cite PAY-NOV-001 | [AI stopped](https://stellar.expert/explorer/testnet/tx/6700bca641d173f209a5b04c0e07f63d67fd916974df6844f1c78b11baf0cb56) · [award vetoed](https://stellar.expert/explorer/testnet/tx/bda5354c5246c9dc33f800edddde8ca6d9d81d3b5429015af6b3340e02a2820f) |
+| December hosting · 90,000 | Both approve | [Paid](https://stellar.expert/explorer/testnet/tx/003c4243e54596c6aefc0d0f4c20ef4f029bb25db1f2fe6b7b95d4f935572736) · new billing cycle |
+| Second November repeat · 90,000 | Both cite PAY-NOV-001 | [AI stopped](https://stellar.expert/explorer/testnet/tx/2743d1630ec9080f4bf32e5af6f6c294aa311957944873b66616f33b56de0f14) · [weighted award](https://stellar.expert/explorer/testnet/tx/aaa475bc04a209b85001ad344657e832000e39c046285b04fed3576d8d9bb0ae) |
+
+**Two supplier payments totaling 180,000 test stroops.** Guardians collected 2,700 in premiums and 3,000 in screening credits. One operator ran both models. The relayer covered ballot fees. [Verify balances and network costs](docs/v13/TESTNET-EVIDENCE.md).
+
+### Verify without a key
+
+With Node 24+ and npm, start at the repository root.
+
+```sh
+cd live
+npm ci --ignore-scripts
+npm run build
+node v13/audit.mjs --offline
+node v13/audit.mjs
+```
+
+The second audit needs retained RPC history. [Manifest](live/site/thirteen.json) · [Optimized WASM](immune_v13.wasm) · [Trial](live/site/trial13.json) · [Archived XDR](live/site/archive13.json)
+
+### Did the models help?
+
+On 300 frozen English and Turkish test cases following 240 training and development cases, strong accounting rules reached 83.33% accuracy. Adding service embeddings and advance reconciliation reached 90.00%, with 30 more detections and ten more false holds. The two chat models added zero verified detections under the broader benchmark prompt. The narrow Testnet demonstration and this benchmark answer different questions.
+
+At an assumed 0.1% residual loss rate, the best policy modeled **+$7.49 per passing invoice**. No customer savings have been measured. [Financial assumptions](docs/v13/FINANCIAL-VALUE.md) · [Trust limits](docs/v13/PRIVACY-AND-TRUST.md) · [Guardian economics](docs/v13/GUARDIAN-CONTRIBUTION.md) · [Handoff](HANDOFF.md)
+
+### Release archive
+
+The sections below preserve previous deployments and their original evidence. Use [V12](V12.md), [V11](V11.md) or [V10](live/v10/README.md) to reproduce a historical result.
+
+---
+
 # IMMUNE V12 · A payment vault that remembers what it paid
 
 **DoraHacks · Stellar Hacks: Full Orbit** · [90-second demo plan](docs/DEMO.md) · [English / Türkçe guide](V12.md) · [All 29 receipts](docs/TESTNET-EVIDENCE.md)

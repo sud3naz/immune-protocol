@@ -1,6 +1,11 @@
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
+  v13: [
+    "V13 Testnet",
+    "IMMUNE V13",
+    "Two guardians flagged a duplicate November bill. What happened when the same amount came due in December?",
+  ],
   v12: [
     "V12 Testnet",
     "IMMUNE V12",
@@ -18,11 +23,11 @@ const pages = {
   developers: ["Quickstart", "Quickstart", "Verify the sample payments locally. No wallet or keys required."],
   connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
   stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
-  mcp: ["MCP integration", "MCP integration", "Connect your AI to a V12 vault or explore the V11 voting pilot."],
+  mcp: ["MCP integration", "MCP integration", "Connect your AI to a V13 or V12 vault or explore the V11 voting pilot."],
   records: [
     "Evidence library",
     "Evidence library",
-    "Inspect V12 Testnet orders, offline scores and the three V10 invoices.",
+    "Inspect V13 and V12 Testnet orders, model benchmarks and the three V10 invoices.",
   ],
   archive: [
     "Research archive",
@@ -36,7 +41,7 @@ const pages = {
   premium: ["Rewards"],
 };
 const lab = ["lab", "models", "arena", "rank", "proof"],
-  docs = ["v12", "developers", "connect", "mcp", "stellar", "records", "archive"],
+  docs = ["v13", "v12", "developers", "connect", "mcp", "stellar", "records", "archive"],
   experiments = ["nine", "eight", "seven", "verified", "premium"];
 const aliases = {
   practice: "verified",
@@ -178,8 +183,8 @@ const tabs = (group, key) => {
   if (group === docs) {
     for (const [i, title] of [
       [0, "Guardian SDK"],
-      [2, "Integration"],
-      [4, "Verification"],
+      [3, "Integration"],
+      [5, "Verification"],
     ]) {
       const label = document.createElement("strong");
       label.textContent = title;
@@ -192,6 +197,16 @@ async function render() {
   const hash = location.hash.slice(1);
   let [key, num, action] = (Object.hasOwn(aliases, hash) ? aliases[hash] : hash || "home").split("/");
   if (!Object.hasOwn(pages, key) && !["demo", "home", "how"].includes(key)) key = "home";
+  // Moving between sections must keep the live check and prevalence selection intact.
+  if (key === "v13" && previous === key) {
+    const headings = $("v13-content").querySelectorAll("h2[data-topic]");
+    const section = [...headings].find((heading) => heading.dataset.topic === num);
+    if (section) {
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ block: "start" });
+      return;
+    }
+  }
   const group = lab.includes(key)
     ? "lab"
     : Object.hasOwn(pages, key)
@@ -216,7 +231,7 @@ async function render() {
   document.body.dataset.area = group;
   preferences(false);
   menu(false);
-  mark("global", key === "v12" ? key : group);
+  mark("global", key === "v13" || key === "v12" ? key : group);
   mark("directory", key);
   document.querySelectorAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== view));
   document.title =
@@ -304,8 +319,10 @@ async function render() {
         (key === "records" ? "evidence library" : "documentation") +
         "…</p>";
     try {
-      const guide = await import("./guide.js?v=20261228-12");
-      const viewer = key === "v12" ? await (await import("./v12.js")).loadV12() : null;
+      const guide = await import("./guide.js?v=20261229-13");
+      let viewer;
+      if (key === "v13") viewer = await (await import("./v13.js")).loadV13();
+      if (key === "v12") viewer = await (await import("./v12.js")).loadV12();
       if (turn !== revision) return;
       root.querySelector(":scope > .pending")?.remove();
       guide.renderGuide(key, num, viewer);

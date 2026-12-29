@@ -1,0 +1,2914 @@
+{
+  "version": 13,
+  "frozen": {
+    "train": "ff6366499b86a8c46c149dc3d6ab1b5c95fc9af6c4209ed43128985609d8d2a1",
+    "test": "301094f80a8231091394e07ca459a050af459939bbb266d48510f845101f90f9"
+  },
+  "method": "Exact four-player Shapley over all 16 coalitions. D mandatory, fixed dispatch and observed model outputs. Router costs shared by active paths. No credit for changing dispatch. Scaling counts voting seats. The first two policies use one or three calibrated training-fold trees with shared Nomic features. Five splits the two ML votes and holds on either. Pricing treats shared embedding features as included in the tree-only seats.",
+  "diagnostic": {
+    "n": 60,
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      19,
+      20,
+      21,
+      23,
+      28,
+      33,
+      35,
+      36,
+      37,
+      38,
+      43,
+      45,
+      47,
+      50,
+      55,
+      62,
+      68,
+      69,
+      70,
+      71,
+      72,
+      74,
+      84,
+      121,
+      153,
+      158,
+      162,
+      166,
+      174,
+      175,
+      178,
+      190,
+      219,
+      227,
+      247,
+      248,
+      249,
+      251,
+      252,
+      263,
+      271,
+      272,
+      274,
+      285,
+      294,
+      298
+    ],
+    "arms": {
+      "M1a": {
+        "n": 60,
+        "TP": 30,
+        "TN": 0,
+        "FP": 30,
+        "FN": 0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "balancedAccuracy": 0.5,
+        "fpr": 1,
+        "fnr": 0,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 311.2113545000011,
+        "p95Ms": 358.95377769999993,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0,
+        "stops": 60
+      },
+      "M1b": {
+        "n": 60,
+        "TP": 30,
+        "TN": 0,
+        "FP": 30,
+        "FN": 0,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "balancedAccuracy": 0.5,
+        "fpr": 1,
+        "fnr": 0,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 241.13397899999836,
+        "p95Ms": 281.0270878000003,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0,
+        "stops": 60
+      }
+    },
+    "changed": 0,
+    "corrected": 0,
+    "regressed": 0,
+    "interpretation": "Identical 60 inputs and grammar at temperature zero. Only the system prompt changed. This identifies the combined prompt effect on this subset and cannot isolate arithmetic, prompt length, language or model capacity."
+  },
+  "paired3B": {
+    "indices": [
+      182,
+      107,
+      275,
+      88,
+      208,
+      142,
+      298,
+      14,
+      217,
+      297,
+      133,
+      98,
+      170,
+      152,
+      147,
+      160,
+      228,
+      28,
+      220,
+      234,
+      125,
+      201,
+      249,
+      176,
+      3,
+      60,
+      173,
+      39,
+      171,
+      251
+    ],
+    "M4": {
+      "n": 30,
+      "TP": 0,
+      "TN": 7,
+      "FP": 0,
+      "FN": 23,
+      "accuracy": 0.23333333333333334,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1,
+      "f1": 0,
+      "balancedAccuracy": 0.5,
+      "fpr": 0,
+      "fnr": 1,
+      "abstain": 2,
+      "abstentionRate": 0.06666666666666667,
+      "coverage": 0.9333333333333333,
+      "p50Ms": 2228.596146,
+      "p95Ms": 2424.568076900011,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 2,
+      "abstainingMembers": 0
+    },
+    "M5": {
+      "n": 30,
+      "TP": 0,
+      "TN": 7,
+      "FP": 0,
+      "FN": 23,
+      "accuracy": 0.23333333333333334,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1,
+      "f1": 0,
+      "balancedAccuracy": 0.5,
+      "fpr": 0,
+      "fnr": 1,
+      "abstain": 29,
+      "abstentionRate": 0.9666666666666667,
+      "coverage": 0.033333333333333326,
+      "p50Ms": 1805.8515625,
+      "p95Ms": 2109.526073400003,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 29,
+      "abstainingMembers": 0
+    }
+  },
+  "coalitions": [
+    {
+      "mask": 0,
+      "members": [],
+      "metrics": {
+        "n": 300,
+        "TP": 100,
+        "TN": 150,
+        "FP": 0,
+        "FN": 50,
+        "accuracy": 0.8333333333333334,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "specificity": 1,
+        "f1": 0.8,
+        "balancedAccuracy": 0.8333333333333333,
+        "fpr": 0,
+        "fnr": 0.3333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 0.0027499999998781277,
+        "p95Ms": 0.004336049999972147,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0,
+          "resourceUSD": 0,
+          "premiumUSD": 0,
+          "buyerNFV": 0,
+          "systemNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV95CI": [
+            0,
+            0
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0,
+          "resourceUSD": 0,
+          "premiumUSD": 0,
+          "buyerNFV": 0,
+          "systemNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV95CI": [
+            0,
+            0
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0,
+          "resourceUSD": 0,
+          "premiumUSD": 0,
+          "buyerNFV": 0,
+          "systemNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV95CI": [
+            0,
+            0
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0,
+          "resourceUSD": 0,
+          "premiumUSD": 0,
+          "buyerNFV": 0,
+          "systemNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV95CI": [
+            0,
+            0
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0,
+          "resourceUSD": 0,
+          "premiumUSD": 0,
+          "buyerNFV": 0,
+          "systemNFV": 0,
+          "buyerNFV95CI": [
+            0,
+            0
+          ],
+          "systemNFV95CI": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 1,
+      "members": [
+        "M2"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 140,
+        "FP": 10,
+        "FN": 20,
+        "accuracy": 0.9,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9333333333333333,
+        "f1": 0.896551724137931,
+        "balancedAccuracy": 0.9,
+        "fpr": 0.06666666666666667,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 0.020353999999883854,
+        "p95Ms": 10.002676750000012,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.5721875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09000000000000001,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.48780616,
+          "systemNFV": 7.9872905,
+          "buyerNFV95CI": [
+            4.365352756116722,
+            10.601342453588256
+          ],
+          "systemNFV95CI": [
+            4.741210915674115,
+            11.216548866768292
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.6109375,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.09,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.88903080000001,
+          "systemNFV": 46.5464525,
+          "buyerNFV95CI": [
+            27.018500730900207,
+            63.39479884255657
+          ],
+          "systemNFV95CI": [
+            28.104115074723737,
+            65.6348664664615
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.659375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.64056160000001,
+          "systemNFV": 94.745405,
+          "buyerNFV95CI": [
+            55.01116360658348,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.94052006342558,
+            133.94089132529336
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.046875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.65280800000005,
+          "systemNFV": 480.3370250000001,
+          "buyerNFV95CI": [
+            279.1161961597949,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            288.01597238671803,
+            679.4552988364928
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.53125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09000000000000001,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.1681160000002,
+          "systemNFV": 962.3265500000001,
+          "buyerNFV95CI": [
+            559.6159091055008,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.2054615593469,
+            1360.910093309435
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 2,
+      "members": [
+        "M3"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6886040000000673,
+        "p95Ms": 12.678253550000468,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.79119675,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.517228074954918,
+            11.058052126417865
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.35098375,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.759044320006755,
+            65.51095737919101
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.5507175,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74875119550106,
+            133.90089132529337
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.1485875000001,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.97221447532564,
+            679.4152988364929
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1459250000001,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1619014327646,
+            1360.8700933094349
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 3,
+      "members": [
+        "M2",
+        "M3"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6886040000000673,
+        "p95Ms": 12.678253550000468,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 0
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.79119675,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.517228074954918,
+            11.058052126417865
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.35098375,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.759044320006755,
+            65.51095737919101
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.5507175,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74875119550106,
+            133.90089132529337
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.12999999999999998,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.1485875000001,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.97221447532564,
+            679.4152988364929
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1459250000001,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1619014327646,
+            1360.8700933094349
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 4,
+      "members": [
+        "M4"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 100,
+        "TN": 150,
+        "FP": 0,
+        "FN": 50,
+        "accuracy": 0.8333333333333334,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "specificity": 1,
+        "f1": 0.8,
+        "balancedAccuracy": 0.8333333333333333,
+        "fpr": 0,
+        "fnr": 0.3333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 2239.301974700007,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 2
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13177124999999998,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.1327574642428081,
+            -0.13076865714285715
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.29999999999999993,
+          "systemNFV": -0.13185624999999998,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13284880612897335,
+            -0.13085580705705707
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.1319625,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.1329644527082572,
+            -0.1309679447816676
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13281249999999997,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13389049494756095,
+            -0.13174974507735582
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.133875,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13509520735476147,
+            -0.13263480923892795
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 5,
+      "members": [
+        "M2",
+        "M4"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 140,
+        "FP": 10,
+        "FN": 20,
+        "accuracy": 0.9,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9333333333333333,
+        "f1": 0.896551724137931,
+        "balancedAccuracy": 0.9,
+        "fpr": 0.06666666666666667,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 2239.301974700007,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 2
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.5721875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.48780616,
+          "systemNFV": 7.94551925,
+          "buyerNFV95CI": [
+            4.365352756116722,
+            10.601342453588256
+          ],
+          "systemNFV95CI": [
+            4.698912464938575,
+            11.175016091310976
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.6109375,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.88903080000001,
+          "systemNFV": 46.504596250000006,
+          "buyerNFV95CI": [
+            27.018500730900207,
+            63.39479884255657
+          ],
+          "systemNFV95CI": [
+            28.062037261736442,
+            65.59346650808071
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.659375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.64056160000001,
+          "systemNFV": 94.70344250000001,
+          "buyerNFV95CI": [
+            55.01116360658348,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.89980827179618,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.046875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.65280800000005,
+          "systemNFV": 480.29421250000007,
+          "buyerNFV95CI": [
+            279.1161961597949,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.97365153994826,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.53125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.1681160000002,
+          "systemNFV": 962.2826750000002,
+          "buyerNFV95CI": [
+            559.6159091055008,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1623175857541,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 6,
+      "members": [
+        "M3",
+        "M4"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 2239.301974700007,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 2
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.7894255,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.51470134969433,
+            11.056215283176021
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.3491275,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.75696650701946,
+            65.50825180007858
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.548755,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74803940387165,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14577500000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9698936285559,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1420500000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1587574591717,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 7,
+      "members": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 2239.301974700007,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 2
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.7894255,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.51470134969433,
+            11.056215283176021
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.3491275,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.75696650701946,
+            65.50825180007858
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.548755,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74803940387165,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14577500000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9698936285559,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1420500000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1587574591717,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 8,
+      "members": [
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 100,
+        "TN": 150,
+        "FP": 0,
+        "FN": 50,
+        "accuracy": 0.8333333333333334,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "specificity": 1,
+        "f1": 0.8,
+        "balancedAccuracy": 0.8333333333333333,
+        "fpr": 0,
+        "fnr": 0.3333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 1810.81893220002,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 29
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13177124999999998,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.1327574642428081,
+            -0.13076865714285715
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.29999999999999993,
+          "systemNFV": -0.13185624999999998,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13284880612897335,
+            -0.13085580705705707
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.1319625,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.1329644527082572,
+            -0.1309679447816676
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13281249999999997,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13389049494756095,
+            -0.13174974507735582
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.133875,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13509520735476147,
+            -0.13263480923892795
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 9,
+      "members": [
+        "M2",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 140,
+        "FP": 10,
+        "FN": 20,
+        "accuracy": 0.9,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9333333333333333,
+        "f1": 0.896551724137931,
+        "balancedAccuracy": 0.9,
+        "fpr": 0.06666666666666667,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 1810.81893220002,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 29
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.5721875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.48780616,
+          "systemNFV": 7.94551925,
+          "buyerNFV95CI": [
+            4.365352756116722,
+            10.601342453588256
+          ],
+          "systemNFV95CI": [
+            4.698912464938575,
+            11.175016091310976
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.6109375,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.88903080000001,
+          "systemNFV": 46.504596250000006,
+          "buyerNFV95CI": [
+            27.018500730900207,
+            63.39479884255657
+          ],
+          "systemNFV95CI": [
+            28.062037261736442,
+            65.59346650808071
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.659375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.64056160000001,
+          "systemNFV": 94.70344250000001,
+          "buyerNFV95CI": [
+            55.01116360658348,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.89980827179618,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.046875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.65280800000005,
+          "systemNFV": 480.29421250000007,
+          "buyerNFV95CI": [
+            279.1161961597949,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.97365153994826,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.53125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.1681160000002,
+          "systemNFV": 962.2826750000002,
+          "buyerNFV95CI": [
+            559.6159091055008,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1623175857541,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 10,
+      "members": [
+        "M3",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 1810.81893220002,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 29
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.7894255,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.51470134969433,
+            11.056215283176021
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.3491275,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.75696650701946,
+            65.50825180007858
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.548755,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74803940387165,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14577500000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9698936285559,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1420500000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1587574591717,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 11,
+      "members": [
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 1810.81893220002,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 29
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.7894255,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.51470134969433,
+            11.056215283176021
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.3491275,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.75696650701946,
+            65.50825180007858
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.548755,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74803940387165,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14577500000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9698936285559,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1420500000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1587574591717,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 12,
+      "members": [
+        "M4",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 100,
+        "TN": 150,
+        "FP": 0,
+        "FN": 50,
+        "accuracy": 0.8333333333333334,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "specificity": 1,
+        "f1": 0.8,
+        "balancedAccuracy": 0.8333333333333333,
+        "fpr": 0,
+        "fnr": 0.3333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 4072.8411147999936,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 31
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13354249999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13354249999999998,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.1355149284856162,
+            -0.13153731428571425
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13371249999999996,
+          "premiumUSD": 0,
+          "buyerNFV": -0.29999999999999993,
+          "systemNFV": -0.13371249999999996,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13569761225794663,
+            -0.13171161411411408
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133925,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.133925,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13592890541651442,
+            -0.13193588956333518
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13562499999999997,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13562499999999997,
+          "buyerNFV95CI": [
+            -0.30000000000000004,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.13778098989512189,
+            -0.13349949015471166
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 0,
+          "holdUSD": 0,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13774999999999998,
+          "premiumUSD": 0,
+          "buyerNFV": -0.3,
+          "systemNFV": -0.13774999999999998,
+          "buyerNFV95CI": [
+            -0.3000000000000001,
+            -0.29999999999999993
+          ],
+          "systemNFV95CI": [
+            -0.140190414709523,
+            -0.1352696184778559
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 13,
+      "members": [
+        "M2",
+        "M4",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 140,
+        "FP": 10,
+        "FN": 20,
+        "accuracy": 0.9,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9333333333333333,
+        "f1": 0.896551724137931,
+        "balancedAccuracy": 0.9,
+        "fpr": 0.06666666666666667,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 4072.8411147999936,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 31
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.5721875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13354249999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.48780616,
+          "systemNFV": 7.943748,
+          "buyerNFV95CI": [
+            4.365352756116722,
+            10.601342453588256
+          ],
+          "systemNFV95CI": [
+            4.696614014203034,
+            11.173483315853659
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.6109375,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13371249999999996,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.88903080000001,
+          "systemNFV": 46.50274,
+          "buyerNFV95CI": [
+            27.018500730900207,
+            63.39479884255657
+          ],
+          "systemNFV95CI": [
+            28.059959448749147,
+            65.59206654969992
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.659375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133925,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.64056160000001,
+          "systemNFV": 94.70148,
+          "buyerNFV95CI": [
+            55.01116360658348,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.899096480166776,
+            133.89523332279057
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.046875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13562499999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.65280800000005,
+          "systemNFV": 480.29140000000007,
+          "buyerNFV95CI": [
+            279.1161961597949,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9713306931786,
+            679.408710674539
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.53125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13774999999999998,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.1681160000002,
+          "systemNFV": 962.2788000000002,
+          "buyerNFV95CI": [
+            559.6159091055008,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1591736121611,
+            1360.8609657314978
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 14,
+      "members": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 4072.8411147999936,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 31
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13354249999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.78765425,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.512174624433741,
+            11.054378439934178
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13371249999999996,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.34727125,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.754888694032164,
+            65.50554622096615
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133925,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.5467925,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74732761224225,
+            133.89523332279057
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13562499999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14296250000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9675727817862,
+            679.408710674539
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13774999999999998,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1381750000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1556134855788,
+            1360.8609657314978
+          ]
+        }
+      ]
+    },
+    {
+      "mask": 15,
+      "members": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "metrics": {
+        "n": 300,
+        "TP": 130,
+        "TN": 139,
+        "FP": 11,
+        "FN": 20,
+        "accuracy": 0.8966666666666666,
+        "precision": 0.9219858156028369,
+        "recall": 0.8666666666666667,
+        "specificity": 0.9266666666666666,
+        "f1": 0.8934707903780069,
+        "balancedAccuracy": 0.8966666666666667,
+        "fpr": 0.07333333333333333,
+        "fnr": 0.13333333333333333,
+        "abstain": 0,
+        "abstentionRate": 0,
+        "coverage": 1,
+        "p50Ms": 2.6912710000000892,
+        "p95Ms": 4072.8411147999936,
+        "hallucinatedCitationsRejected": 0,
+        "parseErrors": 0,
+        "rejected": 0,
+        "abstainingMembers": 31
+      },
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13354249999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.78765425,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.512174624433741,
+            11.054378439934178
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13371249999999996,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.34727125,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.754888694032164,
+            65.50554622096615
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133925,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.5467925,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74732761224225,
+            133.89523332279057
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13562499999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14296250000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9675727817862,
+            679.408710674539
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13774999999999998,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1381750000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1556134855788,
+            1360.8609657314978
+          ]
+        }
+      ]
+    }
+  ],
+  "shapley": {
+    "financial": [
+      {
+        "prevalence": 0.001,
+        "buyerNFV": {
+          "M2": 3.81890308,
+          "M3": 3.6628093299999995,
+          "M4": -0.075,
+          "M5": -0.075
+        },
+        "systemNFV": {
+          "M2": 4.01614525,
+          "M3": 3.8467181666666668,
+          "M4": -0.037604583333333344,
+          "M5": -0.037604583333333344
+        },
+        "avoidedUSD": {
+          "M2": 4.824739,
+          "M3": 4.824739,
+          "M4": 0,
+          "M5": 0
+        }
+      },
+      {
+        "prevalence": 0.005,
+        "buyerNFV": {
+          "M2": 22.519515400000003,
+          "M3": 22.36404665,
+          "M4": -0.07499999999999998,
+          "M5": -0.07499999999999998
+        },
+        "systemNFV": {
+          "M2": 23.29572625,
+          "M3": 23.12692416666667,
+          "M4": -0.037689583333333485,
+          "M5": -0.037689583333333485
+        },
+        "avoidedUSD": {
+          "M2": 24.123695,
+          "M3": 24.123695,
+          "M4": 0,
+          "M5": 0
+        }
+      },
+      {
+        "prevalence": 0.01,
+        "buyerNFV": {
+          "M2": 45.89528080000001,
+          "M3": 45.7405933,
+          "M4": -0.075,
+          "M5": -0.075
+        },
+        "systemNFV": {
+          "M2": 47.3952025,
+          "M3": 47.22718166666667,
+          "M4": -0.037795833333335846,
+          "M5": -0.037795833333335846
+        },
+        "avoidedUSD": {
+          "M2": 48.24739,
+          "M3": 48.24739,
+          "M4": 0,
+          "M5": 0
+        }
+      },
+      {
+        "prevalence": 0.05,
+        "buyerNFV": {
+          "M2": 232.90140400000007,
+          "M3": 232.75296650000004,
+          "M4": -0.075,
+          "M5": -0.075
+        },
+        "systemNFV": {
+          "M2": 240.19101250000003,
+          "M3": 240.02924166666674,
+          "M4": -0.038645833333338056,
+          "M5": -0.038645833333338056
+        },
+        "avoidedUSD": {
+          "M2": 241.23695000000006,
+          "M3": 241.23695000000006,
+          "M4": 0,
+          "M5": 0
+        }
+      },
+      {
+        "prevalence": 0.1,
+        "buyerNFV": {
+          "M2": 466.6590580000001,
+          "M3": 466.5184330000001,
+          "M4": -0.075,
+          "M5": -0.075
+        },
+        "systemNFV": {
+          "M2": 481.1857750000001,
+          "M3": 481.03181666666677,
+          "M4": -0.03970833333332607,
+          "M5": -0.03970833333332607
+        },
+        "avoidedUSD": {
+          "M2": 482.4739000000001,
+          "M3": 482.4739000000001,
+          "M4": 0,
+          "M5": 0
+        }
+      }
+    ],
+    "TP": {
+      "M2": 15,
+      "M3": 15,
+      "M4": 0,
+      "M5": 0
+    },
+    "FP": {
+      "M2": 5,
+      "M3": 6,
+      "M4": 0,
+      "M5": 0
+    }
+  },
+  "scaling": [
+    {
+      "name": "one",
+      "voters": [
+        "HistGradientBoosting fold 1"
+      ],
+      "n": 300,
+      "TP": 124,
+      "TN": 142,
+      "FP": 8,
+      "FN": 26,
+      "accuracy": 0.8866666666666667,
+      "precision": 0.9393939393939394,
+      "recall": 0.8266666666666667,
+      "specificity": 0.9466666666666667,
+      "f1": 0.8794326241134752,
+      "balancedAccuracy": 0.8866666666666667,
+      "fpr": 0.05333333333333334,
+      "fnr": 0.17333333333333334,
+      "abstain": 0,
+      "abstentionRate": 0,
+      "coverage": 1,
+      "p50Ms": 0.41541650000002583,
+      "p95Ms": 10.401080900000087,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 0,
+      "abstainingMembers": 0,
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 7.1353729999999995,
+          "holdUSD": 1.25775,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09000000000000001,
+          "premiumUSD": 0.21406118999999998,
+          "buyerNFV": 5.36356181,
+          "systemNFV": 5.787623,
+          "buyerNFV95CI": [
+            3.243843796146046,
+            8.373881279283019
+          ],
+          "systemNFV95CI": [
+            3.598737828122054,
+            8.91300373066907
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 35.676865,
+          "holdUSD": 1.2887499999999998,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.09,
+          "premiumUSD": 1.0703059499999998,
+          "buyerNFV": 33.017809050000004,
+          "systemNFV": 34.298114999999996,
+          "buyerNFV95CI": [
+            20.490385429304478,
+            50.021328539742086
+          ],
+          "systemNFV95CI": [
+            21.372960009947434,
+            51.842794125082996
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 71.35373,
+          "holdUSD": 1.3275000000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09,
+          "premiumUSD": 2.1406118999999997,
+          "buyerNFV": 67.5856181,
+          "systemNFV": 69.93623,
+          "buyerNFV95CI": [
+            41.9350031403441,
+            102.08139718903985
+          ],
+          "systemNFV95CI": [
+            43.47304193593233,
+            105.51432835972166
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 356.76865,
+          "holdUSD": 1.6375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09,
+          "premiumUSD": 10.703059499999998,
+          "buyerNFV": 344.1280905,
+          "systemNFV": 355.04115,
+          "buyerNFV95CI": [
+            213.42583523375762,
+            519.2168483938815
+          ],
+          "systemNFV95CI": [
+            220.2769610746667,
+            535.5733574972905
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 713.5373,
+          "holdUSD": 2.025,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.09000000000000001,
+          "premiumUSD": 21.406118999999997,
+          "buyerNFV": 689.806181,
+          "systemNFV": 711.4223,
+          "buyerNFV95CI": [
+            427.79662531714837,
+            1040.905681359993
+          ],
+          "systemNFV95CI": [
+            441.2888769989666,
+            1073.4086995668113
+          ]
+        }
+      ]
+    },
+    {
+      "name": "threeSimilar",
+      "voters": [
+        "HistGradientBoosting fold 1",
+        "HistGradientBoosting fold 2",
+        "HistGradientBoosting fold 3"
+      ],
+      "n": 300,
+      "TP": 121,
+      "TN": 144,
+      "FP": 6,
+      "FN": 29,
+      "accuracy": 0.8833333333333333,
+      "precision": 0.952755905511811,
+      "recall": 0.8066666666666666,
+      "specificity": 0.96,
+      "f1": 0.8736462093862816,
+      "balancedAccuracy": 0.8833333333333333,
+      "fpr": 0.04,
+      "fnr": 0.19333333333333333,
+      "abstain": 0,
+      "abstentionRate": 0,
+      "coverage": 1,
+      "p50Ms": 1.1808955000000427,
+      "p95Ms": 11.189871950000109,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 0,
+      "abstainingMembers": 0,
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 5.887753,
+          "holdUSD": 0.9444374999999999,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.16999999999999998,
+          "premiumUSD": 0.17663259,
+          "buyerNFV": 4.46668291,
+          "systemNFV": 4.7733155,
+          "buyerNFV95CI": [
+            2.4397482811907576,
+            6.459514438427551
+          ],
+          "systemNFV95CI": [
+            2.669375929958643,
+            6.858701564652737
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 29.438765,
+          "holdUSD": 0.9721875000000001,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.16999999999999996,
+          "premiumUSD": 0.88316295,
+          "buyerNFV": 27.28341455,
+          "systemNFV": 28.296577499999998,
+          "buyerNFV95CI": [
+            15.849090157936503,
+            38.50602491496212
+          ],
+          "systemNFV95CI": [
+            16.503213650793644,
+            39.88001281723484
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 58.87753,
+          "holdUSD": 1.006875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.16999999999999998,
+          "premiumUSD": 1.7663259,
+          "buyerNFV": 55.804329100000004,
+          "systemNFV": 57.700655,
+          "buyerNFV95CI": [
+            32.76954930677252,
+            78.80534375256629
+          ],
+          "systemNFV95CI": [
+            33.948364024419575,
+            81.4312758410575
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 294.38765,
+          "holdUSD": 1.284375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.16999999999999998,
+          "premiumUSD": 8.8316295,
+          "buyerNFV": 283.97164549999997,
+          "systemNFV": 292.933275,
+          "buyerNFV95CI": [
+            168.1490303329992,
+            400.256829952946
+          ],
+          "systemNFV95CI": [
+            173.5231039212345,
+            412.8289792348609
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 588.7753,
+          "holdUSD": 1.63125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.16999999999999996,
+          "premiumUSD": 17.663259,
+          "buyerNFV": 569.180791,
+          "systemNFV": 586.97405,
+          "buyerNFV95CI": [
+            337.37338161578253,
+            802.2038842648664
+          ],
+          "systemNFV95CI": [
+            347.99152879225306,
+            827.2181828286962
+          ]
+        }
+      ]
+    },
+    {
+      "name": "threeDiverse",
+      "voters": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "n": 300,
+      "TP": 130,
+      "TN": 139,
+      "FP": 11,
+      "FN": 20,
+      "accuracy": 0.8966666666666666,
+      "precision": 0.9219858156028369,
+      "recall": 0.8666666666666667,
+      "specificity": 0.9266666666666666,
+      "f1": 0.8934707903780069,
+      "balancedAccuracy": 0.8966666666666667,
+      "fpr": 0.07333333333333333,
+      "fnr": 0.13333333333333333,
+      "abstain": 0,
+      "abstentionRate": 0,
+      "coverage": 1,
+      "p50Ms": 2.6912710000000892,
+      "p95Ms": 2239.301974700007,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 0,
+      "abstainingMembers": 2,
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13177124999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.7894255,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.51470134969433,
+            11.056215283176021
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13185624999999998,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.3491275,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.75696650701946,
+            65.50825180007858
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1319625,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.548755,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74803940387165,
+            133.89806232404197
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13281249999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14577500000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9698936285559,
+            679.4120047555159
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133875,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1420500000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1587574591717,
+            1360.8655295204662
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fourSpecialists",
+      "voters": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "n": 300,
+      "TP": 130,
+      "TN": 139,
+      "FP": 11,
+      "FN": 20,
+      "accuracy": 0.8966666666666666,
+      "precision": 0.9219858156028369,
+      "recall": 0.8666666666666667,
+      "specificity": 0.9266666666666666,
+      "f1": 0.8934707903780069,
+      "balancedAccuracy": 0.8966666666666667,
+      "fpr": 0.07333333333333333,
+      "fnr": 0.13333333333333333,
+      "abstain": 0,
+      "abstentionRate": 0,
+      "coverage": 1,
+      "p50Ms": 2.6912710000000892,
+      "p95Ms": 4072.8411147999936,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 0,
+      "abstainingMembers": 31,
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 1.7282812500000002,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13354249999999998,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 7.33171241,
+          "systemNFV": 7.78765425,
+          "buyerNFV95CI": [
+            4.163306736643947,
+            10.477708411585422
+          ],
+          "systemNFV95CI": [
+            4.512174624433741,
+            11.054378439934178
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 1.76640625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.13371249999999996,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 44.73356205,
+          "systemNFV": 46.34727125,
+          "buyerNFV95CI": [
+            26.713429976183225,
+            63.287779834596414
+          ],
+          "systemNFV95CI": [
+            27.754888694032164,
+            65.50554622096615
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 1.8140625000000001,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.133925,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 91.4858741,
+          "systemNFV": 94.5467925,
+          "buyerNFV95CI": [
+            54.859394738658956,
+            129.62453623610418
+          ],
+          "systemNFV95CI": [
+            56.74732761224225,
+            133.89523332279057
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 2.1953125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13562499999999997,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 465.50437050000005,
+          "systemNFV": 480.14296250000007,
+          "buyerNFV95CI": [
+            279.11243824840255,
+            658.7858711762613
+          ],
+          "systemNFV95CI": [
+            287.9675727817862,
+            679.408710674539
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 2.671875,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.13774999999999998,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 933.0274910000002,
+          "systemNFV": 962.1381750000002,
+          "buyerNFV95CI": [
+            559.6123489789185,
+            1319.7812379889717
+          ],
+          "systemNFV95CI": [
+            577.1556134855788,
+            1360.8609657314978
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fiveSpecialists",
+      "voters": [
+        "M2",
+        "HistGradientBoosting",
+        "LogisticRegression",
+        "M4",
+        "M5"
+      ],
+      "n": 300,
+      "TP": 135,
+      "TN": 101,
+      "FP": 49,
+      "FN": 15,
+      "accuracy": 0.7866666666666666,
+      "precision": 0.7336956521739131,
+      "recall": 0.9,
+      "specificity": 0.6733333333333333,
+      "f1": 0.8083832335329342,
+      "balancedAccuracy": 0.7866666666666666,
+      "fpr": 0.32666666666666666,
+      "fnr": 0.1,
+      "abstain": 0,
+      "abstentionRate": 0,
+      "coverage": 1,
+      "p50Ms": 2.6912710000000892,
+      "p95Ms": 4072.8411147999936,
+      "hallucinatedCitationsRejected": 0,
+      "parseErrors": 0,
+      "rejected": 0,
+      "abstainingMembers": 31,
+      "financial": [
+        {
+          "prevalence": 0.001,
+          "avoidedUSD": 9.649478,
+          "holdUSD": 8.128125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.1735425,
+          "premiumUSD": 0.28948434,
+          "buyerNFV": 0.9318686599999995,
+          "systemNFV": 1.3478104999999996,
+          "buyerNFV95CI": [
+            -2.3921362460706823,
+            4.669957803296263
+          ],
+          "systemNFV95CI": [
+            -2.0955179467821243,
+            5.190715663802442
+          ]
+        },
+        {
+          "prevalence": 0.005,
+          "avoidedUSD": 48.24739,
+          "holdUSD": 8.140625,
+          "feeUSD": 0.29999999999999993,
+          "resourceUSD": 0.17371250000000002,
+          "premiumUSD": 1.4474217,
+          "buyerNFV": 38.359343300000006,
+          "systemNFV": 39.9330525,
+          "buyerNFV95CI": [
+            20.39265464333313,
+            57.559526141158166
+          ],
+          "systemNFV95CI": [
+            21.3935103339354,
+            59.7046765904608
+          ]
+        },
+        {
+          "prevalence": 0.01,
+          "avoidedUSD": 96.49478,
+          "holdUSD": 8.15625,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.173925,
+          "premiumUSD": 2.8948434,
+          "buyerNFV": 85.14368660000001,
+          "systemNFV": 88.16460500000001,
+          "buyerNFV95CI": [
+            48.695112946242844,
+            123.4916151368663
+          ],
+          "systemNFV95CI": [
+            50.57312018278196,
+            127.72183321425388
+          ]
+        },
+        {
+          "prevalence": 0.05,
+          "avoidedUSD": 482.47390000000007,
+          "holdUSD": 8.28125,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.175625,
+          "premiumUSD": 14.474217000000001,
+          "buyerNFV": 459.41843300000005,
+          "systemNFV": 474.01702500000005,
+          "buyerNFV95CI": [
+            274.3661559760714,
+            652.0799086398982
+          ],
+          "systemNFV95CI": [
+            283.18049730180655,
+            672.6627481381759
+          ]
+        },
+        {
+          "prevalence": 0.1,
+          "avoidedUSD": 964.9478000000001,
+          "holdUSD": 8.4375,
+          "feeUSD": 0.3,
+          "resourceUSD": 0.17775000000000002,
+          "premiumUSD": 28.948434000000002,
+          "buyerNFV": 927.2618660000002,
+          "systemNFV": 956.3325500000002,
+          "buyerNFV95CI": [
+            555.1132555950046,
+            1313.4282208492596
+          ],
+          "systemNFV95CI": [
+            572.616520101665,
+            1354.4679485917854
+          ]
+        }
+      ]
+    }
+  ]
+}

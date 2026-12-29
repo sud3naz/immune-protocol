@@ -1,12 +1,16 @@
 {
   "name": "immune-guardian",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "tsc",
     "mcp": "node dist/mcp.js",
     "test": "node --test tests/*.test.mjs",
+    "v13:status": "node v13/participant.mjs status",
+    "v13:audit": "node v13/audit.mjs",
+    "v13:audit:offline": "node v13/audit.mjs --offline",
+    "v13:playground": "node v13/playground.mjs",
     "v12:status": "node v12/participant.mjs status",
     "v12:audit": "node v12/audit.mjs",
     "v12:audit:offline": "node v12/audit.mjs --offline",

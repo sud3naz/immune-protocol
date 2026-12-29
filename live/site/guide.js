@@ -53,7 +53,7 @@ async function copy(button) {
 }
 
 const install = "npm ci --ignore-scripts\nnpm run build";
-const config = (vault) => JSON.stringify(
+const config = (vault, version = "V12") => JSON.stringify(
   {
     mcpServers: {
       immune: {
@@ -65,7 +65,8 @@ const config = (vault) => JSON.stringify(
           IMMUNE_ALLOW_PROOF: "0",
           IMMUNE_ALLOW_V11: "0",
           IMMUNE_ALLOW_V12: "0",
-          ...(vault && { IMMUNE_V12_VAULT: vault }),
+          IMMUNE_ALLOW_V13: "0",
+          ...(vault && { [`IMMUNE_${version}_VAULT`]: vault }),
         },
       },
     },
@@ -80,8 +81,8 @@ const proof = '<a href="#demo/2/proof">Inspect receipt 02 →</a>';
 const connect = '<a href="#connect">Connect a model →</a>';
 const audit = '<a href="#records/audit10.json">audit export</a>';
 
-const v12Tools = (rows) => rows.map(([name, description]) =>
-  `<tr><td><code>immune_v12_${name}</code></td><td>${description}</td></tr>`,
+const toolRows = (version, rows) => rows.map(([name, description]) =>
+  `<tr><td><code>immune_${version}_${name}</code></td><td>${description}</td></tr>`,
 ).join("");
 
 const guides = {
@@ -90,7 +91,7 @@ const guides = {
       "kit",
       "Get the sample invoices",
       `
-      <p>Use Node.js 24 or later with npm. <a href="#v12/start">Run an isolated V12 Testnet vault</a> or follow this guide to verify the three signed V10 invoices.</p>
+      <p>Use Node.js 24 or later with npm. Run an isolated Testnet vault with <a href="#v13/start">V13</a> or <a href="#v12/start">V12</a> or follow this guide to verify the three signed V10 invoices.</p>
       <a class="primary" href="guardian-kit.zip" download>Download Guardian Kit <span aria-hidden="true">↓</span></a>
       <p class="gd-note">ZIP · Unpack and open <code>immune-guardian</code> in your terminal.</p>`,
     ],
@@ -125,7 +126,7 @@ const guides = {
       "audit",
       "Read all three receipts",
       `
-      <p>For V12, <a href="#v12">check the four settlements on Testnet</a>. For V10, first ${build} and run the ${check}. From <code>immune-guardian</code>, run the read-only audit. It sends public transaction references to Stellar Testnet.</p>
+      <p>For V13, <a href="#v13">check all 36 transactions on Testnet</a>. For V12, <a href="#v12">check the four settlements on Testnet</a>. For V10, first ${build} and run the ${check}. From <code>immune-guardian</code>, run the read-only audit. It sends public transaction references to Stellar Testnet.</p>
       ${snippet("node v10/audit.mjs")}
       <p>The audit checks the contract, votes and settlement records, then compares the final nine payments with the vault’s history.</p>`,
     ],
@@ -189,13 +190,43 @@ const guides = {
       ${snippet(install)}`,
     ],
     [
+      "guardian13",
+      "Connect your AI to V13",
+      `
+      <p>Use the <a href="#mcp/configure">MCP configuration</a> to read the published vault. For a fresh vault, follow the <a href="#v13/start">V13 playground</a> and set <code>IMMUNE_V13_VAULT</code> to the address it prints. Restart the client and call <code>immune_v13_status</code> with <code>{}</code> to check the address.</p>
+      <p><strong>9 read-only tools</strong> are available with <code>IMMUNE_ALLOW_V13=0</code>. No key is required.</p>
+      <table aria-label="Read-only V13 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${toolRows("v13", [
+        ["status", "Check the deployment, policy and signer status."],
+        ["vendor", "Read payment history, spend and limits by vendorId."],
+        ["check_risk", "Check vendorId, payee, currencyHash and amount in stroops against policy."],
+        ["orders", "List recent orders. Use limit and onlyOpen to narrow the list."],
+        ["order", "Read a bill by id. Include account for a guardian’s ballot."],
+        ["guardian", "Check a guardian’s credential, quality and eligibility by account."],
+        ["epoch", "Read exam deadlines and reveal status by epochId."],
+        ["ballot", "Look up a public finding by order id and guardian account."],
+        ["redact_preview", "Preview the minimized context and its hash locally before model inference."],
+      ])}</tbody></table>
+      <p><strong>9 opt-in tools</strong> appear after you set <code>IMMUNE_ALLOW_V13=1</code> and restart. Each requires <code>"confirm": true</code>. Keep private keys out of chat. The five published orders have closed.</p>
+      <table aria-label="Opt-in V13 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${toolRows("v13", [
+        ["init", "Create or reuse a local Testnet key and fund it with Friendbot."],
+        ["commit_exam", "Commit ordered STOP decisions for a model, family and specialty."],
+        ["grade_exam", "Open the saved commitment after reveal for grading."],
+        ["sign_finding", "Verify evidence and sign a finding locally for a relayer."],
+        ["submit_finding", "Verify evidence and submit a binding finding directly."],
+        ["submit_bundle", "Relay up to 16 signed findings for one order."],
+        ["settle", "Settle an order after its voting deadline."],
+        ["claim", "Pay an eligible STOP reward to the guardian."],
+        ["claim_screening", "Collect accumulated screening fees for a guardian."],
+      ])}</tbody></table>`,
+    ],
+    [
       "guardian12",
       "Connect your AI to V12",
       `
       <p><a href="#v12/start">Run an isolated vault</a> with <code>node v12/playground.mjs --confirm</code>. The playground settles all four orders. You can inspect them even after voting closes.</p>
       <p>Use the <a href="#mcp/configure">MCP configuration</a> for the published vault. To inspect your own run, add <code>IMMUNE_V12_VAULT</code> to <code>env</code> with the printed contract address. Restart the client and call <code>immune_v12_status</code> with <code>{}</code> to check the target.</p>
       <p>With <code>IMMUNE_ALLOW_V12=0</code>, seven tools can read Testnet without a key.</p>
-      <table aria-label="Read-only V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${v12Tools([
+      <table aria-label="Read-only V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${toolRows("v12", [
         ["status", "Check the vault address, policy and signer status."],
         ["vendor", "Read a vendor’s payment history and limits by vendorId."],
         ["check_risk", "Check vendorId, payee and amount in stroops against policy."],
@@ -205,7 +236,7 @@ const guides = {
         ["epoch", "Read exam deadlines and reveal status by epochId."],
       ])}</tbody></table>
       <p>Set <code>IMMUNE_ALLOW_V12=1</code> and restart only to enable signing and Testnet writes. Each additional tool requires <code>"confirm": true</code>. Keep private keys out of chat. Voting requires a valid credential and an open order.</p>
-      <table aria-label="Opt-in V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${v12Tools([
+      <table aria-label="Opt-in V12 MCP tools"><thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>${toolRows("v12", [
         ["init", "Create or reuse a local Testnet key and fund it with Friendbot."],
         ["commit_exam", "Commit a model’s ordered STOP decisions before reveal."],
         ["grade_exam", "Open the saved commitment after reveal for grading."],
@@ -259,6 +290,16 @@ const guides = {
 };
 
 const library = [
+  [
+    "V13 · Testnet and model benchmark",
+    [
+      ["thirteen.json", "V13 vault manifest", "Soroban vault, WASM hash and deployment transactions.", "contract stellar"],
+      ["trial13.json", "Archived V13 orders", "Five settlements, local model findings, veto and weighted claims.", "order 0 order 1 order 2 order 3 order 4 paid policy_held ai_stopped screening qwen llama nomic"],
+      ["archive13.json", "V13 transaction archive", "Testnet envelopes, results and metadata for 36 transactions.", "xdr ledger evidence"],
+      ["benchmark13.json", "Multi-model benchmark", "Accuracy and net financial value across 300 unseen synthetic invoices.", "nfv hybrid 540 qwen llama nomic sklearn"],
+      ["contribution13.json", "Shapley contributions", "Marginal value of each specialist across 16 model combinations.", "nfv economics diagnostic"],
+    ],
+  ],
   [
     "V12 · Testnet and offline benchmark",
     [
@@ -391,7 +432,7 @@ function records(root, selected) {
           `<section><h2>${group}</h2>${files
             .map(([file, title, description, keywords]) => {
               const open = file === selected;
-              const ids = group.startsWith("V12") || ["history10.json", "plan10.json", "ten.json"].includes(file)
+              const ids = group.startsWith("V") || ["history10.json", "plan10.json", "ten.json"].includes(file)
                 ? ""
                 : "V10-001 V10-002 V10-003 invoice 01 invoice 02 invoice 03";
               rows.push({
@@ -413,7 +454,7 @@ function records(root, selected) {
             .join("")}</section>`,
       )
       .join("")}
-    <div class="gd-next"><a href="#v12">V12 Testnet proof →</a>${returnLink}</div>
+    <div class="gd-next"><a href="#v13">V13 Testnet proof →</a><a href="#v12">V12 Testnet proof →</a>${returnLink}</div>
   </div>`;
   const search = root.querySelector("input");
   const articles = [...root.querySelectorAll(".gd-file")];

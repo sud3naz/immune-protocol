@@ -1,3 +1,39 @@
+# IMMUNE V13 · Stellar Hacks Full Orbit
+
+**Pay December on time. Stop November from being paid twice.** IMMUNE holds corporate payments in Soroban escrow while local AI guardians look for repeated obligations. The vault rechecks deterministic policy before funds move.
+
+[Source repository](https://github.com/Foreveranka/immune-protocol) · [Setup](V13.md) · [Demo script and judge briefing](docs/v13/HACKATHON-QA.md) · [Submission snapshot](docs/v13/state.json)
+
+**Testnet vault** · [`CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R`](https://stellar.expert/explorer/testnet/contract/CCSPWUS35DMAP36M2ILQDPYDYCEGX6CW7KLKDSO755WEOUIFDBQZYU3R)
+
+[WASM](immune_v13.wasm) · 61,287 bytes · SHA-256 `0a87725b7bf9aef2ab3df519eaedda6907c90964da52bd6010006d750009b5a5` · [Upload](https://stellar.expert/explorer/testnet/tx/7b77cdbf94523ebe825f22d73e03dd7af004704a25be085b8047d0dbbd71cde3) · [Deployment](https://stellar.expert/explorer/testnet/tx/77be972899eeb0d69bdfdc306c1fc76f418b5f654e366d80cec4e43dd5497a38)
+
+## What to inspect
+
+1. Compare [two signed approvals](https://stellar.expert/explorer/testnet/tx/2de6090b9a075b4f21a3ecc6252d803f5da900462ee8f9517538cfd0e37596e3) with the [policy hold](https://stellar.expert/explorer/testnet/tx/8199e8472156c6b65a94d0d3985bd616c51ad948453fd9404c23914f414f5b81). The earlier payment changed the vendor median, putting the new amount above the rolling threshold.
+2. Open the [November duplicate](https://stellar.expert/explorer/testnet/tx/6700bca641d173f209a5b04c0e07f63d67fd916974df6844f1c78b11baf0cb56) and [December payment](https://stellar.expert/explorer/testnet/tx/003c4243e54596c6aefc0d0f4c20ef4f029bb25db1f2fe6b7b95d4f935572736). The same amount gets different outcomes. Qwen and Llama cite the original record for the repeated obligation.
+3. Follow [the veto](https://stellar.expert/explorer/testnet/tx/bda5354c5246c9dc33f800edddde8ca6d9d81d3b5429015af6b3340e02a2820f) and [the next assessment against the same prior](https://stellar.expert/explorer/testnet/tx/aaa475bc04a209b85001ad344657e832000e39c046285b04fed3576d8d9bb0ae). The bookkeeper splits the award into [1,620](https://stellar.expert/explorer/testnet/tx/0eef6af7d92b90b82b3d06cb95f60f6285cd73e2bdffe56661ab57185848847a) and [1,080](https://stellar.expert/explorer/testnet/tx/2f072d5350cf8d03e0e71f39fe05b2a412a0ae0d4761f86cc6996eb3abe77058) test stroops. Each guardian collects another 1,500 for correct reviews.
+
+Soroban verifies individual Ed25519 signatures in one relayed transaction per order. Native XLM transfer, payment receipt and rolling memory update share one atomic invocation. The relayer pays for bundles. [All 36 receipts](docs/v13/TESTNET-EVIDENCE.md) reconcile 74,811,536 stroops in network fees including code upload.
+
+## Verify with Node 24+ from the repository root
+
+```sh
+cd live
+npm ci --ignore-scripts
+npm run build
+node v13/audit.mjs --offline
+node v13/audit.mjs
+```
+
+## What the buyer evidence supports
+
+The [540-case synthetic experiment](docs/v13/AI-BENCHMARK.md) used disjoint development and test vendors. The strongest frozen policy (`M2`, mixing advance reconciliation with Nomic embeddings) reached 90.00% accuracy versus 83.33% for enterprise accounting (`D`), with [modeled buyer value](docs/v13/FINANCIAL-VALUE.md) of +$7.49 per accounting pass at 0.1% residual loss prevalence. **Important P0 disclosure:** an independent post-hoc deterministic comparator (`D + advance reconciliation + matching scope, period, and amount`, using no embeddings or ML) reproduced 300/300 of M2's decisions, so this frozen benchmark does not isolate incremental embedding value. Neither 3B model added a verified detection under the initial action-first prompt; an exploratory evidence-first follow-up (`ablation13.json`) reached 40/40 with Llama-3.2-3B on BEC and missing-proof cases and needs a fresh holdout.
+
+The [local Testnet run](live/site/trial13.json) used a narrower prompt, one operator, and pre-queue local 3B inference (`live/v13/playground.mjs:468` completes inference before `queue()` opens each 25-second voting window). An independent Phase 11 review scored V13 **62/100** (vs provisional internal **76/100** and V12 **61/100**; see [AGENT-REVIEWS.md](docs/v13/AGENT-REVIEWS.md)). There is no production savings claim, independent guardian identity proof, execution attestation or mainnet deployment. The V13 demo link above is a plan. The following V12 submission preserves historical links, including its video and kit references. Hosted assets may change.
+
+---
+
 # IMMUNE V12 • Corporate Financial Memory + Permissionless AI Guardians on Stellar
 
 ## One line
