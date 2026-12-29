@@ -1,6 +1,7 @@
 import { mountDemo, sandbox, queue } from "./replay.js";
 const $ = (id) => document.getElementById(id);
 const pages = {
+  nova: ["NOVA Industries"],
   v13: [
     "V13 Testnet",
     "IMMUNE V13",
@@ -23,11 +24,11 @@ const pages = {
   developers: ["Quickstart", "Quickstart", "Verify the sample payments locally. No wallet or keys required."],
   connect: ["Connect a model", "Connect a model", "Test a model against the public practice cases."],
   stellar: ["Verify on Stellar", "Verify on Stellar", "Check the recorded receipts against Stellar Testnet."],
-  mcp: ["MCP integration", "MCP integration", "Connect your AI to a V13 or V12 vault or explore the V11 voting pilot."],
+  mcp: ["MCP integration", "MCP integration", "Inspect NOVA, connect your AI to V13 or V12, or explore the V11 voting pilot."],
   records: [
     "Evidence library",
     "Evidence library",
-    "Inspect V13 and V12 Testnet orders, model benchmarks and the three V10 invoices.",
+    "Inspect NOVA, V13 and V12 Testnet orders, model benchmarks and the three V10 invoices.",
   ],
   archive: [
     "Research archive",
@@ -207,12 +208,12 @@ async function render() {
       return;
     }
   }
-  const group = lab.includes(key)
-    ? "lab"
-    : Object.hasOwn(pages, key)
-      ? "developers"
-      : key === "demo"
-        ? "demo"
+  const group = key === "nova" || key === "demo"
+    ? key
+    : lab.includes(key)
+      ? "lab"
+      : Object.hasOwn(pages, key)
+        ? "developers"
         : "home";
   const view = group === "lab" || group === "developers" ? "work" : group;
   const selection = Number(num) >= 1 && Number(num) <= 3 && Number.isInteger(+num) ? +num : remember;
@@ -243,6 +244,19 @@ async function render() {
   }
   previous = key;
   if (view !== "work") window.dispatchEvent(new CustomEvent("immune-route", { detail: key }));
+  if (view === "nova") {
+    const root = $("nova-content");
+    root.innerHTML = '<p class="pending" role="status">Loading NOVA payment records…</p>';
+    try {
+      const { loadNova } = await import("./nova.js");
+      const mount = await loadNova();
+      if (turn === revision) mount(root, num);
+    } catch (error) {
+      console.error(error);
+      if (turn === revision) root.innerHTML = failure;
+    }
+    return;
+  }
   if (view === "home") {
     if (key === "how") {
       $("guide").scrollIntoView();
@@ -319,7 +333,7 @@ async function render() {
         (key === "records" ? "evidence library" : "documentation") +
         "…</p>";
     try {
-      const guide = await import("./guide.js?v=20261229-13");
+      const guide = await import("./guide.js?v=20261229-nova");
       let viewer;
       if (key === "v13") viewer = await (await import("./v13.js")).loadV13();
       if (key === "v12") viewer = await (await import("./v12.js")).loadV12();

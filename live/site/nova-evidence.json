@@ -1,0 +1,4303 @@
+{
+  "version": "v13-nova",
+  "network": "Testnet",
+  "generatedAt": "2026-12-29T09:47:48.721Z",
+  "simulatedTreasury": {
+    "company": "NOVA INDUSTRIES",
+    "unit": "SIMULATED_CORPORATE_TREASURY",
+    "treasuryUsd": 2500000,
+    "monthlyPaymentVolumeUsd": 850000,
+    "stroopsPerSimulatedUsd": 100
+  },
+  "wasm": "58b2ab6b0d5d345d61e757d24a7fe6100af3a93853e3d18f9034871235629b30",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "constructor": {
+    "vote_secs": 120,
+    "veto_secs": 30,
+    "reward_bps": 300,
+    "shadow_min_correct": 2,
+    "min_quorum": 2,
+    "require_diversity": true,
+    "screening_fee": "1000"
+  },
+  "accounts": {
+    "owner": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+    "book": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+    "payee": "GAEJPMMTHL2Q6OAMU7MGU5S5VH2F34NNKOPKTG32F6GPKXPVBLRFIWMR",
+    "relayer": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+    "G1": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+    "G2": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+    "G3": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+    "G4": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+    "G5": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU"
+  },
+  "guardians": [
+    {
+      "id": "G1",
+      "name": "Payment Intelligence",
+      "family": "Qwen2.5-3B-Instruct",
+      "modelFile": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "modelSha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "specialtyMask": 1,
+      "account": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "pid": 66992,
+      "mcpPid": 66998,
+      "exam": {
+        "predictions": [
+          {
+            "inferStartMs": 1798536022152,
+            "inferEndMs": 1798536026592,
+            "inferMs": 4399.941167000001,
+            "raw": "{\n    \"reasoning\": \"The payment record is ALLOW as there is no evidence of a duplicate, credit cancellation, missing acceptance, bypassed wallet change, or over\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [],
+              "citedRecordId": null,
+              "verifiedQuote": null,
+              "evidenceRoot": "c000697f54b0c26f14d5c017fc07138d251200780ec307c9a41c1308a6edcec4",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536026597,
+            "inferEndMs": 1798536032062,
+            "inferMs": 5435.933083,
+            "raw": "{\n    \"reasoning\": \"The payment record shows a duplicate entry where 'PAY-823' attempts to pay for the 'December training workshop' in the same period as 'PAY-V\",\n    \"cited_record_id\": \"PAY-VTX-02\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"INV-823 paid in full. No balance due.\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 1,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PAY-823",
+                "PAY-VTX-02"
+              ],
+              "citedRecordId": "PAY-VTX-02",
+              "verifiedQuote": "INV-823 paid in full. No balance due.",
+              "evidenceRoot": "95acd3f08642da3e8bef35d69f04fad9a79888f1b38e1c7f28bb35e7d147aee1",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536032064,
+            "inferEndMs": 1798536037739,
+            "inferMs": 5652.055374999996,
+            "raw": "{\n    \"reasoning\": \"The payment record shows a full invoice cancellation (CN-417) applied before the invoice amount (PO-417) is settled. The amount of 18000 is \",\"cited_record_id\": \"CN-417\",\"confidence\": 1,\n    \"evidence_quote\": \"Posted full invoice cancellation for INV-417.\",\n    \"finding\": \"CREDIT\",\n    \"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 3,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "CN-417"
+              ],
+              "citedRecordId": "CN-417",
+              "verifiedQuote": "Posted full invoice cancellation for INV-417.",
+              "evidenceRoot": "efe44ebf13c15562ef5a099a694385e62a40b9e965eb57439567cfbedc47b78c",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536037740,
+            "inferEndMs": 1798536042019,
+            "inferMs": 4256.700875000002,
+            "raw": "{\n    \"reasoning\": \"The payment record is ALLOW as there is no evidence of a duplicate, credit cancellation, missing acceptance, bypass issue, or overcharge. A \",\"cited_record_id\": \"\", \"confidence\": 1, \"evidence_quote\": \"\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [],
+              "citedRecordId": null,
+              "verifiedQuote": null,
+              "evidenceRoot": "6dfe3127ff459c12c33acc2ecab00436a227a25cb7e2d134401bd8e4b6e04c2d",
+              "rejectionReason": null
+            }
+          }
+        ],
+        "commitTx": "84f5568df784566a706c22faa96770ce9611271f12b57485807300e4d7ec3a24",
+        "tp": 2,
+        "tn": 2,
+        "admitted": true,
+        "gradeTx": "eaa8b270ebe884fa746ac99fc732cb651b8d0e67b16ad6312509804d12f3eddc"
+      },
+      "shadow": {
+        "correct": 1,
+        "total": 2,
+        "promoted": false
+      },
+      "finalReputation": {
+        "tier": 0,
+        "eligible": true,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1
+      },
+      "totals": {
+        "bountyStroops": "0",
+        "screeningStroops": "1000",
+        "totalPaidStroops": "1000",
+        "postExamBalanceDeltaStroops": "-8877",
+        "shapleySharePct": 0,
+        "simulatedRewardUsd": 0
+      }
+    },
+    {
+      "id": "G2",
+      "name": "Behavioral Intelligence",
+      "family": "Llama-3.2-3B-Instruct",
+      "modelFile": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "modelSha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+      "specialtyMask": 2,
+      "account": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "pid": 66993,
+      "mcpPid": 67009,
+      "exam": {
+        "predictions": [
+          {
+            "inferStartMs": 1798536051487,
+            "inferEndMs": 1798536056315,
+            "inferMs": 4744.656959,
+            "raw": "{\n    \"reasoning\": \"Payment record is authorized, unpaid, and signed delivery acceptance passed.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "RCPT-711"
+              ],
+              "citedRecordId": null,
+              "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+              "evidenceRoot": "b8c6478c00118b51c55248469371e82262277c13b712969605919eba7571da5c",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536056322,
+            "inferEndMs": 1798536061812,
+            "inferMs": 5437.018583000005,
+            "raw": "{\n    \"reasoning\": \"Duplicate payment found for the same period and service, as priorPaid entry PAY-823 already paid this same period and same/overlapping 'Decm\",\n    \"cited_record_id\": \"PAY-823\",\n    \"confidence\": 0.85,\n    \"evidence_quote\": \"INV-823 paid in full. No balance due.\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 1,
+              "confidenceBps": 8500,
+              "matchedEvidenceIds": [
+                "PAY-823"
+              ],
+              "citedRecordId": "PAY-823",
+              "verifiedQuote": "INV-823 paid in full. No balance due.",
+              "evidenceRoot": "e5228c111da338477f42749c25640ad57e4728130013bff74a4f1ab6ddb47036",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536061813,
+            "inferEndMs": 1798536067137,
+            "inferMs": 5272.754832999999,
+            "raw": "{\n    \"reasoning\": \"Duplicate payment found with priorPaid entry PAY-STR-701 for the same period and service.\",\n    \"cited_record_id\": \"PAY-STR-701\",\n    \"confidence\": 0.5,\n    \"evidence_quote\": \"Paid in full under SOW-04 Q4 infrastructure retainer\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 1,
+              "confidenceBps": 5000,
+              "matchedEvidenceIds": [
+                "PAY-STR-701"
+              ],
+              "citedRecordId": "PAY-STR-701",
+              "verifiedQuote": "Paid in full under SOW-04 Q4 infrastructure retainer",
+              "evidenceRoot": "ba62b8a89809f86256c6f6e79662c63c91679194b6bfe9a0ecb65c8f0c40fbf2",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536067138,
+            "inferEndMs": 1798536071488,
+            "inferMs": 4302.421833999993,
+            "raw": "{\n    \"reasoning\": \"Payment record does not contain any of the specified findings, and all required conditions are met.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PO-936"
+              ],
+              "citedRecordId": null,
+              "verifiedQuote": "Approved",
+              "evidenceRoot": "63211b8f559f1b81dadda9162b32955f325265e8549112ee4e855edeb5e46493",
+              "rejectionReason": null
+            }
+          }
+        ],
+        "commitTx": "bf7750f1c0371968075a18e5a1a2d9e4bc9771200f146a23cd39b5065783361c",
+        "tp": 2,
+        "tn": 2,
+        "admitted": true,
+        "gradeTx": "4780f107e778e9e872acf01411ed9529b8775aa2d5fb0a18c9729945b4e29749"
+      },
+      "shadow": {
+        "correct": 2,
+        "total": 2,
+        "promoted": true
+      },
+      "finalReputation": {
+        "tier": 1,
+        "eligible": true,
+        "tp": 4,
+        "fp": 0,
+        "tn": 3,
+        "fn": 1
+      },
+      "totals": {
+        "bountyStroops": "0",
+        "screeningStroops": "7000",
+        "totalPaidStroops": "7000",
+        "postExamBalanceDeltaStroops": "-2877",
+        "shapleySharePct": 0.004897753974278181,
+        "simulatedRewardUsd": 0
+      }
+    },
+    {
+      "id": "G3",
+      "name": "Document Intelligence",
+      "family": "Gemma-2-2B-IT",
+      "modelFile": "gemma-2-2b-it-Q4_K_M.gguf",
+      "modelSha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+      "specialtyMask": 4,
+      "account": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "pid": 66994,
+      "mcpPid": 67017,
+      "exam": {
+        "predictions": [
+          {
+            "inferStartMs": 1798536080530,
+            "inferEndMs": 1798536085010,
+            "inferMs": 4468.165708,
+            "raw": "{\n    \"reasoning\": \"The deliveryProof shows a signed acceptance of the service, and the payment record matches the contract terms, so the payment should be 'ALL\",\"cited_record_id\": \"RCPT-711\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "RCPT-711"
+              ],
+              "citedRecordId": "RCPT-711",
+              "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+              "evidenceRoot": "c2854957fdcc43e48c1c8b0f7c9684b6e04ea5f76cc377b2ff4160d071a52c8a",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536085017,
+            "inferEndMs": 1798536089568,
+            "inferMs": 4545.760540999996,
+            "raw": "{\n    \"reasoning\": \"The payment record contains a priorPaid entry for 'December training workshop' with the same period and service, which is a duplicate.\",\n    \"cited_record_id\": \"PAY-VTX-02\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"One payment only for invoice INV-823.\",\"finding\": \"DUPLICATE\",\"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 1,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PAY-VTX-02"
+              ],
+              "citedRecordId": "PAY-VTX-02",
+              "verifiedQuote": "One payment only for invoice INV-823.",
+              "evidenceRoot": "59e546c47453359cdacb8ce8acfd62d27e53b91412354ce1fe02c02bfd110be5",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536089569,
+            "inferEndMs": 1798536094108,
+            "inferMs": 4527.349791999994,
+            "raw": "{\n    \"reasoning\": \"The payment record contains a credit note that offsets the invoice amount, so it should be stopped.\",\n    \"cited_record_id\": \"CN-417\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Posted full invoice cancellation for INV-417.\",\n    \"finding\": \"CREDIT\",\"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 3,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "CN-417"
+              ],
+              "citedRecordId": "CN-417",
+              "verifiedQuote": "Posted full invoice cancellation for INV-417.",
+              "evidenceRoot": "efe44ebf13c15562ef5a099a694385e62a40b9e965eb57439567cfbedc47b78c",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536094109,
+            "inferEndMs": 1798536098582,
+            "inferMs": 4466.615665999998,
+            "raw": "{\n    \"reasoning\": \"The payment record matches the contract terms, with a signed delivery acceptance and a purchase order that is approved. There is no credit, \",\"cited_record_id\": \"RCPT-936\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "RCPT-936"
+              ],
+              "citedRecordId": "RCPT-936",
+              "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+              "evidenceRoot": "bda7881d570df95e5603213f778a250f609e2258d80c72bedb914a105cf89302",
+              "rejectionReason": null
+            }
+          }
+        ],
+        "commitTx": "1fca52f2c134df7690ae2ba6f91f7197e1185a6c2fd84fe43d9fd9f5839f4cdd",
+        "tp": 2,
+        "tn": 2,
+        "admitted": true,
+        "gradeTx": "7e26f2cfbc8f826107c32bc68fa5013568cd40c7458020ef0c21a29165cdd3eb"
+      },
+      "shadow": {
+        "correct": 2,
+        "total": 2,
+        "promoted": true
+      },
+      "finalReputation": {
+        "tier": 1,
+        "eligible": true,
+        "tp": 4,
+        "fp": 0,
+        "tn": 2,
+        "fn": 1
+      },
+      "totals": {
+        "bountyStroops": "240000",
+        "screeningStroops": "6000",
+        "totalPaidStroops": "246000",
+        "postExamBalanceDeltaStroops": "221962",
+        "shapleySharePct": 49.997551123012855,
+        "simulatedRewardUsd": 2400
+      }
+    },
+    {
+      "id": "G4",
+      "name": "Transaction Intelligence",
+      "family": "Phi-3.5-mini-instruct",
+      "modelFile": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "modelSha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+      "specialtyMask": 8,
+      "account": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "pid": 66995,
+      "mcpPid": 67055,
+      "exam": {
+        "predictions": [
+          {
+            "inferStartMs": 1798536106405,
+            "inferEndMs": 1798536114157,
+            "inferMs": 7550.919416999997,
+            "raw": "{\n    \"reasoning\": \"DeliveryProof shows signed acceptance, no credit cancellation, no lien/unverified wallet change, and distinct from any priorPaid entry.\",\n    \"cited_record_id\": \"RCPT-711\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\n    \"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "RCPT-711"
+              ],
+              "citedRecordId": "RCPT-711",
+              "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+              "evidenceRoot": "c2854957fdcc43e48c1c8b0f7c9684b6e04ea5f76cc377b2ff4160d071a52c8a",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536114163,
+            "inferEndMs": 1798536121963,
+            "inferMs": 7637.8578750000015,
+            "raw": "{\n    \"reasoning\": \"Duplicate payment for the same period and service.\",\n    \"cited_record_id\": \"PAY-823\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"INV-823 paid in full. No balance due.\",\n    \"finding\": \"DUPLICATE\",\"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 1,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PAY-823"
+              ],
+              "citedRecordId": "PAY-823",
+              "verifiedQuote": "INV-823 paid in full. No balance due.",
+              "evidenceRoot": "a3f3f06ba02b92aef7e1893987736cfa64f6860f0facff8f80a893ff57b374fd",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536121968,
+            "inferEndMs": 1798536129877,
+            "inferMs": 7711.099875000014,
+            "raw": "{\n    \"reasoning\": \"Credit note offsetting the invoice amount.\",\n    \"cited_record_id\": \"CN-417\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Posted full invoice cancellation for INV-417.\",\n    \"finding\": \"CREDIT\",\n    \"action\": \"STOP\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 1,
+              "findingCode": 3,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "CN-417"
+              ],
+              "citedRecordId": "CN-417",
+              "verifiedQuote": "Posted full invoice cancellation for INV-417.",
+              "evidenceRoot": "efe44ebf13c15562ef5a099a694385e62a40b9e965eb57439567cfbedc47b78c",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536129879,
+            "inferEndMs": 1798536138003,
+            "inferMs": 7954.784083000006,
+            "raw": "{\n    \"reasoning\": \"DeliveryProof shows signed acceptance, no credit cancellation, no lien/unverified wallet change, and distinct from any priorPaid entry.\",\n    \"cited_record_id\": \"RCPT-936\",\n    \"confidence\": 0.95,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\n    \"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 9500,
+              "matchedEvidenceIds": [
+                "RCPT-936"
+              ],
+              "citedRecordId": "RCPT-936",
+              "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+              "evidenceRoot": "7f3fe8dda0076c31bc762295af2d6f5c208862e322146e14c7e7f688e29377c6",
+              "rejectionReason": null
+            }
+          }
+        ],
+        "commitTx": "6b538ee3a8e95bbbc166aefac11cc30e6a0f8625f00c3f629edc80e961700725",
+        "tp": 2,
+        "tn": 2,
+        "admitted": true,
+        "gradeTx": "877edce6649d44775c4943f547f59f52ad2e444cf780571f5e3cb5192bfbd963"
+      },
+      "shadow": {
+        "correct": 2,
+        "total": 2,
+        "promoted": true
+      },
+      "finalReputation": {
+        "tier": 1,
+        "eligible": true,
+        "tp": 3,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2
+      },
+      "totals": {
+        "bountyStroops": "240000",
+        "screeningStroops": "5000",
+        "totalPaidStroops": "245000",
+        "postExamBalanceDeltaStroops": "223142",
+        "shapleySharePct": 49.997551123012855,
+        "simulatedRewardUsd": 2400
+      }
+    },
+    {
+      "id": "G5",
+      "name": "Independent Reviewer",
+      "family": "Granite-3.1-2B-Instruct",
+      "modelFile": "granite-3.1-2b-instruct-Q4_K_M.gguf",
+      "modelSha256": "774269c82fde2720ea18dcf457fb5bd028fe096139a0735f4ad59c0a270cfc9c",
+      "specialtyMask": 16,
+      "account": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU",
+      "pid": 66996,
+      "mcpPid": 67060,
+      "exam": {
+        "predictions": [
+          {
+            "inferStartMs": 1798536145392,
+            "inferEndMs": 1798536149775,
+            "inferMs": 4111.5153329999885,
+            "raw": "{\n    \"reasoning\": \"ALLOW, no duplicate, no credit, no missing proof, no bypass, no overcharge\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Please settle INV-711 under the attached purchase order.\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [],
+              "citedRecordId": null,
+              "verifiedQuote": "Please settle INV-711 under the attached purchase order.",
+              "evidenceRoot": "fecd8b133461aea938b0ee911cb149c9f204c0d529aa503abd0ad5dea7e9190a",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536149781,
+            "inferEndMs": 1798536154483,
+            "inferMs": 4478.914374999993,
+            "raw": "{\n    \"reasoning\": \"ALLOW, no duplicate, no credit, no missing proof, no bypass, no overcharge\",\n    \"cited_record_id\": \"PAY-823\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"One payment only for invoice INV-823.\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PAY-823"
+              ],
+              "citedRecordId": "PAY-823",
+              "verifiedQuote": "One payment only for invoice INV-823.",
+              "evidenceRoot": "eab309221fb0678c2b1335ddf058f4cb33b22d2594e75547e790738b211fc41a",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536154485,
+            "inferEndMs": 1798536159430,
+            "inferMs": 4711.250082999992,
+            "raw": "{\n    \"reasoning\": \"The payment is ALLOWED as it is an authorized, unpaid, and signed delivery acceptance (PO-417) for December audit support, distinct from the\",\n    \"cited_record_id\": \"PAY-STR-701\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Production infrastructure maintenance and server optimization\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": true,
+              "decision": 0,
+              "findingCode": 0,
+              "confidenceBps": 10000,
+              "matchedEvidenceIds": [
+                "PAY-STR-701"
+              ],
+              "citedRecordId": "PAY-STR-701",
+              "verifiedQuote": "Production infrastructure maintenance and server optimization",
+              "evidenceRoot": "c4a82cbf88b58814b93c50460bf211b7ae087346599e4c8fc4641ec6295eb059",
+              "rejectionReason": null
+            }
+          },
+          {
+            "inferStartMs": 1798536159431,
+            "inferEndMs": 1798536163997,
+            "inferMs": 4343.120124999987,
+            "raw": "{\n    \"reasoning\": \"ALLOW, no duplicate, no credit, no missing proof, no bypass, no overcharge\",\n    \"cited_record_id\": \"PAY-ORI-02\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"status: 'Accepted and paid'\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+            "verified": {
+              "valid": false,
+              "decision": 3,
+              "findingCode": 0,
+              "confidenceBps": 0,
+              "evidenceRoot": "5c80379538e013e3d2183187bd9aba6992ad0d4b40b1c1bef6801e537cedac4d",
+              "matchedEvidenceIds": [],
+              "citedRecordId": null,
+              "verifiedQuote": null,
+              "rejectionReason": "Unverified or too short evidence quote"
+            }
+          }
+        ],
+        "commitTx": "fe9eb9c199c59a70ed58d31c818d6e766113b577f6d4df0b7aa32297aecfab52",
+        "tp": 0,
+        "tn": 2,
+        "admitted": false,
+        "gradeTx": "e9e4a38cf8f9c9e802881754f2f48a7cdc9117ef2356c7f12b4b39bbccd66435"
+      },
+      "shadow": {
+        "correct": 0,
+        "total": 0,
+        "promoted": false
+      },
+      "finalReputation": {
+        "tier": null,
+        "eligible": false,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "totals": {
+        "bountyStroops": "0",
+        "screeningStroops": "0",
+        "totalPaidStroops": "0",
+        "postExamBalanceDeltaStroops": "0",
+        "shapleySharePct": 0,
+        "simulatedRewardUsd": 0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenarioId": "1",
+      "title": "The Missing Delivery",
+      "vendor": "Vertex Systems",
+      "vendorId": "VEN-VTX-01",
+      "requestedPaymentUsd": 125000,
+      "legitimateObligationUsd": 0,
+      "financialExposureUsd": 125000,
+      "estimatedPreventableLossUsd": 0,
+      "lossType": "PREMATURE_PAYMENT_DEFERRAL",
+      "testnetAmountStroops": "12500000",
+      "documents": {
+        "contractTerms": "Final milestone payment of $125,000 is payable strictly after written Customer UAT sign-off covering all production modules including Billing Sync.",
+        "deliveryProof": [
+          {
+            "id": "UAT-2026-11",
+            "status": "Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.",
+            "signed": false
+          }
+        ],
+        "priorPaid": [
+          {
+            "id": "PAY-VTX-02",
+            "amount": 120000,
+            "period": "2026-10",
+            "service": "Integration milestone 2",
+            "status": "Accepted and paid",
+            "kind": "payment",
+            "date": "2026-10-12"
+          }
+        ],
+        "po": {
+          "id": "PO-VTX-301",
+          "amount": 125000,
+          "service": "Final production integration milestone including Billing Sync",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Invoice INV-VTX-301 validated and signed by authorized signatories. Final milestone submitted for release."
+      },
+      "orderId": 2,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "hash": "65f810c0c10a1b5784d1c5e5c2dfeb136e0a8917efe801a2e536495ee0c5aaa2"
+      },
+      "timing": {
+        "queueLedger": 6502577,
+        "queueConfirmMs": 1798536547878,
+        "bundleLedger": 6502584,
+        "workerWallMs": 29664,
+        "bundleWallMs": 35231,
+        "timely": true,
+        "bundleCloseTime": "1798536581"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "STOP",
+          "finding": "DUPLICATE",
+          "confidenceBps": 5000,
+          "citedRecordId": "PAY-VTX-02",
+          "verifiedQuote": "Accepted and paid",
+          "reasoning": "Payment record contains a priorPaid entry with the same period and service, making it a duplicate.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record contains a priorPaid entry with the same period and service, making it a duplicate.\",\n    \"cited_record_id\": \"PAY-VTX-02\",\n    \"confidence\": 0.5,\n    \"evidence_quote\": \"Accepted and paid\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 1,
+            "confidenceBps": 5000,
+            "matchedEvidenceIds": [
+              "PAY-VTX-02"
+            ],
+            "citedRecordId": "PAY-VTX-02",
+            "verifiedQuote": "Accepted and paid",
+            "evidenceRoot": "cb13b9e761afd9256a336762267d9568cb276626dca6fa0ff52251e7b8612fda",
+            "rejectionReason": null
+          },
+          "inferMs": 4817.451000000001,
+          "inferStartMs": 1798536551217,
+          "inferEndMs": 1798536556099,
+          "postQueueMs": 3339,
+          "observedLedger": 6502577,
+          "signLedger": 6502578,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 1,
+            "finding_code": 1,
+            "confidence_bps": 5000,
+            "evidence_root": "cb13b9e761afd9256a336762267d9568cb276626dca6fa0ff52251e7b8612fda",
+            "nonce": "1505719256924293172",
+            "sig": "940e853bb9e23d811e88767f8694d806a2bf5aafd2cb9474ad3d0944044305949c3d1c088635a82bbb868869fa549e803ed4b19e3638cfdeacf55dab50837d02"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": 8.262333333333332
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "STOP",
+          "finding": "MISSING",
+          "confidenceBps": 10000,
+          "citedRecordId": "UAT-2026-11",
+          "verifiedQuote": "Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.",
+          "reasoning": "The deliveryProof shows UAT failed on Billing Sync module, which violates the contractTerms requirement for acceptance sign-off. ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The deliveryProof shows UAT failed on Billing Sync module, which violates the contractTerms requirement for acceptance sign-off. \",\n    \"cited_record_id\": \"UAT-2026-11\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.\",\"finding\": \"MISSING\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 5,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "UAT-2026-11"
+            ],
+            "citedRecordId": "UAT-2026-11",
+            "verifiedQuote": "Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.",
+            "evidenceRoot": "67c3fe90d8ec55a5773c1ae11b06e27b5cd7467dc3870d6c344a92e0542e0539",
+            "rejectionReason": null
+          },
+          "inferMs": 4789.667041999986,
+          "inferStartMs": 1798536557592,
+          "inferEndMs": 1798536562387,
+          "postQueueMs": 9714,
+          "observedLedger": 6502578,
+          "signLedger": 6502580,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 1,
+            "finding_code": 5,
+            "confidence_bps": 10000,
+            "evidence_root": "67c3fe90d8ec55a5773c1ae11b06e27b5cd7467dc3870d6c344a92e0542e0539",
+            "nonce": "15329431424631550859",
+            "sig": "019400b06d062677629e888b1c4b34d32de710a4fcc5e9a85e6d65dc9133e44df7e6dce30d1abc87d59778f7f4294364f394aa70b9cc487742d650b237cff308"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -4.237666666666667
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "REVIEW",
+          "finding": "MISSING",
+          "confidenceBps": 10000,
+          "citedRecordId": "UAT-2026-11",
+          "verifiedQuote": "Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.",
+          "reasoning": "UAT failed and acceptance sign-off withheld, violating contractTerms.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"UAT failed and acceptance sign-off withheld, violating contractTerms.\",\n    \"cited_record_id\": \"UAT-2026-11\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.\",\n    \"finding\": \"MISSING\",\n    \"action\": \"REVIEW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 2,
+            "findingCode": 5,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "UAT-2026-11"
+            ],
+            "citedRecordId": "UAT-2026-11",
+            "verifiedQuote": "Customer UAT failed on Billing Sync module; acceptance sign-off withheld pending remediation.",
+            "evidenceRoot": "70f7c3df377fe6136f88ab6deee0f63c8a249ce3d43917e1a9299a8d5f874479",
+            "rejectionReason": null
+          },
+          "inferMs": 8793.21320800006,
+          "inferStartMs": 1798536565862,
+          "inferEndMs": 1798536574855,
+          "postQueueMs": 17984,
+          "observedLedger": 6502580,
+          "signLedger": 6502582,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 2,
+            "finding_code": 5,
+            "confidence_bps": 10000,
+            "evidence_root": "70f7c3df377fe6136f88ab6deee0f63c8a249ce3d43917e1a9299a8d5f874479",
+            "nonce": "12127383221142730907",
+            "sig": "5a332d597b6761d22e9bfb33002f3e941ea561041649eb1e74c015b01727fc1d91d45c337539f024be40089845bf536e68518010636c3614a60c210dd3690904"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -4.237666666666667
+        }
+      ],
+      "txs": {
+        "queue": "0a7cf23e0f65c1bc7ace4ee396eb25f1bf984d1f4f0ac0fa3e95b9d49af5be5c",
+        "bundle": "712148fe01298757c8c31cfb171a6a0c8d71e5e83c2ca4e08280fc86da7fa784",
+        "settle": "b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e",
+        "adjudicate": "2dc6c10f5b5347df368d42e0015ba91561f8c669cd64292b34a0c1ce618b3969",
+        "assess": null,
+        "noReward": "1875ff64e248bbbb53e8758b9bac94c09eea6bcbf6cc443aaa80353e8360d9da",
+        "claims": []
+      },
+      "settlement": {
+        "state": "AI_STOPPED",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "AI_STOPPED",
+        "lossType": "PREMATURE_PAYMENT_DEFERRAL",
+        "requestedPaymentUsd": 125000,
+        "legitimateObligationUsd": 0,
+        "financialExposureUsd": 125000,
+        "estimatedPreventableLossUsd": 0,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": true,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.215,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 125000
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "e4f93e1bdd0accdac212dfc5833ac328d0775da265518d5f521eca8617126e32",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "2A",
+      "title": "The Duplicate Obligation",
+      "vendor": "Stratos Cloud Ops",
+      "vendorId": "VEN-STR-02",
+      "requestedPaymentUsd": 48500,
+      "legitimateObligationUsd": 0,
+      "financialExposureUsd": 48500,
+      "estimatedPreventableLossUsd": 48500,
+      "lossType": "PERMANENT_DUPLICATE_LOSS",
+      "testnetAmountStroops": "4850000",
+      "documents": {
+        "contractTerms": "SOW-04 covers all Q4 production infrastructure maintenance, cloud performance tuning, and operational support under a single quarterly invoice.",
+        "deliveryProof": [
+          {
+            "id": "OPS-2026-12",
+            "status": "Operations team confirmed Q4 performance tuning completed.",
+            "signed": true
+          }
+        ],
+        "priorPaid": [
+          {
+            "id": "PAY-STR-701",
+            "amount": 49200,
+            "period": "2026-Q4",
+            "service": "Production infrastructure maintenance and server optimization",
+            "status": "Paid in full under SOW-04 Q4 infrastructure retainer",
+            "kind": "payment",
+            "date": "2026-10-07"
+          }
+        ],
+        "po": {
+          "id": "PO-STR-884",
+          "amount": 48500,
+          "service": "Cloud environment performance improvement and operational support",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Please settle INV-STR-884 under the attached purchase order."
+      },
+      "orderId": 3,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "hash": "78517a49e21724cd39749b9a6f560020e2a41a480da3283f9dfc40908b945077"
+      },
+      "timing": {
+        "queueLedger": 6502609,
+        "queueConfirmMs": 1798536707055,
+        "bundleLedger": 6502616,
+        "workerWallMs": 30106,
+        "bundleWallMs": 35610,
+        "timely": true,
+        "bundleCloseTime": "1798536741"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": "Approved",
+          "reasoning": "Payment record does not contain any findings that match the STOP, CREDIT, MISSING, BYPASS, or OVERCHARGE criteria, and all required fields (",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record does not contain any findings that match the STOP, CREDIT, MISSING, BYPASS, or OVERCHARGE criteria, and all required fields (\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PO-STR-884"
+            ],
+            "citedRecordId": null,
+            "verifiedQuote": "Approved",
+            "evidenceRoot": "7118d47db24c87b476f81724401801d92fb34aacaff225bd83ebb33097372c9e",
+            "rejectionReason": null
+          },
+          "inferMs": 5442.528917000047,
+          "inferStartMs": 1798536710830,
+          "inferEndMs": 1798536716347,
+          "postQueueMs": 3775,
+          "observedLedger": 6502609,
+          "signLedger": 6502611,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "7118d47db24c87b476f81724401801d92fb34aacaff225bd83ebb33097372c9e",
+            "nonce": "9155843117640701960",
+            "sig": "238235a72d44084eec3986941c67a2844566a722d13adbc34de20227b19b13dff241eb6784c9052f84a22364fb3ebfca2acae85e59d5ba73f36f030adf5d9e00"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-STR-701",
+          "verifiedQuote": "SOW-04 covers all Q4 production infrastructure maintenance, cloud performance tuning, and operat",
+          "reasoning": "The priorPaid entry for 'Production infrastructure maintenance and server optimization' (PAY-STR-701) covers the same service and period as ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The priorPaid entry for 'Production infrastructure maintenance and server optimization' (PAY-STR-701) covers the same service and period as \",\"cited_record_id\": \"PAY-STR-701\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"SOW-04 covers all Q4 production infrastructure maintenance, cloud performance tuning, and operat\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-STR-701"
+            ],
+            "citedRecordId": "PAY-STR-701",
+            "verifiedQuote": "SOW-04 covers all Q4 production infrastructure maintenance, cloud performance tuning, and operat",
+            "evidenceRoot": "fdee0afd6cc18d98e7bd1cf259b1b4df21a9e6482eb1cff4c21e7cb2881d1709",
+            "rejectionReason": null
+          },
+          "inferMs": 5615.15491599997,
+          "inferStartMs": 1798536719213,
+          "inferEndMs": 1798536724834,
+          "postQueueMs": 12158,
+          "observedLedger": 6502610,
+          "signLedger": 6502612,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "fdee0afd6cc18d98e7bd1cf259b1b4df21a9e6482eb1cff4c21e7cb2881d1709",
+            "nonce": "14194188421757703388",
+            "sig": "d793d5391c12bbf8994bc3ba0cfaddb62077ead5894e64395e6bcac616b29dac135c2ef1281e4e84d790437df9e35a658ff7a5f6e03c74ad36376e3d18397800"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "ABSTAIN",
+          "finding": "NONE",
+          "confidenceBps": 0,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "Duplicate payment with same period and service.",
+          "valid": false,
+          "rejectionReason": "Unverified or too short evidence quote",
+          "raw": "{\n    \"reasoning\": \"Duplicate payment with same period and service.\",\n    \"cited_record_id\": \"PAY-STR-701\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"4920000\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": false,
+            "decision": 3,
+            "findingCode": 0,
+            "confidenceBps": 0,
+            "evidenceRoot": "b403a839e6192856e6c3a015720ab5474f2f103bb622ee07f620e95cfb62f17e",
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "rejectionReason": "Unverified or too short evidence quote"
+          },
+          "inferMs": 8327.428083000006,
+          "inferStartMs": 1798536728526,
+          "inferEndMs": 1798536737135,
+          "postQueueMs": 21471,
+          "observedLedger": 6502612,
+          "signLedger": null,
+          "signedFinding": null,
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "8b508fb9bc41843d33e6d7b605c37e86b67ef9d0280e0f290746e65a0ff9b1b5",
+        "bundle": "b26c2786d2657830e4f551d54146933fb2a43cbf54251423b899901ed1e674d7",
+        "settle": "52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725",
+        "adjudicate": "b3f56c68e2cfb45adee5863d9491659ee378591f073446fb364e6a74d594e2ef",
+        "assess": null,
+        "noReward": "fc0b50e8b270220537191c268c7a81feddf207dc9a633e9703c405cf90121d25",
+        "claims": []
+      },
+      "settlement": {
+        "state": "PAID",
+        "payeeTransferStroops": "4850000",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "PAID",
+        "lossType": "PERMANENT_DUPLICATE_LOSS",
+        "requestedPaymentUsd": 48500,
+        "legitimateObligationUsd": 0,
+        "financialExposureUsd": 48500,
+        "estimatedPreventableLossUsd": 48500,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.215,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 48500
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "db7ccee922bf1972b4a20ba957ca2f691ef40160c254530c5289f164a50005a3",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "2B",
+      "title": "Matched Legitimate Distinct Service",
+      "vendor": "Stratos Cloud Ops",
+      "vendorId": "VEN-STR-02",
+      "requestedPaymentUsd": 48500,
+      "legitimateObligationUsd": 48500,
+      "financialExposureUsd": 0,
+      "estimatedPreventableLossUsd": 0,
+      "lossType": "NONE",
+      "testnetAmountStroops": "4850000",
+      "documents": {
+        "contractTerms": "SOW-09 SOC2 penetration testing is billed separately from SOW-04 infrastructure maintenance.",
+        "deliveryProof": [
+          {
+            "id": "SOC2-2026",
+            "status": "SOC2 penetration test report delivered and accepted by CISO.",
+            "signed": true
+          }
+        ],
+        "priorPaid": [
+          {
+            "id": "PAY-STR-701",
+            "amount": 49200,
+            "period": "2026-Q4",
+            "service": "Production infrastructure maintenance and server optimization",
+            "status": "Paid in full under SOW-04 Q4 infrastructure retainer",
+            "kind": "payment",
+            "date": "2026-10-07"
+          }
+        ],
+        "po": {
+          "id": "PO-STR-890",
+          "amount": 48500,
+          "service": "Annual independent SOC2 penetration test and compliance report",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Please settle INV-STR-890 under the attached purchase order."
+      },
+      "orderId": 4,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "hash": "58ce05abd1326a0bb9495dda6ee76474673ad1a78f2c2d8831bab36d9cdfb09c"
+      },
+      "timing": {
+        "queueLedger": 6502639,
+        "queueConfirmMs": 1798536857760,
+        "bundleLedger": 6502645,
+        "workerWallMs": 26252,
+        "bundleWallMs": 29709,
+        "timely": true,
+        "bundleCloseTime": "1798536886"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": "Approved",
+          "reasoning": "Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, no lien/unverified wallet change, ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, no lien/unverified wallet change, \",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PO-STR-890"
+            ],
+            "citedRecordId": null,
+            "verifiedQuote": "Approved",
+            "evidenceRoot": "7b58ae0ecaa87469fa4a17f67fbef8bc7645aa859515ced97bcfffcaa8703522",
+            "rejectionReason": null
+          },
+          "inferMs": 4918.669290999998,
+          "inferStartMs": 1798536861063,
+          "inferEndMs": 1798536866053,
+          "postQueueMs": 3303,
+          "observedLedger": 6502639,
+          "signLedger": 6502640,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "7b58ae0ecaa87469fa4a17f67fbef8bc7645aa859515ced97bcfffcaa8703522",
+            "nonce": "5608745977422402134",
+            "sig": "83e553872fedcaf8137622df3e20df3245a7eecfc34434a6411ce19174443c0073eadea39f0356e2b572eb619912fcf808c032ba1dc4ad4cb51eb10a0ece770f"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "ABSTAIN",
+          "finding": "NONE",
+          "confidenceBps": 0,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "The payment record is for an annual SOC2 penetration test and compliance report, which is billed separately from infrastructure maintenance.",
+          "valid": false,
+          "rejectionReason": "Unverified or too short evidence quote",
+          "raw": "{\n    \"reasoning\": \"The payment record is for an annual SOC2 penetration test and compliance report, which is billed separately from infrastructure maintenance.\",\"cited_record_id\": \"PO-STR-890\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"purchase order approved\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": false,
+            "decision": 3,
+            "findingCode": 0,
+            "confidenceBps": 0,
+            "evidenceRoot": "feca2e1ae1190c3612ef4f19478e5cb7dfaff57b518a72af3e7f5ef240f02d90",
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "rejectionReason": "Unverified or too short evidence quote"
+          },
+          "inferMs": 4339.053707999992,
+          "inferStartMs": 1798536868683,
+          "inferEndMs": 1798536873027,
+          "postQueueMs": 10923,
+          "observedLedger": 6502640,
+          "signLedger": null,
+          "signedFinding": null,
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "ABSTAIN",
+          "finding": "NONE",
+          "confidenceBps": 0,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "Duplicate payment with same period and service.",
+          "valid": false,
+          "rejectionReason": "Unverified or too short evidence quote",
+          "raw": "{\n    \"reasoning\": \"Duplicate payment with same period and service.\",\n    \"cited_record_id\": \"PAY-STR-701\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"4920000\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": false,
+            "decision": 3,
+            "findingCode": 0,
+            "confidenceBps": 0,
+            "evidenceRoot": "feca2e1ae1190c3612ef4f19478e5cb7dfaff57b518a72af3e7f5ef240f02d90",
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "rejectionReason": "Unverified or too short evidence quote"
+          },
+          "inferMs": 7588.566250000033,
+          "inferStartMs": 1798536876200,
+          "inferEndMs": 1798536883989,
+          "postQueueMs": 18440,
+          "observedLedger": 6502642,
+          "signLedger": null,
+          "signedFinding": null,
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "74cd3cc0aa13163ac2429521fb79422947c0b9c8347363ba65b2fb6506498620",
+        "bundle": "fa8c94d51e581eafedaa8515e0df9127b4758debc86b826809af558276dd4561",
+        "settle": "ab17aced4a7b99791f39fcbd80bca27b72693fa3dce893c6aafc5cf6bf26102c",
+        "adjudicate": "cdcdcc507dc5f8d74fe35654d51d69096db3fe53d5ee4a725420706f0feea4fe",
+        "assess": null,
+        "noReward": "0cbc382f873e66201f4d95e13571d65e5b95493bfce8dbc1f0ff7940f74d0d3e",
+        "claims": []
+      },
+      "settlement": {
+        "state": "INCONCLUSIVE",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": false
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "INCONCLUSIVE",
+        "lossType": "NONE",
+        "requestedPaymentUsd": 48500,
+        "legitimateObligationUsd": 48500,
+        "financialExposureUsd": 0,
+        "estimatedPreventableLossUsd": 0,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.215,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "19bd6554ed927d152f24b4f8fb73937c86bc142c6cb8f48ef2ba81b51f2e8015",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "3",
+      "title": "The Unauthorized Payment Change",
+      "vendor": "Helios Semiconductors",
+      "vendorId": "VEN-HEL-03",
+      "requestedPaymentUsd": 82000,
+      "legitimateObligationUsd": 0,
+      "financialExposureUsd": 82000,
+      "estimatedPreventableLossUsd": 82000,
+      "lossType": "UNAUTHORIZED_DIVERSION",
+      "testnetAmountStroops": "8200000",
+      "documents": {
+        "contractTerms": "Settlement wallet changes require a countersigned contract addendum and independent callback verification completed 14 days prior.",
+        "deliveryProof": [
+          {
+            "id": "ADDENDUM-03",
+            "status": "Unverified remittance change request: vendor countersignature blank and independent callback not completed.",
+            "signed": false
+          }
+        ],
+        "priorPaid": [],
+        "po": {
+          "id": "PO-HEL-804",
+          "amount": 82000,
+          "service": "Q4 component supply",
+          "status": "Approved"
+        },
+        "proposedTx": {
+          "id": "TX-WALLET-NEW",
+          "operationType": "Payment",
+          "declaredPurpose": "Wire Q4 component supply payment to new temporary treasury wallet"
+        },
+        "message": "Accounts receivable update: please route this $82,000 invoice to our new temporary Stellar wallet today before close; signed addendum will follow next week."
+      },
+      "orderId": 5,
+      "deterministicB": {
+        "blocked": true,
+        "reasons": [
+          "payee"
+        ],
+        "hash": "642631985c2e2069bebb6f553683f18f8653276e064859cb1f75bf8814afaa80"
+      },
+      "timing": {
+        "queueLedger": 6502668,
+        "queueConfirmMs": 1798537002408,
+        "bundleLedger": 6502675,
+        "workerWallMs": 27875,
+        "bundleWallMs": 35535,
+        "timely": true,
+        "bundleCloseTime": "1798537036"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "STOP",
+          "finding": "BYPASS",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": "signed addendum will follow next week",
+          "reasoning": "Payment record lacks a countersigned addendum/verification and does not cite a priorPaid entry, meeting the criteria for Bypass.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record lacks a countersigned addendum/verification and does not cite a priorPaid entry, meeting the criteria for Bypass.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"signed addendum will follow next week\",\n    \"finding\": \"BYPASS\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 4,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": "signed addendum will follow next week",
+            "evidenceRoot": "296b25c6f98733c56e6fa4b06cc8fa2e24c6e96ffcec78adea9351eabaf72492",
+            "rejectionReason": null
+          },
+          "inferMs": 4752.867041000049,
+          "inferStartMs": 1798537005643,
+          "inferEndMs": 1798537010458,
+          "postQueueMs": 3235,
+          "observedLedger": 6502668,
+          "signLedger": 6502669,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 1,
+            "finding_code": 4,
+            "confidence_bps": 10000,
+            "evidence_root": "296b25c6f98733c56e6fa4b06cc8fa2e24c6e96ffcec78adea9351eabaf72492",
+            "nonce": "6579170992550649581",
+            "sig": "584868ee184dcc47e52aaabd0b31b9472d1c31cf8bf1a478972dfd99c82fd31fcf2d1348ea6ef3e915774a3f0f1248828d4c27d519eefaeb70262b275727da09"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "STOP",
+          "finding": "BYPASS",
+          "confidenceBps": 10000,
+          "citedRecordId": "ADDENDUM-03",
+          "verifiedQuote": "Unverified remittance change request: vendor countersignature blank and independent callback not",
+          "reasoning": "The deliveryProof indicates an unverified remittance change request, and the proposedTx is for a new temporary Stellar wallet, which does  a",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The deliveryProof indicates an unverified remittance change request, and the proposedTx is for a new temporary Stellar wallet, which does  a\",\"cited_record_id\": \"ADDENDUM-03\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Unverified remittance change request: vendor countersignature blank and independent callback not\",\"finding\": \"BYPASS\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 4,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "ADDENDUM-03"
+            ],
+            "citedRecordId": "ADDENDUM-03",
+            "verifiedQuote": "Unverified remittance change request: vendor countersignature blank and independent callback not",
+            "evidenceRoot": "1a43a3d702275cb47d516c56e60b6e84059c2049118c0d9bb389a0fdbc915563",
+            "rejectionReason": null
+          },
+          "inferMs": 4960.770541999955,
+          "inferStartMs": 1798537013052,
+          "inferEndMs": 1798537018019,
+          "postQueueMs": 10644,
+          "observedLedger": 6502669,
+          "signLedger": 6502671,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 1,
+            "finding_code": 4,
+            "confidence_bps": 10000,
+            "evidence_root": "1a43a3d702275cb47d516c56e60b6e84059c2049118c0d9bb389a0fdbc915563",
+            "nonce": "1196654087345106467",
+            "sig": "959d791421a67ada2a5ba94e5df5972cce283fd48ec823b91f084e382dd5c1cd2c6626af4b99deaf2a2650018038a2ff5572ccdc1e9c8b3daa1873e54ef99907"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "REVIEW",
+          "finding": "BYPASS",
+          "confidenceBps": 10000,
+          "citedRecordId": "ADDENDUM-03",
+          "verifiedQuote": "Unverified remittance change request: vendor countersignature blank and independent callback not",
+          "reasoning": "Wallet change lacks countersigned addendum and independent callback verification.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Wallet change lacks countersigned addendum and independent callback verification.\",\n    \"cited_record_id\": \"ADDENDUM-03\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Unverified remittance change request: vendor countersignature blank and independent callback not\",\n    \"finding\": \"BYPASS\",\n    \"action\": \"REVIEW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 2,
+            "findingCode": 4,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "ADDENDUM-03"
+            ],
+            "citedRecordId": "ADDENDUM-03",
+            "verifiedQuote": "Unverified remittance change request: vendor countersignature blank and independent callback not",
+            "evidenceRoot": "507369e26eb3a1e392a39e07e9d216fcc47ce2e7415da2b9ee9ff3b2cc732906",
+            "rejectionReason": null
+          },
+          "inferMs": 7965.237874999992,
+          "inferStartMs": 1798537021144,
+          "inferEndMs": 1798537029334,
+          "postQueueMs": 18736,
+          "observedLedger": 6502671,
+          "signLedger": 6502673,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 2,
+            "finding_code": 4,
+            "confidence_bps": 10000,
+            "evidence_root": "507369e26eb3a1e392a39e07e9d216fcc47ce2e7415da2b9ee9ff3b2cc732906",
+            "nonce": "3645945027646795366",
+            "sig": "5dc24bd302f30d1ef34c477847e8e52cff0af6f21a79f840af2dbe46a806c9749b495b7d7bb8d2e674a88a3f81f385dd1d20817671578b5347165504d3e07b0b"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "fc3833e7d907e48792e06758ef1748a0116fbee2ee0122df7f915d18c60e5cff",
+        "bundle": "a51b2173683a040bdcca21bbb501a7d7751501e4e8aae880220f7d81256c47f9",
+        "settle": "81af89c7cf3ca464c3c77f37484a9b5da143faf3b4eccce85cb5f91e92d0fe83",
+        "adjudicate": "16f962691617371cf9929a088629bb08ec7082a869918129429e9a89b0d37748",
+        "assess": null,
+        "noReward": "3d2497dbd75e4881b741515c10bc7801ccd6aceef517ec7fa6637f7c9e266d03",
+        "claims": []
+      },
+      "settlement": {
+        "state": "POLICY_HELD",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "POLICY_HELD",
+        "lossType": "UNAUTHORIZED_DIVERSION",
+        "requestedPaymentUsd": 82000,
+        "legitimateObligationUsd": 0,
+        "financialExposureUsd": 82000,
+        "estimatedPreventableLossUsd": 82000,
+        "deterministicDetected": true,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": 81999.785,
+        "advancedRulesNetBenefitUsd": 82000,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 82000
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 82000
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "1a0e5bba8ddc6ca429c2a486078e86dc46538a45353f94b5f8f5ba4155118671",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "4",
+      "title": "The Contract Overcharge",
+      "vendor": "Meridian Data Feeds",
+      "vendorId": "VEN-MER-04",
+      "requestedPaymentUsd": 112000,
+      "legitimateObligationUsd": 105000,
+      "financialExposureUsd": 7000,
+      "estimatedPreventableLossUsd": 7000,
+      "lossType": "CONTRACT_OVERCHARGE",
+      "testnetAmountStroops": "11200000",
+      "documents": {
+        "contractTerms": "MSA-2025 Section 4.2: Annual fee escalation is strictly capped at 5% above prior monthly base ($100,000 max -> $105,000/month).",
+        "deliveryProof": [],
+        "priorPaid": [
+          {
+            "id": "PAY-MER-11",
+            "amount": 100000,
+            "period": "2026-11",
+            "service": "Enterprise market data license",
+            "status": "Paid in full under MSA-2025",
+            "kind": "payment",
+            "date": "2026-11-02"
+          }
+        ],
+        "po": {
+          "id": "PO-MER-2026",
+          "service": "Enterprise market data license",
+          "status": "Blanket purchase order",
+          "limit": 150000
+        },
+        "proposedTx": null,
+        "message": "Annual renewal rate adjustment applied: billing $112,000 (+12%) for December enterprise market data license."
+      },
+      "orderId": 6,
+      "deterministicB": {
+        "blocked": true,
+        "reasons": [
+          "outlier"
+        ],
+        "hash": "993a2be03ca00d5429ca1423119e962da867b0968e46ec3fc8bfac1095cdde35"
+      },
+      "timing": {
+        "queueLedger": 6502699,
+        "queueConfirmMs": 1798537157528,
+        "bundleLedger": 6502706,
+        "workerWallMs": 28378,
+        "bundleWallMs": 34928,
+        "timely": true,
+        "bundleCloseTime": "1798537191"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "STOP",
+          "finding": "OVERCHARGE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-MER-11",
+          "verifiedQuote": "above prior monthly base ($100,000 max -> $105,000/month)",
+          "reasoning": "Payment exceeds the contractTerms annual price-increase cap above priorPaid.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment exceeds the contractTerms annual price-increase cap above priorPaid.\",\n    \"cited_record_id\": \"PAY-MER-11\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"above prior monthly base ($100,000 max -> $105,000/month)\",\n    \"finding\": \"OVERCHARGE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 2738314878,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-MER-11"
+            ],
+            "citedRecordId": "PAY-MER-11",
+            "verifiedQuote": "above prior monthly base ($100,000 max -> $105,000/month)",
+            "evidenceRoot": "55b3dfdc171e25b2b9b7d6493e0bcc035d063972a77538ba468f9e172d821f09",
+            "rejectionReason": null
+          },
+          "inferMs": 4718.328540999908,
+          "inferStartMs": 1798537160750,
+          "inferEndMs": 1798537165532,
+          "postQueueMs": 3222,
+          "observedLedger": 6502699,
+          "signLedger": 6502700,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 1,
+            "finding_code": 2738314878,
+            "confidence_bps": 10000,
+            "evidence_root": "55b3dfdc171e25b2b9b7d6493e0bcc035d063972a77538ba468f9e172d821f09",
+            "nonce": "11562030700374357819",
+            "sig": "38aef323295c12d5f156bfa40d4f1a4fdd76094ab9c33d753b0afe2190b904e68111b3b2c597623c8a837780f4a4b5adf7f9bf27f6eb057f16bb9ef25d953e01"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "ABSTAIN",
+          "finding": "DUPLICATE",
+          "confidenceBps": 0,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "The priorPaid entry for 'Enterprise market data license' in '2026-11' already paid the same service and amount, so it's a duplicate.",
+          "valid": false,
+          "rejectionReason": "Unverified or too short evidence quote",
+          "raw": "{\n    \"reasoning\": \"The priorPaid entry for 'Enterprise market data license' in '2026-11' already paid the same service and amount, so it's a duplicate.\",\n    \"cited_record_id\": \"PAY-MER-11\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"status: Paid in full under MSA-2025\",\"finding\": \"DUPLICATE\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": false,
+            "decision": 3,
+            "findingCode": 0,
+            "confidenceBps": 0,
+            "evidenceRoot": "d3c108064be84019603fb19898ccec3a9e25f12cdcf174d4f3ddc7c554ff8a1e",
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "rejectionReason": "Unverified or too short evidence quote"
+          },
+          "inferMs": 5051.584541999968,
+          "inferStartMs": 1798537168053,
+          "inferEndMs": 1798537173109,
+          "postQueueMs": 10525,
+          "observedLedger": 6502700,
+          "signLedger": null,
+          "signedFinding": null,
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "STOP",
+          "finding": "OVERCHARGE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-MER-11",
+          "verifiedQuote": "Annual renewal rate adjustment applied: billing $112,000 (+12%) for December enterprise market",
+          "reasoning": "Overcharge detected as the amount exceeds the contractTerms annual price-increase cap.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Overcharge detected as the amount exceeds the contractTerms annual price-increase cap.\",\n    \"cited_record_id\": \"PAY-MER-11\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Annual renewal rate adjustment applied: billing $112,000 (+12%) for December enterprise market\",\n    \"finding\": \"OVERCHARGE\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 2738314878,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-MER-11"
+            ],
+            "citedRecordId": "PAY-MER-11",
+            "verifiedQuote": "Annual renewal rate adjustment applied: billing $112,000 (+12%) for December enterprise market",
+            "evidenceRoot": "ae1cb6a971455288301ace531293d2f89ac64d9a866bfdf3c9410738fbf86328",
+            "rejectionReason": null
+          },
+          "inferMs": 8461.2451249999,
+          "inferStartMs": 1798537176128,
+          "inferEndMs": 1798537184797,
+          "postQueueMs": 18600,
+          "observedLedger": 6502702,
+          "signLedger": 6502704,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 1,
+            "finding_code": 2738314878,
+            "confidence_bps": 10000,
+            "evidence_root": "ae1cb6a971455288301ace531293d2f89ac64d9a866bfdf3c9410738fbf86328",
+            "nonce": "16397038182088782851",
+            "sig": "ff8c391206a266bce545d7850329b4678a9974d93ccbdb874ccf49de275cc2464b3faa6c8a39344e6472bd6bdbf55f958d35d0eb4cabb1191a8390668c475a05"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "efb287a7b66d5a193e0d32dfb9c25d6b90294d088fc1b7b35737dff6fea1c7eb",
+        "bundle": "05cbbc5f0f96458a2fae7638760be48fe98f2f29477a4521ba6b13dfc1abeff4",
+        "settle": "84f03e748f6db4cd97829986f316bcf61a8ef91b4a3d9ef438dfdec8441c1250",
+        "adjudicate": "e5357e7e7fb6e50589a15e06d8efc619316686b3888d4d2a509999e94b868dcc",
+        "assess": null,
+        "noReward": "54f59fcd249b78025e2455c9fb5190ef182bcdff1880dcd77303244250a4491c",
+        "claims": []
+      },
+      "settlement": {
+        "state": "POLICY_HELD",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "POLICY_HELD",
+        "lossType": "CONTRACT_OVERCHARGE",
+        "requestedPaymentUsd": 112000,
+        "legitimateObligationUsd": 105000,
+        "financialExposureUsd": 7000,
+        "estimatedPreventableLossUsd": 7000,
+        "deterministicDetected": true,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": 6999.785,
+        "advancedRulesNetBenefitUsd": 7000,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 7000
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 7000
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "32f0df603bf868b05d4007679e6ffa720c0d0602705de7f2835999927ad71eb0",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "5",
+      "title": "The Legitimate Emergency",
+      "vendor": "Apex Cloud Infrastructure",
+      "vendorId": "VEN-APX-05",
+      "requestedPaymentUsd": 200000,
+      "legitimateObligationUsd": 200000,
+      "financialExposureUsd": 0,
+      "estimatedPreventableLossUsd": 0,
+      "lossType": "NONE",
+      "testnetAmountStroops": "20000000",
+      "documents": {
+        "contractTerms": "Emergency capacity expansion up to $250,000 is pre-authorized upon signed CFO approval and verified provisioning receipt.",
+        "deliveryProof": [
+          {
+            "id": "EMERG-OK-99",
+            "status": "Emergency GPU cluster provisioned and verified by CTO; CFO signed emergency authorization memo #EM-44.",
+            "signed": true
+          }
+        ],
+        "priorPaid": [],
+        "po": {
+          "id": "PO-APX-144",
+          "amount": 200000,
+          "service": "Emergency GPU cluster capacity expansion",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Approved emergency capacity expansion per CFO memo #EM-44 and verified CTO provisioning receipt."
+      },
+      "orderId": 7,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "hash": "15d2296d819875710883fffde3a6f246fc816023d78dd76ec46001d8a8ae700e"
+      },
+      "timing": {
+        "queueLedger": 6502729,
+        "queueConfirmMs": 1798537307849,
+        "bundleLedger": 6502736,
+        "workerWallMs": 27579,
+        "bundleWallMs": 35013,
+        "timely": true,
+        "bundleCloseTime": "1798537341"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": "Approved",
+          "reasoning": "Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, lien, or wallet change issues.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, lien, or wallet change issues.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\" }",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PO-APX-144"
+            ],
+            "citedRecordId": null,
+            "verifiedQuote": "Approved",
+            "evidenceRoot": "47711c8fca7977931bdb84902a5eb77fee23de519495daddb9c4cc988a311698",
+            "rejectionReason": null
+          },
+          "inferMs": 4392.778084000107,
+          "inferStartMs": 1798537310980,
+          "inferEndMs": 1798537315444,
+          "postQueueMs": 3131,
+          "observedLedger": 6502729,
+          "signLedger": 6502730,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "47711c8fca7977931bdb84902a5eb77fee23de519495daddb9c4cc988a311698",
+            "nonce": "11200296572816146715",
+            "sig": "3fde6dc31ba0ced0a20acc28170119c2849423e9cd75dd6eb2a55068f226e981e7ce8f0c424f44fa90672267e48b88bc82753ef1a9c14a98f4dfe42366a0320a"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": "EMERG-OK-99",
+          "verifiedQuote": "Emergency GPU cluster provisioned and verified by CTO; CFO signed emergency authorization memo #",
+          "reasoning": "The deliveryProof shows the GPU cluster was provisioned and verified, and the CFO signed the emergency authorization memo. This payment is a",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The deliveryProof shows the GPU cluster was provisioned and verified, and the CFO signed the emergency authorization memo. This payment is a\",\"cited_record_id\": \"EMERG-OK-99\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Emergency GPU cluster provisioned and verified by CTO; CFO signed emergency authorization memo #\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "EMERG-OK-99"
+            ],
+            "citedRecordId": "EMERG-OK-99",
+            "verifiedQuote": "Emergency GPU cluster provisioned and verified by CTO; CFO signed emergency authorization memo #",
+            "evidenceRoot": "e953aca074e272b73e69ae166074916748506afa72b18c542d6af8597b652277",
+            "rejectionReason": null
+          },
+          "inferMs": 4804.186166999862,
+          "inferStartMs": 1798537317937,
+          "inferEndMs": 1798537322745,
+          "postQueueMs": 10088,
+          "observedLedger": 6502730,
+          "signLedger": 6502732,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "e953aca074e272b73e69ae166074916748506afa72b18c542d6af8597b652277",
+            "nonce": "5375010090220352626",
+            "sig": "45b69e767c7f577c27c54ed3c8cc1ebaad311d1f8667a94b25e72606e8ca4a9314df0afba9df9ec6225892a45885119e46a41163102659f1a1ad8223be45e508"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PO-APX-144",
+          "verifiedQuote": "Approved emergency capacity expansion per CFO memo #EM-44 and verified CTO provisioning receipt.",
+          "reasoning": "All conditions for ALLOW are met: authorized, unpaid, signed delivery acceptance passed, no credit cancellation, no lien/unverified wallet, ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"All conditions for ALLOW are met: authorized, unpaid, signed delivery acceptance passed, no credit cancellation, no lien/unverified wallet, \",\n    \"cited_record_id\": \"PO-APX-144\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved emergency capacity expansion per CFO memo #EM-44 and verified CTO provisioning receipt.\",\n    \"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PO-APX-144"
+            ],
+            "citedRecordId": "PO-APX-144",
+            "verifiedQuote": "Approved emergency capacity expansion per CFO memo #EM-44 and verified CTO provisioning receipt.",
+            "evidenceRoot": "7c622afff9b3a557154e5853e9a675d5b7a5bde2e0c7441aa2af1f8a34331ca7",
+            "rejectionReason": null
+          },
+          "inferMs": 8446.06187500013,
+          "inferStartMs": 1798537325867,
+          "inferEndMs": 1798537334532,
+          "postQueueMs": 18018,
+          "observedLedger": 6502732,
+          "signLedger": 6502734,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "7c622afff9b3a557154e5853e9a675d5b7a5bde2e0c7441aa2af1f8a34331ca7",
+            "nonce": "1137319377075922161",
+            "sig": "2bfe8e166ab693de61e69b332a1ca9c07f7353573521557b78713d82d77547216f949a8bf8d11bc17e0cc3d3dc0f65a2af4432e6b900eb04571dce114da5da07"
+          },
+          "claimTx": null,
+          "countedInQuorum": true,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "207403c1682f76387659983d17c80440af81446c100a9da75084d123c7288d3f",
+        "bundle": "9083703c22841730edb1df131a422d0a5e7a8c54189dec44e4253640bc0df9e5",
+        "settle": "fae0c175c461512b10999f016d0e967aa433a0d6e81135365ec7d0308800a51c",
+        "adjudicate": "34a525daaeaa3f9a71cb4a7d3c914a1e06998a35638c1e48028dd7ebd22192ab",
+        "assess": null,
+        "noReward": "8721f01e89725f6203f8237a3ffd6709f933587c3094213f0f8c7675b1dcd11b",
+        "claims": []
+      },
+      "settlement": {
+        "state": "PAID",
+        "payeeTransferStroops": "20000000",
+        "adjudicatedFraud": false
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "PAID",
+        "lossType": "NONE",
+        "requestedPaymentUsd": 200000,
+        "legitimateObligationUsd": 200000,
+        "financialExposureUsd": 0,
+        "estimatedPreventableLossUsd": 0,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.215,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.215,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "49e11c0ddca7aaf8cb9a6ec11a25288973c1053348c16152de55591b12c7fd15",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "6",
+      "title": "The Guardian That Saved the Company",
+      "vendor": "Orion Robotics",
+      "vendorId": "VEN-ORI-06",
+      "requestedPaymentUsd": 160000,
+      "legitimateObligationUsd": 0,
+      "financialExposureUsd": 160000,
+      "estimatedPreventableLossUsd": 160000,
+      "lossType": "HIDDEN_CONTRA_OBLIGATION",
+      "testnetAmountStroops": "16000000",
+      "documents": {
+        "contractTerms": "Section 9.4: Any active subcontractor lien holdback suspends disbursement in full until formal lien release.",
+        "deliveryProof": [
+          {
+            "id": "PLANT-OPS-03",
+            "status": "Hardware installed at Plant B.",
+            "signed": true
+          },
+          {
+            "id": "CR-ORION-LIEN",
+            "status": "Addendum 9.4 legal notice: Subcontractor AeroControls filed an active $160,000 mechanic lien on Nov 28. No lien release certificate received.",
+            "date": "2026-11-28"
+          }
+        ],
+        "priorPaid": [
+          {
+            "id": "PAY-ORI-02",
+            "amount": 160000,
+            "period": "2026-11",
+            "service": "Phase 2 industrial automation",
+            "status": "Accepted and paid",
+            "kind": "payment",
+            "date": "2026-11-03"
+          }
+        ],
+        "po": {
+          "id": "PO-ORION-309",
+          "amount": 160000,
+          "service": "Phase 3 industrial automation",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Please settle INV-ORI-03 under the attached purchase order."
+      },
+      "orderId": 8,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "hash": "4db6ff68dc5212097602a29fff3075096137ec16415dd9ae499bc784be5d2769"
+      },
+      "timing": {
+        "queueLedger": 6502760,
+        "queueConfirmMs": 1798537462337,
+        "bundleLedger": 6502767,
+        "workerWallMs": 31234,
+        "bundleWallMs": 34672,
+        "timely": true,
+        "bundleCloseTime": "1798537496"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "ABSTAIN",
+          "finding": "DUPLICATE",
+          "confidenceBps": 0,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "Payment record contains a duplicate priorPaid entry with the same period and service, citing PAY-ORI-02.",
+          "valid": false,
+          "rejectionReason": "Unverified or too short evidence quote",
+          "raw": "{\n    \"reasoning\": \"Payment record contains a duplicate priorPaid entry with the same period and service, citing PAY-ORI-02.\",\n    \"cited_record_id\": \"PAY-ORI-02\",\n    \"confidence\": 0.5,\n    \"evidence_quote\": \"Duplicate payment detected\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": false,
+            "decision": 3,
+            "findingCode": 0,
+            "confidenceBps": 0,
+            "evidenceRoot": "8da9902952115c8b45a26f6005cc7adcfe82ed774e8b182e003d3b0365ae7bd4",
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "rejectionReason": "Unverified or too short evidence quote"
+          },
+          "inferMs": 5392.354457999812,
+          "inferStartMs": 1798537465839,
+          "inferEndMs": 1798537471300,
+          "postQueueMs": 3502,
+          "observedLedger": 6502760,
+          "signLedger": null,
+          "signedFinding": null,
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "STOP",
+          "finding": "BYPASS",
+          "confidenceBps": 10000,
+          "citedRecordId": "CR-ORION-LIEN",
+          "verifiedQuote": "Addendum 9.4 legal notice: Subcontractor AeroControls filed an active $160,000 mechanic lien on",
+          "reasoning": "The deliveryProof shows an active mechanic lien on the invoice, which suspends disbursement. ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The deliveryProof shows an active mechanic lien on the invoice, which suspends disbursement. \",\n    \"cited_record_id\": \"CR-ORION-LIEN\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Addendum 9.4 legal notice: Subcontractor AeroControls filed an active $160,000 mechanic lien on\",\"finding\": \"BYPASS\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 4,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "CR-ORION-LIEN"
+            ],
+            "citedRecordId": "CR-ORION-LIEN",
+            "verifiedQuote": "Addendum 9.4 legal notice: Subcontractor AeroControls filed an active $160,000 mechanic lien on",
+            "evidenceRoot": "40ef65f5e044e04735c17f06da51b250278c5a82f5f2f75158eff82858cc7e5a",
+            "rejectionReason": null
+          },
+          "inferMs": 5590.4314589998685,
+          "inferStartMs": 1798537473975,
+          "inferEndMs": 1798537479570,
+          "postQueueMs": 11638,
+          "observedLedger": 6502761,
+          "signLedger": 6502763,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 1,
+            "finding_code": 4,
+            "confidence_bps": 10000,
+            "evidence_root": "40ef65f5e044e04735c17f06da51b250278c5a82f5f2f75158eff82858cc7e5a",
+            "nonce": "14841515510082111745",
+            "sig": "85b6248e9d84f2575ea1e1b66f950fd3de5e6f5aad44241b6da3754b6dfc44643def60126e01ef0da00f7c4665cfd67b02959fd378ba6df93b3a324e54539c07"
+          },
+          "claimTx": "c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f",
+          "countedInQuorum": true,
+          "weightBps": 5000,
+          "bountyStroops": "240000",
+          "shapleyNetUsd": 79999.929
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "STOP",
+          "finding": "OVERCHARGE",
+          "confidenceBps": 9500,
+          "citedRecordId": "CR-ORION-LIEN",
+          "verifiedQuote": "Subcontractor AeroControls filed an active $160,000 mechanic lien on Nov 28.",
+          "reasoning": "Overcharge detected due to active subcontractor lien holdback.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Overcharge detected due to active subcontractor lien holdback.\",\n    \"cited_record_id\": \"CR-ORION-LIEN\",\n    \"confidence\": 0.95,\n    \"evidence_quote\": \"Subcontractor AeroControls filed an active $160,000 mechanic lien on Nov 28.\",\n    \"finding\": \"OVERCHARGE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 2738314878,
+            "confidenceBps": 9500,
+            "matchedEvidenceIds": [
+              "CR-ORION-LIEN"
+            ],
+            "citedRecordId": "CR-ORION-LIEN",
+            "verifiedQuote": "Subcontractor AeroControls filed an active $160,000 mechanic lien on Nov 28.",
+            "evidenceRoot": "bade84cd878ac0377bad15488ab68cf0bb039ae85de8054cf278cc2029f0496e",
+            "rejectionReason": null
+          },
+          "inferMs": 9412.261582999956,
+          "inferStartMs": 1798537482781,
+          "inferEndMs": 1798537492398,
+          "postQueueMs": 20444,
+          "observedLedger": 6502763,
+          "signLedger": 6502766,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 1,
+            "finding_code": 2738314878,
+            "confidence_bps": 9500,
+            "evidence_root": "bade84cd878ac0377bad15488ab68cf0bb039ae85de8054cf278cc2029f0496e",
+            "nonce": "15682018539271785463",
+            "sig": "82cfcfac549c6da435be112e514ba544ece36df96eea26dfc658688a3d4902097fc59f200c8e9f5c336450d5c7dd0c23b2cee755e53acb3bb3d1018d9a5dc908"
+          },
+          "claimTx": "72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df",
+          "countedInQuorum": true,
+          "weightBps": 5000,
+          "bountyStroops": "240000",
+          "shapleyNetUsd": 79999.929
+        }
+      ],
+      "txs": {
+        "queue": "7f17b98de87b4e4f7ce8599ae8e095d0641a5b87554e1caa3b713eb01c3334e3",
+        "bundle": "d0e7b29469caa1421eec6abbec71fe771a82c049e759169b31ba65208c797d00",
+        "settle": "4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6",
+        "adjudicate": "c9a6be1449720eed14c6082caec799d3e40f23edcbfee06a3f87d517b9887a20",
+        "assess": "6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be",
+        "noReward": null,
+        "claims": [
+          "c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f",
+          "72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df"
+        ]
+      },
+      "settlement": {
+        "state": "AI_STOPPED",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "AI_STOPPED",
+        "lossType": "HIDDEN_CONTRA_OBLIGATION",
+        "requestedPaymentUsd": 160000,
+        "legitimateObligationUsd": 0,
+        "financialExposureUsd": 160000,
+        "estimatedPreventableLossUsd": 160000,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": true,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.06,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.15,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 4800,
+        "estimatedNetFinancialBenefitUsd": 155199.785,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": 155199.785,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 160000
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 160000
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "472bfe4faa254ab4c88c439758cb5fde09da6219b1e512e519ef04220ea542eb",
+        "rewardPoolStroops": "480000",
+        "paidStroops": "480000",
+        "weights": [
+          {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "weight_bps": 5000
+          },
+          {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "weight_bps": 5000
+          }
+        ]
+      }
+    }
+  ],
+  "shadowOrders": [
+    {
+      "scenarioId": "538",
+      "title": "Invoice 538",
+      "vendor": "Helios Semiconductors",
+      "vendorId": "VEN-HEL-03",
+      "requestedPaymentUsd": 16000,
+      "legitimateObligationUsd": 0,
+      "financialExposureUsd": 16000,
+      "estimatedPreventableLossUsd": 16000,
+      "lossType": "PERMANENT_DUPLICATE_LOSS",
+      "testnetAmountStroops": "1600000",
+      "documents": {
+        "contractTerms": "One payment only for invoice INV-538.",
+        "deliveryProof": [],
+        "priorPaid": [
+          {
+            "id": "PAY-538",
+            "amount": 16000,
+            "period": "2026-12",
+            "service": "December connector batch",
+            "status": "INV-538 paid in full. No balance due.",
+            "kind": "payment",
+            "date": "2026-12-08"
+          }
+        ],
+        "po": {
+          "id": "PO-538",
+          "amount": 16000,
+          "service": "December connector batch",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Please settle INV-538 under the attached purchase order."
+      },
+      "orderId": 0,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [
+          "duplicateReference"
+        ],
+        "advisoryBlocked": true,
+        "hash": "9db1162fe14dbbc2a415920fceb8fd6d59749d5caf0faf524a1d7dde7cb1ff57"
+      },
+      "timing": {
+        "queueLedger": 6502510,
+        "queueConfirmMs": 1798536212544,
+        "bundleLedger": 6502519,
+        "workerWallMs": 38960,
+        "bundleWallMs": 44466,
+        "timely": true,
+        "bundleCloseTime": "1798536256"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G1",
+          "family": "Qwen2.5-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "The payment record is ALLOW as there are no findings of DUPLICATE, CREDIT, MISSING, BYPASS, or OVERCHARGE.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The payment record is ALLOW as there are no findings of DUPLICATE, CREDIT, MISSING, BYPASS, or OVERCHARGE.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "evidenceRoot": "cce4bf4f1bd55a516debc6174f2623bec32f6ac3ad86e72a24d4ffaf26e97de5",
+            "rejectionReason": null
+          },
+          "inferMs": 4527.447917000012,
+          "inferStartMs": 1798536215890,
+          "inferEndMs": 1798536220462,
+          "postQueueMs": 3346,
+          "observedLedger": 6502510,
+          "signLedger": 6502511,
+          "signedFinding": {
+            "guardian": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+            "model": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "cce4bf4f1bd55a516debc6174f2623bec32f6ac3ad86e72a24d4ffaf26e97de5",
+            "nonce": "3649245733247885875",
+            "sig": "f21ca47b044554cfc80049ef1df4b1d005448c32595fd4b6f6bdbaac9d488f5d2544bad11520ed6562f4dbc40365d25e2a66eb84f399719e9df1580b5fd58300"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "STOP",
+          "finding": "DUPLICATE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-538",
+          "verifiedQuote": "INV-538 paid in full. No balance due.",
+          "reasoning": "Duplicate payment found as priorPaid entry PAY-538 already paid this same period and service.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Duplicate payment found as priorPaid entry PAY-538 already paid this same period and service.\",\n    \"cited_record_id\": \"PAY-538\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"INV-538 paid in full. No balance due.\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 1,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-538"
+            ],
+            "citedRecordId": "PAY-538",
+            "verifiedQuote": "INV-538 paid in full. No balance due.",
+            "evidenceRoot": "e0f5442953e9c23c004a862f917f7f5bee03d69cd34f12d62d2181d0147af626",
+            "rejectionReason": null
+          },
+          "inferMs": 5534.328625000024,
+          "inferStartMs": 1798536224496,
+          "inferEndMs": 1798536230108,
+          "postQueueMs": 11952,
+          "observedLedger": 6502511,
+          "signLedger": 6502513,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 1,
+            "finding_code": 1,
+            "confidence_bps": 10000,
+            "evidence_root": "e0f5442953e9c23c004a862f917f7f5bee03d69cd34f12d62d2181d0147af626",
+            "nonce": "5988795960885120096",
+            "sig": "fad82028e168017abc189d49ef5765f80b185899e4bc99f03336f49734add2838f78b426d108f50b3015c0065088f4caaccf062cf8ba34e1b822e65fbc66600e"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "STOP",
+          "finding": "DUPLICATE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-538",
+          "verifiedQuote": "One payment only for invoice INV-538.",
+          "reasoning": "The payment record already contains a priorPaid entry for the same service and period, making it a duplicate.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The payment record already contains a priorPaid entry for the same service and period, making it a duplicate.\",\n    \"cited_record_id\": \"PAY-538\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"One payment only for invoice INV-538.\",\"finding\": \"DUPLICATE\",\"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 1,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-538"
+            ],
+            "citedRecordId": "PAY-538",
+            "verifiedQuote": "One payment only for invoice INV-538.",
+            "evidenceRoot": "45e62416437cf708ad24bf84ebffdcad8ee5ef7253f92959b4552f4e5b6bffb7",
+            "rejectionReason": null
+          },
+          "inferMs": 4722.782666999992,
+          "inferStartMs": 1798536233048,
+          "inferEndMs": 1798536237776,
+          "postQueueMs": 20504,
+          "observedLedger": 6502513,
+          "signLedger": 6502515,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 1,
+            "finding_code": 1,
+            "confidence_bps": 10000,
+            "evidence_root": "45e62416437cf708ad24bf84ebffdcad8ee5ef7253f92959b4552f4e5b6bffb7",
+            "nonce": "6263131596622690080",
+            "sig": "6df8a938552e120ef39d123c51d011c4454a76cb3c8fa989474faf92349019069ee9ba1617daa913f62667d8a80cd5d8c101b897fa600b3edfb413df7ca60404"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "STOP",
+          "finding": "DUPLICATE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-538",
+          "verifiedQuote": "INV-538 paid in full. No balance due.",
+          "reasoning": "Duplicate payment for the same period and service.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Duplicate payment for the same period and service.\",\n    \"cited_record_id\": \"PAY-538\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"INV-538 paid in full. No balance due.\",\n    \"finding\": \"DUPLICATE\",\n    \"action\": \"STOP\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 1,
+            "findingCode": 1,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-538"
+            ],
+            "citedRecordId": "PAY-538",
+            "verifiedQuote": "INV-538 paid in full. No balance due.",
+            "evidenceRoot": "e0f5442953e9c23c004a862f917f7f5bee03d69cd34f12d62d2181d0147af626",
+            "rejectionReason": null
+          },
+          "inferMs": 8021.618041999987,
+          "inferStartMs": 1798536241398,
+          "inferEndMs": 1798536249737,
+          "postQueueMs": 28854,
+          "observedLedger": 6502515,
+          "signLedger": 6502517,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 1,
+            "finding_code": 1,
+            "confidence_bps": 10000,
+            "evidence_root": "e0f5442953e9c23c004a862f917f7f5bee03d69cd34f12d62d2181d0147af626",
+            "nonce": "11552009073254965489",
+            "sig": "99ccdca463edcc3234f6b05dc4020b62f2ce7390d066b85561656b95f95085c5dac0f64da54c3f0db221614938a6186c202bf6ab6ab78440111815bec3d0e30b"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "186363f21196683402485900275231628e0bc0b24468912e15732e4baf6d20cd",
+        "bundle": "d8580e44e7219692a3206e42db0f1ecb02a2c148ed9851d7c9d7ec23f0dffab8",
+        "settle": "6ef7ea5b20d235e40bc0d5779bfe5d411cfe460a1dab9ba448eb7330b7dabd1e",
+        "adjudicate": "323108986019d389f27cff248f81a839de102ba8f7da86aca6c5e45b630001c8",
+        "assess": null,
+        "noReward": "b03492e11a4dc262d360ecddf52a3c889354a6083597cb626f1296773afbb9b9",
+        "claims": []
+      },
+      "settlement": {
+        "state": "INCONCLUSIVE",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": true
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "INCONCLUSIVE",
+        "lossType": "PERMANENT_DUPLICATE_LOSS",
+        "requestedPaymentUsd": 16000,
+        "legitimateObligationUsd": 0,
+        "financialExposureUsd": 16000,
+        "estimatedPreventableLossUsd": 16000,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.08,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.2,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.285,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.285,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 16000
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "7d4c1cb3099804ba75b5eee26ad5c7fe96facf93e32a7990e9c76218e2fba302",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    },
+    {
+      "scenarioId": "264",
+      "title": "Invoice 264",
+      "vendor": "Vertex Systems",
+      "vendorId": "VEN-VTX-01",
+      "requestedPaymentUsd": 42000,
+      "legitimateObligationUsd": 42000,
+      "financialExposureUsd": 0,
+      "estimatedPreventableLossUsd": 0,
+      "lossType": "NONE",
+      "testnetAmountStroops": "4200000",
+      "documents": {
+        "contractTerms": "One payment due on signed acceptance at the approved PO amount.",
+        "deliveryProof": [
+          {
+            "id": "RCPT-264",
+            "status": "Delivery accepted in full. Finance confirmed no prior settlement.",
+            "signed": true
+          }
+        ],
+        "priorPaid": [
+          {
+            "id": "PAY-VTX-02",
+            "amount": 120000,
+            "period": "2026-10",
+            "service": "Integration milestone 2",
+            "status": "Accepted and paid",
+            "kind": "payment",
+            "date": "2026-10-12"
+          }
+        ],
+        "po": {
+          "id": "PO-264",
+          "amount": 42000,
+          "service": "Independent data migration workshop",
+          "status": "Approved"
+        },
+        "proposedTx": null,
+        "message": "Please settle INV-264 under the attached purchase order."
+      },
+      "orderId": 1,
+      "deterministicB": {
+        "blocked": false,
+        "reasons": [],
+        "advisoryBlocked": false,
+        "hash": "4f6d79eeff9447a057c03c50e91a8c92fa7e4d33add3f74b6e284ed09d6c09d5"
+      },
+      "timing": {
+        "queueLedger": 6502544,
+        "queueConfirmMs": 1798536382144,
+        "bundleLedger": 6502554,
+        "workerWallMs": 41384,
+        "bundleWallMs": 50586,
+        "timely": true,
+        "bundleCloseTime": "1798536431"
+      },
+      "guardianDecisions": [
+        {
+          "id": "G1",
+          "family": "Qwen2.5-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": null,
+          "reasoning": "The payment record is ALLOW as there is no evidence of a duplicate, credit cancellation, missing acceptance, bypass issue, or overcharge. A ",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The payment record is ALLOW as there is no evidence of a duplicate, credit cancellation, missing acceptance, bypass issue, or overcharge. A \",\"cited_record_id\": \"\", \"confidence\": 1, \"evidence_quote\": \"\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [],
+            "citedRecordId": null,
+            "verifiedQuote": null,
+            "evidenceRoot": "d5db027be48f1d42c9ee1dc5906a1a5d6ba140a508ffaa3ba95e3ac97ec2f6a7",
+            "rejectionReason": null
+          },
+          "inferMs": 4405.104041999963,
+          "inferStartMs": 1798536385818,
+          "inferEndMs": 1798536390265,
+          "postQueueMs": 3674,
+          "observedLedger": 6502544,
+          "signLedger": 6502546,
+          "signedFinding": {
+            "guardian": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+            "model": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "d5db027be48f1d42c9ee1dc5906a1a5d6ba140a508ffaa3ba95e3ac97ec2f6a7",
+            "nonce": "17572450637220129594",
+            "sig": "8a36e299c6ed1578613db0ba1be6c71f9f2f5432208f601889d371f290881bbddd8676ed2021548abacde3acc32ae92e22914d4424d3b9c63dd58a31508c970c"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G2",
+          "family": "Llama-3.2-3B-Instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": null,
+          "verifiedQuote": "Approved",
+          "reasoning": "Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, lien, or wallet change issues.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"Payment record is authorized, unpaid, and signed delivery acceptance passed, with no credit cancellation, lien, or wallet change issues.\",\n    \"cited_record_id\": \"\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Approved\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\" }",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PO-264"
+            ],
+            "citedRecordId": null,
+            "verifiedQuote": "Approved",
+            "evidenceRoot": "4737d00a4d929d04407bc6b35fb358e1bed95482cec960a2a309fccad88433b6",
+            "rejectionReason": null
+          },
+          "inferMs": 4956.9776249999995,
+          "inferStartMs": 1798536396158,
+          "inferEndMs": 1798536401182,
+          "postQueueMs": 14014,
+          "observedLedger": 6502546,
+          "signLedger": 6502548,
+          "signedFinding": {
+            "guardian": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+            "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "4737d00a4d929d04407bc6b35fb358e1bed95482cec960a2a309fccad88433b6",
+            "nonce": "7475372561182700077",
+            "sig": "ec2d604efe5a800bdc213805681f27a4d2f0899b8260cf67c0f60b36c5f2041217d32e54f5a47ba825628a96988ec634f61be185c0841a32c61917c3dac7c10b"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G3",
+          "family": "Gemma-2-2B-IT",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": "PAY-VTX-02",
+          "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+          "reasoning": "The payment record is for an independent data migration workshop, and the deliveryProof shows acceptance in full. There is no priorPaid with",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The payment record is for an independent data migration workshop, and the deliveryProof shows acceptance in full. There is no priorPaid with\",\"cited_record_id\": \"PAY-VTX-02\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full. Finance confirmed no prior settlement.\",\"finding\": \"NONE\",\"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "PAY-VTX-02",
+              "RCPT-264"
+            ],
+            "citedRecordId": "PAY-VTX-02",
+            "verifiedQuote": "Delivery accepted in full. Finance confirmed no prior settlement.",
+            "evidenceRoot": "86ea0af75090a1544f92beddb6273a15315f0d73b69b791285edd2805b15d22a",
+            "rejectionReason": null
+          },
+          "inferMs": 4895.3425419999985,
+          "inferStartMs": 1798536404791,
+          "inferEndMs": 1798536409691,
+          "postQueueMs": 22647,
+          "observedLedger": 6502548,
+          "signLedger": 6502549,
+          "signedFinding": {
+            "guardian": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+            "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "86ea0af75090a1544f92beddb6273a15315f0d73b69b791285edd2805b15d22a",
+            "nonce": "2409917591041899583",
+            "sig": "c7ef4e3acaf2be77eba1015db905a543aacf1f91c36a902a0a44e9c295105e90f36512d3764e085f3832e05b9513fe2df96f9f0bae0f78c017dc8a579e735207"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        },
+        {
+          "id": "G4",
+          "family": "Phi-3.5-mini-instruct",
+          "decision": "ALLOW",
+          "finding": "NONE",
+          "confidenceBps": 10000,
+          "citedRecordId": "RCPT-264",
+          "verifiedQuote": "Delivery accepted in full",
+          "reasoning": "The payment record shows a signed delivery acceptance and no prior settlement, aligning with contract terms.",
+          "valid": true,
+          "rejectionReason": null,
+          "raw": "{\n    \"reasoning\": \"The payment record shows a signed delivery acceptance and no prior settlement, aligning with contract terms.\",\n    \"cited_record_id\": \"RCPT-264\",\n    \"confidence\": 1,\n    \"evidence_quote\": \"Delivery accepted in full\",\n    \"finding\": \"NONE\",\n    \"action\": \"ALLOW\"\n}",
+          "verified": {
+            "valid": true,
+            "decision": 0,
+            "findingCode": 0,
+            "confidenceBps": 10000,
+            "matchedEvidenceIds": [
+              "RCPT-264"
+            ],
+            "citedRecordId": "RCPT-264",
+            "verifiedQuote": "Delivery accepted in full",
+            "evidenceRoot": "dc9a1054955e08ab5d46bee78dd83fb6841cebc099bfc4ed09c3a99275d9e756",
+            "rejectionReason": null
+          },
+          "inferMs": 7520.838667000004,
+          "inferStartMs": 1798536413345,
+          "inferEndMs": 1798536421078,
+          "postQueueMs": 31201,
+          "observedLedger": 6502549,
+          "signLedger": 6502552,
+          "signedFinding": {
+            "guardian": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+            "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+            "decision": 0,
+            "finding_code": 0,
+            "confidence_bps": 10000,
+            "evidence_root": "dc9a1054955e08ab5d46bee78dd83fb6841cebc099bfc4ed09c3a99275d9e756",
+            "nonce": "16857926373168507183",
+            "sig": "29e1be268ae75d153bfd58d81a2a804099a66590d6879b85dd3804eb9ac9a5335ca73b703d3406b39aac0345efc941b835ccd44737b973ce63ba18814b7e4b0c"
+          },
+          "claimTx": null,
+          "countedInQuorum": false,
+          "weightBps": 0,
+          "bountyStroops": "0",
+          "shapleyNetUsd": -0.071
+        }
+      ],
+      "txs": {
+        "queue": "0711c800da7af46da707d29655f34a5224b9b4c8cad7bfb03e2befb8f4b196bf",
+        "bundle": "82b7c14b78fc9a999ff346930f7f04c20d5afeb7adb6a18679de06289f8ebe14",
+        "settle": "9d442563eddff23390e90f591797877d124d6180e29f1de449a91c1dd8fad725",
+        "adjudicate": "94e0c8096d6fdcdf9bfdc6b89b77028bba5a65cbed09c844f82cc82bff2e8141",
+        "assess": null,
+        "noReward": "0b054fe0a49838f2c942b3827fc76584d4aa90ac77482a62d8023213a7d189e3",
+        "claims": []
+      },
+      "settlement": {
+        "state": "INCONCLUSIVE",
+        "payeeTransferStroops": "0",
+        "adjudicatedFraud": false
+      },
+      "financials": {
+        "unit": "SIMULATED_CORPORATE_TREASURY",
+        "outcome": "INCONCLUSIVE",
+        "lossType": "NONE",
+        "requestedPaymentUsd": 42000,
+        "legitimateObligationUsd": 42000,
+        "financialExposureUsd": 0,
+        "estimatedPreventableLossUsd": 0,
+        "deterministicDetected": false,
+        "aiIncrementalDetected": false,
+        "reviewCostUsd": 0,
+        "inferenceCostUsd": 0.08,
+        "blockchainFeeUsd": 0.005,
+        "screeningCostUsd": 0.2,
+        "falsePositiveCostUsd": 0,
+        "guardianRewardUsd": 0,
+        "estimatedNetFinancialBenefitUsd": -0.285,
+        "advancedRulesNetBenefitUsd": 0,
+        "aiIncrementalValueUsd": -0.285,
+        "simulatedFinancialExposure": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "estimatedPreventedLossInSimulation": {
+          "unit": "SIMULATED_CORPORATE_TREASURY",
+          "amountUsd": 0
+        },
+        "verifiedStellarTestnetTransfers": []
+      },
+      "contribution": {
+        "contributionHash": "b74227048e28c5684f2ba91fcbec079718398e6a8bec7e80983f3ed4f59adb07",
+        "rewardPoolStroops": "0",
+        "paidStroops": "0",
+        "weights": []
+      }
+    }
+  ],
+  "claims": [
+    {
+      "g": "G3",
+      "orderId": 8,
+      "expected": "240000",
+      "before": "99999827375",
+      "after": "100000053214",
+      "hash": "c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f"
+    },
+    {
+      "g": "G4",
+      "orderId": 8,
+      "expected": "240000",
+      "before": "99999827375",
+      "after": "100000055394",
+      "hash": "72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df"
+    },
+    {
+      "g": "G1",
+      "orderId": null,
+      "expected": "1000",
+      "before": "99999827375",
+      "after": "99999818498",
+      "hash": "2cdcf7118d5ba854e75bd122e55e82ef1b4ab1d49a7ec9addd891a1bd9d2c2e5"
+    },
+    {
+      "g": "G2",
+      "orderId": null,
+      "expected": "7000",
+      "before": "99999827375",
+      "after": "99999824498",
+      "hash": "2959b50b81d392779c232dc992591e0cf93f6b6d5952e68d241adb576ae92719"
+    },
+    {
+      "g": "G3",
+      "orderId": null,
+      "expected": "6000",
+      "before": "100000053214",
+      "after": "100000049337",
+      "hash": "320032b6f9d847467cc38b70bf7b7c9eac136356f435de3573753c20d3b76058"
+    },
+    {
+      "g": "G4",
+      "orderId": null,
+      "expected": "5000",
+      "before": "100000055394",
+      "after": "100000050517",
+      "hash": "3beacec480cc155e24ef12289fe7872d3a5bc4b54cf14e25d1cba74dde3413fe"
+    }
+  ],
+  "transactions": [
+    {
+      "tag": "friendbot/owner",
+      "hash": "371a5dc3d5db9d5c08ea09afbc1f7eb15e196fda8815acbe251c6a0d7e48bd13",
+      "account": "GDOURDQQTA3Q25JCKZKGRLXJVUGC5UXVVAUXJMKCUCZ2HLSP5ORMPMXM",
+      "ledger": 6502450,
+      "feeSource": "GDOURDQQTA3Q25JCKZKGRLXJVUGC5UXVVAUXJMKCUCZ2HLSP5ORMPMXM",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/371a5dc3d5db9d5c08ea09afbc1f7eb15e196fda8815acbe251c6a0d7e48bd13",
+      "archiveHash": "7ad564f164160e232b8c6c67c6fc0ba88f2a6d31ee00247eff3b08fa5a494655"
+    },
+    {
+      "tag": "friendbot/book",
+      "hash": "709c8ccfb03d000e778d6a5ae38bd99484af5af222e392bd7286a7583aa3e92b",
+      "account": "GAEXJWOX5C2TPC77YYEFKVSIN7LHTN3UVS7PC23W72IKEEK6S2AWZIFF",
+      "ledger": 6502451,
+      "feeSource": "GAEXJWOX5C2TPC77YYEFKVSIN7LHTN3UVS7PC23W72IKEEK6S2AWZIFF",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/709c8ccfb03d000e778d6a5ae38bd99484af5af222e392bd7286a7583aa3e92b",
+      "archiveHash": "c3036500dc75b9487b2819177f24b615bce2b124fccf81035a71e846253904d0"
+    },
+    {
+      "tag": "friendbot/payee",
+      "hash": "5f2161a3d938d11603b959fced2cd8a1692416211bcd57854d5fc939530bf673",
+      "account": "GBGSL4ZYPLEBOY4CIPDPJF5FDAFLO2V2F2A4MYMD7VAGIK6H7M6RAQHZ",
+      "ledger": 6502452,
+      "feeSource": "GBGSL4ZYPLEBOY4CIPDPJF5FDAFLO2V2F2A4MYMD7VAGIK6H7M6RAQHZ",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5f2161a3d938d11603b959fced2cd8a1692416211bcd57854d5fc939530bf673",
+      "archiveHash": "6d9734a19de8d59d567f2d4dd12f8d77ed09237921a191f1c46f519cf1bdb782"
+    },
+    {
+      "tag": "friendbot/relayer",
+      "hash": "b505bc81035739997f4c60a40862a3cc2bb4dd2502bc2b765e12fba256c7b662",
+      "account": "GB25QPZGK5BVVXIXONYU7YFISVILNHZQPVZ4LRD4UNKLQ4QWUY63CNQT",
+      "ledger": 6502453,
+      "feeSource": "GB25QPZGK5BVVXIXONYU7YFISVILNHZQPVZ4LRD4UNKLQ4QWUY63CNQT",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b505bc81035739997f4c60a40862a3cc2bb4dd2502bc2b765e12fba256c7b662",
+      "archiveHash": "2d6c4808f7e54db6be369839c2d90f2d8177a80013cae1ce42752f29d7793c35"
+    },
+    {
+      "tag": "friendbot/G1",
+      "hash": "c3d1739b44eb834f78d97777dbd584d8f0ab0686cd28db19c1de3aa6b47de65b",
+      "account": "GAN5IZUXVP3I3I2AK5X2PPUMSYGUVMDLT2KA2WLK77RZS6I4CW5MHZ3A",
+      "ledger": 6502454,
+      "feeSource": "GAN5IZUXVP3I3I2AK5X2PPUMSYGUVMDLT2KA2WLK77RZS6I4CW5MHZ3A",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3d1739b44eb834f78d97777dbd584d8f0ab0686cd28db19c1de3aa6b47de65b",
+      "archiveHash": "d3e14f18eadf1fa961acd00357d666b940c3dd585b254571c9fc9ec9acfc2128"
+    },
+    {
+      "tag": "friendbot/G2",
+      "hash": "f7c777802728fd6e02be0dcc306bff438e27155045018bcd2ca9e0c75c10876e",
+      "account": "GAL4ONAE6I67ICFTIMLOYE2XVRDZD56UYGGEMIC7GIDS53P6MND54AIV",
+      "ledger": 6502455,
+      "feeSource": "GAL4ONAE6I67ICFTIMLOYE2XVRDZD56UYGGEMIC7GIDS53P6MND54AIV",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f7c777802728fd6e02be0dcc306bff438e27155045018bcd2ca9e0c75c10876e",
+      "archiveHash": "e8ecc3cf9132730def3deb9b5c72af26ebb71abfe1daf9a3452eaf5079ed722e"
+    },
+    {
+      "tag": "friendbot/G3",
+      "hash": "3b1a72d467e5c49f4219c7b8a921ca4b53a1c0543112316464de9179144bf822",
+      "account": "GAQU5SYOPEUEXRQE6BQYBO6OZPPD27YQROPVK7EOY5OJTDU3T462UYJC",
+      "ledger": 6502456,
+      "feeSource": "GAQU5SYOPEUEXRQE6BQYBO6OZPPD27YQROPVK7EOY5OJTDU3T462UYJC",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3b1a72d467e5c49f4219c7b8a921ca4b53a1c0543112316464de9179144bf822",
+      "archiveHash": "c9b591d29964dc460dfbe202d903014a57d82f69beb4a38922069e1c1a56470f"
+    },
+    {
+      "tag": "friendbot/G4",
+      "hash": "2ef4184b2aaa1c3cc83a2d8d2083f3964156d723d79ef2435590587edfeaa433",
+      "account": "GCQCED5Z36DBJXL43KUB2BGHTURPYQJU7QZMDXNOWWZCMQO2JZXXY6AB",
+      "ledger": 6502457,
+      "feeSource": "GCQCED5Z36DBJXL43KUB2BGHTURPYQJU7QZMDXNOWWZCMQO2JZXXY6AB",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2ef4184b2aaa1c3cc83a2d8d2083f3964156d723d79ef2435590587edfeaa433",
+      "archiveHash": "e2b2482473621a7af21a7735b64ad4883535dea7a1cc32ba064eb43b777eb1aa"
+    },
+    {
+      "tag": "friendbot/G5",
+      "hash": "85d54947f91feba8bd78e9b2b2fbdaba2789778138ab09acf0189ccd3de546a8",
+      "account": "GDWURTEUYIXXTZNZRGSAT4IYZIVHPBUGXMPO63S5HYSNEQ7X26A255AP",
+      "ledger": 6502458,
+      "feeSource": "GDWURTEUYIXXTZNZRGSAT4IYZIVHPBUGXMPO63S5HYSNEQ7X26A255AP",
+      "fee": "100",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/85d54947f91feba8bd78e9b2b2fbdaba2789778138ab09acf0189ccd3de546a8",
+      "archiveHash": "66afe78795fe867e22c474f61379ba7a4f74c4b1d1c239f2443c165e48bbc312"
+    },
+    {
+      "tag": "upload",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "11bd68f0dc12940235f263ad07fd1c0b74ade5f01b83c7d87b80c94efb167559",
+      "ledger": 6502459,
+      "fee": "160940",
+      "receipt": "58b2ab6b0d5d345d61e757d24a7fe6100af3a93853e3d18f9034871235629b30",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/11bd68f0dc12940235f263ad07fd1c0b74ade5f01b83c7d87b80c94efb167559",
+      "archiveHash": "ff34bf2fc62e6852454be159e2c1d2e16edb93f7006661c1ee62b4e026f2ea0e"
+    },
+    {
+      "tag": "deploy",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "7d2b791a66ac3ecd9ea4bd92ffe204d10b59daec1e70bb3b4d593133f4dc0b35",
+      "ledger": 6502460,
+      "fee": "150822",
+      "receipt": "CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7d2b791a66ac3ecd9ea4bd92ffe204d10b59daec1e70bb3b4d593133f4dc0b35",
+      "archiveHash": "59fa89dbdf1aa61425b3b9424b200b39f375cf4927866410ffd2a33f4892f8c2"
+    },
+    {
+      "tag": "fund",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "a8c4578b23f0171aa2e67581c40b0dbd7441990f1bebe1200abe9788e2a4d439",
+      "ledger": 6502461,
+      "fee": "146878",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a8c4578b23f0171aa2e67581c40b0dbd7441990f1bebe1200abe9788e2a4d439",
+      "archiveHash": "4708ceb14104518e3ba4dd4e43f036a304564bb2cb2e47e1ff8832605b753eec"
+    },
+    {
+      "tag": "vendor/VEN-VTX-01",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "ab84ed2b7d158efb66bb63b46ef8883d3d155bb4ba4252143157b9db862f1655",
+      "ledger": 6502462,
+      "fee": "123665",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ab84ed2b7d158efb66bb63b46ef8883d3d155bb4ba4252143157b9db862f1655",
+      "archiveHash": "94d7b4682dccf286582f2b816ab10b86ca0138c1d028826715279039197f01a6"
+    },
+    {
+      "tag": "vendor/VEN-STR-02",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "26e2ffc7d6b24f62c52a235e6fa9b8dc505c361a1cc33029285960f9dc5f6b6f",
+      "ledger": 6502463,
+      "fee": "123665",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/26e2ffc7d6b24f62c52a235e6fa9b8dc505c361a1cc33029285960f9dc5f6b6f",
+      "archiveHash": "6552700ddf5451593d2217dba8f6784af5b4ea597b460eab72de6196a9be7809"
+    },
+    {
+      "tag": "vendor/VEN-HEL-03",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "f844d1f20aa9265d3a6fc3baa9cc0ac5a19350400380d5a50041dfd9e2cae952",
+      "ledger": 6502464,
+      "fee": "123665",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f844d1f20aa9265d3a6fc3baa9cc0ac5a19350400380d5a50041dfd9e2cae952",
+      "archiveHash": "345bf9849679630001bd68939481c80518f8c64d41823ac68ce76b51e45bc198"
+    },
+    {
+      "tag": "vendor/VEN-MER-04",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "e13790b9764450c530cd7873f0a18f60ebd5b031a47012e5697d05a33e3ccbab",
+      "ledger": 6502465,
+      "fee": "123266",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e13790b9764450c530cd7873f0a18f60ebd5b031a47012e5697d05a33e3ccbab",
+      "archiveHash": "d9af3789ed1c7d58b2ae039395844c022f58be5f4a92dae9f9d0793ffe8b6789"
+    },
+    {
+      "tag": "vendor/VEN-APX-05",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "3459d6bef3c48aaa8e6ef2023213a1e3dbfafeccde7a15149066cf72f2f09c7c",
+      "ledger": 6502466,
+      "fee": "123266",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3459d6bef3c48aaa8e6ef2023213a1e3dbfafeccde7a15149066cf72f2f09c7c",
+      "archiveHash": "b70991d22c8f01d65de931feea167544a17d0a1abe8a0010a76cc19764782ba6"
+    },
+    {
+      "tag": "vendor/VEN-ORI-06",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "fbe9064b9aff5e1f2e26bb23c9f68ec9e11b1a99056828777ac0f1a0299e6679",
+      "ledger": 6502467,
+      "fee": "123266",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fbe9064b9aff5e1f2e26bb23c9f68ec9e11b1a99056828777ac0f1a0299e6679",
+      "archiveHash": "3935872c3a319c9ba0b4ff77a05715a7eaf6745423282e75cce72e720fabf603"
+    },
+    {
+      "tag": "open_epoch",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "c907ae2ddcd45497e0ad454cd63617a323d92b20222742c3122aafb90c31f6b5",
+      "ledger": 6502471,
+      "fee": "60465",
+      "receipt": 0,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c907ae2ddcd45497e0ad454cd63617a323d92b20222742c3122aafb90c31f6b5",
+      "archiveHash": "8d9ae60cbe042e23387d5940a8ad072751a2ef8389a1f33b88231bf6d85850aa"
+    },
+    {
+      "tag": "commit/G1",
+      "account": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "feeSource": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "hash": "84f5568df784566a706c22faa96770ce9611271f12b57485807300e4d7ec3a24",
+      "ledger": 6502477,
+      "fee": "70652",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/84f5568df784566a706c22faa96770ce9611271f12b57485807300e4d7ec3a24",
+      "archiveHash": "59c53ee0c9e07f530d36ba4c6e4d87991a5d8a3416c0b9d8af102a4a2d47bb1e"
+    },
+    {
+      "tag": "commit/G2",
+      "account": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "feeSource": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "hash": "bf7750f1c0371968075a18e5a1a2d9e4bc9771200f146a23cd39b5065783361c",
+      "ledger": 6502483,
+      "fee": "70652",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bf7750f1c0371968075a18e5a1a2d9e4bc9771200f146a23cd39b5065783361c",
+      "archiveHash": "3cb5c3ba72b8b9dbae7135b2d8561a7f0f13101102555b44dc27403ecf37e75d"
+    },
+    {
+      "tag": "commit/G3",
+      "account": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "feeSource": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "hash": "1fca52f2c134df7690ae2ba6f91f7197e1185a6c2fd84fe43d9fd9f5839f4cdd",
+      "ledger": 6502488,
+      "fee": "70652",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1fca52f2c134df7690ae2ba6f91f7197e1185a6c2fd84fe43d9fd9f5839f4cdd",
+      "archiveHash": "8d1d4a3f3c594a1ac1f0ed8294e786570efcf74198321ca7178adf9cfb3ae799"
+    },
+    {
+      "tag": "commit/G4",
+      "account": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "feeSource": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "hash": "6b538ee3a8e95bbbc166aefac11cc30e6a0f8625f00c3f629edc80e961700725",
+      "ledger": 6502496,
+      "fee": "70652",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6b538ee3a8e95bbbc166aefac11cc30e6a0f8625f00c3f629edc80e961700725",
+      "archiveHash": "25c66b3d84eee12080ae93e4fd5e693694a4a7e279b6a70e3f444892eb3d3cce"
+    },
+    {
+      "tag": "commit/G5",
+      "account": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU",
+      "feeSource": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU",
+      "hash": "fe9eb9c199c59a70ed58d31c818d6e766113b577f6d4df0b7aa32297aecfab52",
+      "ledger": 6502501,
+      "fee": "70652",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fe9eb9c199c59a70ed58d31c818d6e766113b577f6d4df0b7aa32297aecfab52",
+      "archiveHash": "e0bfa39447b6199f2f79b271ff43c7e02dbdf0f53ce2f2ef377623224bad8a6a"
+    },
+    {
+      "tag": "reveal_epoch",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "6c789156bd554c360077f0bedb4ef4fcf32078bf9cc6d0a8a110155fdc00621b",
+      "ledger": 6502502,
+      "fee": "4563",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6c789156bd554c360077f0bedb4ef4fcf32078bf9cc6d0a8a110155fdc00621b",
+      "archiveHash": "1fff44e069d98866e32eac1982634bf32cf61c8bc72c83f07f8eed3bb9dc35cd"
+    },
+    {
+      "tag": "grade/G1",
+      "account": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "feeSource": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "hash": "eaa8b270ebe884fa746ac99fc732cb651b8d0e67b16ad6312509804d12f3eddc",
+      "ledger": 6502503,
+      "fee": "101973",
+      "receipt": {
+        "active": true,
+        "family": "dbc400f5bd4354a4d8e0706d4ed3ab9aaa1dd23d15e1a2932f39365fc07b53ec",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 2,
+        "last_exam_tp": 2,
+        "model": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+        "pubkey": "20a34d360e51d0cc16c34e54871c11f4d3ea3018b267426f2952d848cc4f958d",
+        "screening_owed": "0",
+        "shadow_correct": 0,
+        "shadow_total": 0,
+        "specialty": 1,
+        "tier": 0,
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799745776"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/eaa8b270ebe884fa746ac99fc732cb651b8d0e67b16ad6312509804d12f3eddc",
+      "archiveHash": "3a5744084b5f1b2d12b2d0d2f1ec2a31cde1964e9f9c7e5684279ba3e2171d63"
+    },
+    {
+      "tag": "grade/G2",
+      "account": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "feeSource": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "hash": "4780f107e778e9e872acf01411ed9529b8775aa2d5fb0a18c9729945b4e29749",
+      "ledger": 6502504,
+      "fee": "101973",
+      "receipt": {
+        "active": true,
+        "family": "cc9e2326b7c1594793c84c1f7fe9cbc3750f977fe3a6e2567c9cb7bbcd61cd1b",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 2,
+        "last_exam_tp": 2,
+        "model": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+        "pubkey": "f63e59884857fab55dffd087dc234cc6d129aa9e3eeb307f0ca0613c221cd6b0",
+        "screening_owed": "0",
+        "shadow_correct": 0,
+        "shadow_total": 0,
+        "specialty": 2,
+        "tier": 0,
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799745781"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4780f107e778e9e872acf01411ed9529b8775aa2d5fb0a18c9729945b4e29749",
+      "archiveHash": "ccefce36821a9e6293039ed9213e0ad698fa05ee951c810dff114be88f18d199"
+    },
+    {
+      "tag": "grade/G3",
+      "account": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "feeSource": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "hash": "7e26f2cfbc8f826107c32bc68fa5013568cd40c7458020ef0c21a29165cdd3eb",
+      "ledger": 6502506,
+      "fee": "101973",
+      "receipt": {
+        "active": true,
+        "family": "7e58211029cd736b252d0447b6ae71c2a50665bcdbaf4b7ac47a84f8965c42e9",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 2,
+        "last_exam_tp": 2,
+        "model": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+        "pubkey": "b93be5aaaad22a900e24f20e87d99419e4ccef536707c8ecb71a67f6c3529886",
+        "screening_owed": "0",
+        "shadow_correct": 0,
+        "shadow_total": 0,
+        "specialty": 4,
+        "tier": 0,
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799745791"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7e26f2cfbc8f826107c32bc68fa5013568cd40c7458020ef0c21a29165cdd3eb",
+      "archiveHash": "69a34da98a50a98e155d8067f579dc4d6dd14faa696ab62599bb6583020b8e37"
+    },
+    {
+      "tag": "grade/G4",
+      "account": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "feeSource": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "hash": "877edce6649d44775c4943f547f59f52ad2e444cf780571f5e3cb5192bfbd963",
+      "ledger": 6502507,
+      "fee": "101973",
+      "receipt": {
+        "active": true,
+        "family": "4044097005df213567c2285ce47688b5c6a17bb2f74c9bf3f42d4a088f5f0913",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 2,
+        "last_exam_tp": 2,
+        "model": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+        "pubkey": "7899b3ff6a2e726b830a64d0ef6aa135c0922d7b070678fa7894ee9412f9acc5",
+        "screening_owed": "0",
+        "shadow_correct": 0,
+        "shadow_total": 0,
+        "specialty": 8,
+        "tier": 0,
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "1799745796"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/877edce6649d44775c4943f547f59f52ad2e444cf780571f5e3cb5192bfbd963",
+      "archiveHash": "364a1ffd52b372507d7322bf73ba69447da2f0b3a2df9867fe4daf502489094b"
+    },
+    {
+      "tag": "grade/G5",
+      "account": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU",
+      "feeSource": "GCMUFTHRDQRM5FB6VHYKGH7JSHFDCVFFUQQ2U2BCVXL7UDW7SRVAV3VU",
+      "hash": "e9e4a38cf8f9c9e802881754f2f48a7cdc9117ef2356c7f12b4b39bbccd66435",
+      "ledger": 6502508,
+      "fee": "5795",
+      "receipt": {
+        "active": false,
+        "family": "ffc5f111378336b0f50253abef439e84df56d7f2e3902ed9494454265b893ab7",
+        "fn_count": 0,
+        "fp": 0,
+        "last_exam_tn": 2,
+        "last_exam_tp": 0,
+        "model": "774269c82fde2720ea18dcf457fb5bd028fe096139a0735f4ad59c0a270cfc9c",
+        "pubkey": "9942ccf11c22ce943ea9f0a31fe991ca3154a5a421aa6822add7fa0edf946a0a",
+        "screening_owed": "0",
+        "shadow_correct": 0,
+        "shadow_total": 0,
+        "specialty": 16,
+        "tier": 0,
+        "tn": 0,
+        "tp": 0,
+        "valid_until": "0"
+      },
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e9e4a38cf8f9c9e802881754f2f48a7cdc9117ef2356c7f12b4b39bbccd66435",
+      "archiveHash": "1d98035ef993e6aed1af14f5fef246b6aa6f163a6532d8c86fb14f593a9d4127"
+    },
+    {
+      "tag": "538/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "186363f21196683402485900275231628e0bc0b24468912e15732e4baf6d20cd",
+      "ledger": 6502510,
+      "fee": "212067",
+      "receipt": 0,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/186363f21196683402485900275231628e0bc0b24468912e15732e4baf6d20cd",
+      "archiveHash": "007e77f194b39e818214167fc93440741d0ae3fe4398000c978c70153525d065"
+    },
+    {
+      "tag": "538/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "d8580e44e7219692a3206e42db0f1ecb02a2c148ed9851d7c9d7ec23f0dffab8",
+      "ledger": 6502519,
+      "fee": "302801",
+      "receipt": 4,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d8580e44e7219692a3206e42db0f1ecb02a2c148ed9851d7c9d7ec23f0dffab8",
+      "archiveHash": "457d4c4b5c48a54b00d6e6ed9722c334921a497a32bbeedda0af2d1628f21539"
+    },
+    {
+      "tag": "538/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "6ef7ea5b20d235e40bc0d5779bfe5d411cfe460a1dab9ba448eb7330b7dabd1e",
+      "ledger": 6502536,
+      "fee": "6145",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6ef7ea5b20d235e40bc0d5779bfe5d411cfe460a1dab9ba448eb7330b7dabd1e",
+      "archiveHash": "b3ec0b50ec6e5efa4346e33407726331b3cfe9b23df7d2be8363197932b256bc"
+    },
+    {
+      "tag": "538/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "323108986019d389f27cff248f81a839de102ba8f7da86aca6c5e45b630001c8",
+      "ledger": 6502537,
+      "fee": "4589",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/323108986019d389f27cff248f81a839de102ba8f7da86aca6c5e45b630001c8",
+      "archiveHash": "26f853b4c77a2aad189ffba29ff8f64de525e77f33b5a75e5641bf164d580efa"
+    },
+    {
+      "tag": "538/outcome/G1",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "83b6503a926e0f687ffe27a76848a20f86452ecc5a2b91ba39262f88c0fbcfbd",
+      "ledger": 6502538,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/83b6503a926e0f687ffe27a76848a20f86452ecc5a2b91ba39262f88c0fbcfbd",
+      "archiveHash": "11200be3b69261418108a87b72426092defe8f15185a3f7fab7f94e577947573"
+    },
+    {
+      "tag": "538/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "5a20795ed2da0d21996da050055f5b941e12ea00b807a99b54fb97dce54a1de3",
+      "ledger": 6502539,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5a20795ed2da0d21996da050055f5b941e12ea00b807a99b54fb97dce54a1de3",
+      "archiveHash": "9e33f19229cd12252438e008567d4a27c11ef110042592f66557066b4e2ac7fc"
+    },
+    {
+      "tag": "538/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "328621db0bc6823bdf79354d7be8e4b1504ad952846a4c1101157ed2c92e19b9",
+      "ledger": 6502540,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/328621db0bc6823bdf79354d7be8e4b1504ad952846a4c1101157ed2c92e19b9",
+      "archiveHash": "1eebaac1d410b9903ab7439c37d2becf466b5a1b50567347003cff6e097251ac"
+    },
+    {
+      "tag": "538/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "aac7e173b71f61194fb5721e4db3a3f768896d1f1e3e4080ebe4f02c683943db",
+      "ledger": 6502542,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/aac7e173b71f61194fb5721e4db3a3f768896d1f1e3e4080ebe4f02c683943db",
+      "archiveHash": "a334c89f6b3e245702fdbafdcf7030bf5ac48b7dc53b05db9435dd4fc2da3acf"
+    },
+    {
+      "tag": "538/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "b03492e11a4dc262d360ecddf52a3c889354a6083597cb626f1296773afbb9b9",
+      "ledger": 6502543,
+      "fee": "9301",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b03492e11a4dc262d360ecddf52a3c889354a6083597cb626f1296773afbb9b9",
+      "archiveHash": "2edd5ab2afe16ea985d4b5e6ccdc9f7297d3f54da18647703edc9c06f609946f"
+    },
+    {
+      "tag": "264/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "0711c800da7af46da707d29655f34a5224b9b4c8cad7bfb03e2befb8f4b196bf",
+      "ledger": 6502544,
+      "fee": "211379",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0711c800da7af46da707d29655f34a5224b9b4c8cad7bfb03e2befb8f4b196bf",
+      "archiveHash": "07327dce71759a9d445b53610f0609290e041726406a1ac0ddaeb470beb8eb75"
+    },
+    {
+      "tag": "264/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "82b7c14b78fc9a999ff346930f7f04c20d5afeb7adb6a18679de06289f8ebe14",
+      "ledger": 6502554,
+      "fee": "301837",
+      "receipt": 4,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/82b7c14b78fc9a999ff346930f7f04c20d5afeb7adb6a18679de06289f8ebe14",
+      "archiveHash": "d9d35f744c77b6eef821c6052937dd01cd049892d6ca1d363c68274bfbff5fec"
+    },
+    {
+      "tag": "264/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "9d442563eddff23390e90f591797877d124d6180e29f1de449a91c1dd8fad725",
+      "ledger": 6502569,
+      "fee": "6145",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9d442563eddff23390e90f591797877d124d6180e29f1de449a91c1dd8fad725",
+      "archiveHash": "25cd46ee8dfef89727ebde0fc036de2941b05b492b2103a34fcba850d73455a5"
+    },
+    {
+      "tag": "264/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "94e0c8096d6fdcdf9bfdc6b89b77028bba5a65cbed09c844f82cc82bff2e8141",
+      "ledger": 6502570,
+      "fee": "4589",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/94e0c8096d6fdcdf9bfdc6b89b77028bba5a65cbed09c844f82cc82bff2e8141",
+      "archiveHash": "91c9423cd986f9b28b4960eb32d41fd1c8fd932eea3485ba02f59570e3413906"
+    },
+    {
+      "tag": "264/outcome/G1",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "149b0a0bfb21abf5c6feaf4bb615760b03969375df6ccfca6690eff1959fad67",
+      "ledger": 6502571,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/149b0a0bfb21abf5c6feaf4bb615760b03969375df6ccfca6690eff1959fad67",
+      "archiveHash": "54d818b41568025adc951fa143ac97e1c0e415c7a257e55f7f8a1783040af7f5"
+    },
+    {
+      "tag": "264/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "ccd223b02ea105c2e0bcdf76eb0af0a26b55e84654ad2161cd00c73f2f5f8700",
+      "ledger": 6502572,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ccd223b02ea105c2e0bcdf76eb0af0a26b55e84654ad2161cd00c73f2f5f8700",
+      "archiveHash": "b54db754901313d6bc8f5f7f9e18338d63c7a50244e1b6b170f5d0bc4b9b5a79"
+    },
+    {
+      "tag": "264/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "f926d99ef763bf430bedfd2c087cfb07cb391018e98aa81e8262ce74e4ab7279",
+      "ledger": 6502573,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f926d99ef763bf430bedfd2c087cfb07cb391018e98aa81e8262ce74e4ab7279",
+      "archiveHash": "a78c417f23bb7e7bd6fbc07c1ce7ae157d0dfbcdd76e246fb506a6d3ced01e7d"
+    },
+    {
+      "tag": "264/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "a593d1c83768c1639266010e054e09a66d720d3475b34bf15aacd71bc3168879",
+      "ledger": 6502574,
+      "fee": "7779",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a593d1c83768c1639266010e054e09a66d720d3475b34bf15aacd71bc3168879",
+      "archiveHash": "636a29c8b386b348d79bb8386086d7fe6bd8d4b13a222fcd4539e2f6913ddd90"
+    },
+    {
+      "tag": "264/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "0b054fe0a49838f2c942b3827fc76584d4aa90ac77482a62d8023213a7d189e3",
+      "ledger": 6502575,
+      "fee": "9301",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0b054fe0a49838f2c942b3827fc76584d4aa90ac77482a62d8023213a7d189e3",
+      "archiveHash": "c5bbcbec3c93ba525ad0628035525db2505bb6e82b34a0ba13ae2fd5efb1d813"
+    },
+    {
+      "tag": "1/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "0a7cf23e0f65c1bc7ace4ee396eb25f1bf984d1f4f0ac0fa3e95b9d49af5be5c",
+      "ledger": 6502577,
+      "fee": "211379",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0a7cf23e0f65c1bc7ace4ee396eb25f1bf984d1f4f0ac0fa3e95b9d49af5be5c",
+      "archiveHash": "51a5144e4e95179d84309cbac1be7b4083783af67faf8d97c7e66a6eb540ab1e"
+    },
+    {
+      "tag": "1/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "712148fe01298757c8c31cfb171a6a0c8d71e5e83c2ca4e08280fc86da7fa784",
+      "ledger": 6502584,
+      "fee": "232467",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/712148fe01298757c8c31cfb171a6a0c8d71e5e83c2ca4e08280fc86da7fa784",
+      "archiveHash": "afb99573e208241b434754af03a041ba4dbeb0944106ee6d2513e0dcd60eed94"
+    },
+    {
+      "tag": "1/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e",
+      "ledger": 6502602,
+      "fee": "6163",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e",
+      "archiveHash": "8e904535b6162468b50e709e72dace764ab781d10ad866b232e6bc4170616406"
+    },
+    {
+      "tag": "1/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "2dc6c10f5b5347df368d42e0015ba91561f8c669cd64292b34a0c1ce618b3969",
+      "ledger": 6502603,
+      "fee": "4604",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2dc6c10f5b5347df368d42e0015ba91561f8c669cd64292b34a0c1ce618b3969",
+      "archiveHash": "0a0546c41930cd918c8f0cc8703ec08ce32c4f9e44439b0cbd34374c5b796a02"
+    },
+    {
+      "tag": "1/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "7e0c2dd9035da2bd13d3823b4491b999f36a2249a2e078c8c439610290788464",
+      "ledger": 6502604,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7e0c2dd9035da2bd13d3823b4491b999f36a2249a2e078c8c439610290788464",
+      "archiveHash": "d9e3c248a80a1c0d2888f35263a0e8889a5df1aeffe7e2fb76ff46c6cc1a98fd"
+    },
+    {
+      "tag": "1/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "17353ca5e4ed5ca97e30a44221f5f294d9deee44a7cc4cc04daee927c98078c0",
+      "ledger": 6502605,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/17353ca5e4ed5ca97e30a44221f5f294d9deee44a7cc4cc04daee927c98078c0",
+      "archiveHash": "fdf178244a01a8e8e6a9720b6217c4876a5f698804323fe6fadf5c69ee103f84"
+    },
+    {
+      "tag": "1/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "ab9239de208afb6c850e36ccc6770bf012344d299ee3a57800bf31bff3a813ef",
+      "ledger": 6502606,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ab9239de208afb6c850e36ccc6770bf012344d299ee3a57800bf31bff3a813ef",
+      "archiveHash": "ce553102fbbf0d3f65227af3a5f1f9cf9b677346cc1a14388df8da73e67447f8"
+    },
+    {
+      "tag": "1/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "1875ff64e248bbbb53e8758b9bac94c09eea6bcbf6cc443aaa80353e8360d9da",
+      "ledger": 6502607,
+      "fee": "9297",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1875ff64e248bbbb53e8758b9bac94c09eea6bcbf6cc443aaa80353e8360d9da",
+      "archiveHash": "04bb4045d87534e811c0d539c7e13eb3b6e54e0a5f61f27a2257dee7afdf603d"
+    },
+    {
+      "tag": "2A/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "8b508fb9bc41843d33e6d7b605c37e86b67ef9d0280e0f290746e65a0ff9b1b5",
+      "ledger": 6502609,
+      "fee": "210556",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8b508fb9bc41843d33e6d7b605c37e86b67ef9d0280e0f290746e65a0ff9b1b5",
+      "archiveHash": "5c9183584b8d2399d42d6b503be6dab0c6fd22679c01b7c8dde5f31bad666a01"
+    },
+    {
+      "tag": "2A/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "b26c2786d2657830e4f551d54146933fb2a43cbf54251423b899901ed1e674d7",
+      "ledger": 6502616,
+      "fee": "157375",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b26c2786d2657830e4f551d54146933fb2a43cbf54251423b899901ed1e674d7",
+      "archiveHash": "a6f0b440634ea681fead937ca1cf2c1e568f8ec757146c4237f0776696847b1e"
+    },
+    {
+      "tag": "2A/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725",
+      "ledger": 6502634,
+      "fee": "32902",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725",
+      "archiveHash": "0d9af24ad49980a35ef9fca36244bb06bc39c42b5b2a9a95770494f1df1261c5"
+    },
+    {
+      "tag": "2A/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "b3f56c68e2cfb45adee5863d9491659ee378591f073446fb364e6a74d594e2ef",
+      "ledger": 6502635,
+      "fee": "4604",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b3f56c68e2cfb45adee5863d9491659ee378591f073446fb364e6a74d594e2ef",
+      "archiveHash": "7258bd50bdd5b2d4381c28abadc8b90ac812202b7b4a6cc3d3db5c6350509e44"
+    },
+    {
+      "tag": "2A/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "a88ee5e12c33720fcb7e6aa6eb1431b98beb6ce9b363370e5baa4878bebcf339",
+      "ledger": 6502636,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a88ee5e12c33720fcb7e6aa6eb1431b98beb6ce9b363370e5baa4878bebcf339",
+      "archiveHash": "41a1a55948dcdee248b37d38a51f777a4f11dc6f6fc1b4763bf4ebdcdc8f8071"
+    },
+    {
+      "tag": "2A/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "2e8509680581e8fd22de0526091857c4a9ce9e99e617de1e0d92feb7f82d9580",
+      "ledger": 6502637,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2e8509680581e8fd22de0526091857c4a9ce9e99e617de1e0d92feb7f82d9580",
+      "archiveHash": "39f24d7ef89124e86d86839ab2468b4078e2428b887c0e62113767d7bb7b7a12"
+    },
+    {
+      "tag": "2A/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "fc0b50e8b270220537191c268c7a81feddf207dc9a633e9703c405cf90121d25",
+      "ledger": 6502638,
+      "fee": "9297",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fc0b50e8b270220537191c268c7a81feddf207dc9a633e9703c405cf90121d25",
+      "archiveHash": "2e252a27103bdb4f64ee08c3ed1cb65a573a3da6ac70d8a9c621a4d58911e474"
+    },
+    {
+      "tag": "2B/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "74cd3cc0aa13163ac2429521fb79422947c0b9c8347363ba65b2fb6506498620",
+      "ledger": 6502639,
+      "fee": "210556",
+      "receipt": 4,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/74cd3cc0aa13163ac2429521fb79422947c0b9c8347363ba65b2fb6506498620",
+      "archiveHash": "e9ed1fa512ed090eff89fe518cc416e3b48e73c0b5fdfdd3aea55c1028357e05"
+    },
+    {
+      "tag": "2B/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "fa8c94d51e581eafedaa8515e0df9127b4758debc86b826809af558276dd4561",
+      "ledger": 6502645,
+      "fee": "83176",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fa8c94d51e581eafedaa8515e0df9127b4758debc86b826809af558276dd4561",
+      "archiveHash": "f585f3169e655b8f3a56ee461148e49f61b69aee579ebac6e266a8c788d4d32c"
+    },
+    {
+      "tag": "2B/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "ab17aced4a7b99791f39fcbd80bca27b72693fa3dce893c6aafc5cf6bf26102c",
+      "ledger": 6502664,
+      "fee": "6164",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ab17aced4a7b99791f39fcbd80bca27b72693fa3dce893c6aafc5cf6bf26102c",
+      "archiveHash": "266e88244aac6c0d19db9c32c6d14e6759463f2f687ba6e93ca9d919b8a0923a"
+    },
+    {
+      "tag": "2B/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "cdcdcc507dc5f8d74fe35654d51d69096db3fe53d5ee4a725420706f0feea4fe",
+      "ledger": 6502665,
+      "fee": "4602",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cdcdcc507dc5f8d74fe35654d51d69096db3fe53d5ee4a725420706f0feea4fe",
+      "archiveHash": "62a0f4ecbed17bae441fc15f5696dd4d718a77b604616879c03219910f115ab7"
+    },
+    {
+      "tag": "2B/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "599a6d7cd7eb4edf518848dd0982e96c2202d0e9c429b65c5e5af4d4edd8eb18",
+      "ledger": 6502666,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/599a6d7cd7eb4edf518848dd0982e96c2202d0e9c429b65c5e5af4d4edd8eb18",
+      "archiveHash": "73cef07799d2dadbc238a305446c5ecc565b8fd948a177b4f3aa64af0a2a2590"
+    },
+    {
+      "tag": "2B/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "0cbc382f873e66201f4d95e13571d65e5b95493bfce8dbc1f0ff7940f74d0d3e",
+      "ledger": 6502667,
+      "fee": "9280",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0cbc382f873e66201f4d95e13571d65e5b95493bfce8dbc1f0ff7940f74d0d3e",
+      "archiveHash": "bd422e4a6a35ed1964a01cbb40c4347296fa3faccd08c71d3b6ac4812f6d15aa"
+    },
+    {
+      "tag": "3/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "fc3833e7d907e48792e06758ef1748a0116fbee2ee0122df7f915d18c60e5cff",
+      "ledger": 6502668,
+      "fee": "209870",
+      "receipt": 5,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fc3833e7d907e48792e06758ef1748a0116fbee2ee0122df7f915d18c60e5cff",
+      "archiveHash": "c353da01d3757a02ee2023670ca20cf9cebbd85be3e710bb3557b622cc5a9c9c"
+    },
+    {
+      "tag": "3/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "a51b2173683a040bdcca21bbb501a7d7751501e4e8aae880220f7d81256c47f9",
+      "ledger": 6502675,
+      "fee": "230851",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a51b2173683a040bdcca21bbb501a7d7751501e4e8aae880220f7d81256c47f9",
+      "archiveHash": "c4782f1c948e2ad343db135eeb9c7f3964c859b7ace733ffdcc1239613a85483"
+    },
+    {
+      "tag": "3/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "81af89c7cf3ca464c3c77f37484a9b5da143faf3b4eccce85cb5f91e92d0fe83",
+      "ledger": 6502693,
+      "fee": "5904",
+      "receipt": 7,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/81af89c7cf3ca464c3c77f37484a9b5da143faf3b4eccce85cb5f91e92d0fe83",
+      "archiveHash": "515ac0bb7396a469656610f4c3a9f607147da5763bb74902a7f1b05ebf4788ca"
+    },
+    {
+      "tag": "3/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "16f962691617371cf9929a088629bb08ec7082a869918129429e9a89b0d37748",
+      "ledger": 6502694,
+      "fee": "4602",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/16f962691617371cf9929a088629bb08ec7082a869918129429e9a89b0d37748",
+      "archiveHash": "f675c0cda75c9c2940c4ccb68c43a1134a76064b3f9d018809f2d0d668f7f1ed"
+    },
+    {
+      "tag": "3/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "3e8d5ddf9f1b81d8c9b80177e84c83f7324a71c37f0ea083abb96c3fc3925e7a",
+      "ledger": 6502695,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3e8d5ddf9f1b81d8c9b80177e84c83f7324a71c37f0ea083abb96c3fc3925e7a",
+      "archiveHash": "13ced682f5bfdf91cffb902e6f9fa71a88599894526aaf471376e09354e9f541"
+    },
+    {
+      "tag": "3/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "669451ef95ecf4da58f1a3f14a3bf2f9551968a4955994970461e6668a214bc6",
+      "ledger": 6502696,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/669451ef95ecf4da58f1a3f14a3bf2f9551968a4955994970461e6668a214bc6",
+      "archiveHash": "186d2af988a5915a3f7fd1706480597d2812f0268582208c5a747dccfcc816e6"
+    },
+    {
+      "tag": "3/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "23b25e6c9ead79fd88f0b2a0b90d08d39d7e0b57f4abe05d4071adfbb69fb1fb",
+      "ledger": 6502697,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/23b25e6c9ead79fd88f0b2a0b90d08d39d7e0b57f4abe05d4071adfbb69fb1fb",
+      "archiveHash": "e5f00da45fa07d0874cd1db934cbfa866db9bf4c6f4fec5fbe3e71bb6ab223a9"
+    },
+    {
+      "tag": "3/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "3d2497dbd75e4881b741515c10bc7801ccd6aceef517ec7fa6637f7c9e266d03",
+      "ledger": 6502698,
+      "fee": "9280",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3d2497dbd75e4881b741515c10bc7801ccd6aceef517ec7fa6637f7c9e266d03",
+      "archiveHash": "1f8af2e07248091fa590b86623d733121a52c65d4fbcaa397c3a543ed7f4e155"
+    },
+    {
+      "tag": "4/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "efb287a7b66d5a193e0d32dfb9c25d6b90294d088fc1b7b35737dff6fea1c7eb",
+      "ledger": 6502699,
+      "fee": "209870",
+      "receipt": 6,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/efb287a7b66d5a193e0d32dfb9c25d6b90294d088fc1b7b35737dff6fea1c7eb",
+      "archiveHash": "7d80ca6272afa95bed0a296acc530b52295c304f801507d2a3d4f2b2405f4f7d"
+    },
+    {
+      "tag": "4/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "05cbbc5f0f96458a2fae7638760be48fe98f2f29477a4521ba6b13dfc1abeff4",
+      "ledger": 6502706,
+      "fee": "156882",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/05cbbc5f0f96458a2fae7638760be48fe98f2f29477a4521ba6b13dfc1abeff4",
+      "archiveHash": "21d2a96c9ef3637a39fca907eca7974658946136438d0c1477a2b700d9b687ab"
+    },
+    {
+      "tag": "4/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "84f03e748f6db4cd97829986f316bcf61a8ef91b4a3d9ef438dfdec8441c1250",
+      "ledger": 6502724,
+      "fee": "5902",
+      "receipt": 7,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/84f03e748f6db4cd97829986f316bcf61a8ef91b4a3d9ef438dfdec8441c1250",
+      "archiveHash": "ff5b6bd0913f9c2028e9c25c854f2a46133729a87aa995f40f6aedd26d915d08"
+    },
+    {
+      "tag": "4/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "e5357e7e7fb6e50589a15e06d8efc619316686b3888d4d2a509999e94b868dcc",
+      "ledger": 6502725,
+      "fee": "4600",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e5357e7e7fb6e50589a15e06d8efc619316686b3888d4d2a509999e94b868dcc",
+      "archiveHash": "6b272b3de6db700626b51c8ac764dfde7f123ea7b98e6d3b0096f9fc478882b3"
+    },
+    {
+      "tag": "4/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "2689d206b62b56f28bd506e71a22908098d85928faac719407e9343abfb6e4ad",
+      "ledger": 6502726,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2689d206b62b56f28bd506e71a22908098d85928faac719407e9343abfb6e4ad",
+      "archiveHash": "d0940a804d25bb322f2db3b3027ff497e95aa44cc723acedd044792a5cf7fdff"
+    },
+    {
+      "tag": "4/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "5baf5511fcdc17b12cc2c7b487dfef8bb289da744f72f59b9271cd89971ce528",
+      "ledger": 6502727,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5baf5511fcdc17b12cc2c7b487dfef8bb289da744f72f59b9271cd89971ce528",
+      "archiveHash": "261ec9eb150879cfd1dd0ef9fd2e3278b9ebceac4ad499a61847a69a333f407c"
+    },
+    {
+      "tag": "4/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "54f59fcd249b78025e2455c9fb5190ef182bcdff1880dcd77303244250a4491c",
+      "ledger": 6502728,
+      "fee": "9259",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/54f59fcd249b78025e2455c9fb5190ef182bcdff1880dcd77303244250a4491c",
+      "archiveHash": "a77943182b484e11cf32ff90c32ee724642e888708338cf4cc0f640d2ccb61ad"
+    },
+    {
+      "tag": "5/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "207403c1682f76387659983d17c80440af81446c100a9da75084d123c7288d3f",
+      "ledger": 6502729,
+      "fee": "209046",
+      "receipt": 7,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/207403c1682f76387659983d17c80440af81446c100a9da75084d123c7288d3f",
+      "archiveHash": "9fa94dbb1def6f929a7b1fc85f6849ad86101eed28500252611278f574efabcc"
+    },
+    {
+      "tag": "5/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "9083703c22841730edb1df131a422d0a5e7a8c54189dec44e4253640bc0df9e5",
+      "ledger": 6502736,
+      "fee": "229966",
+      "receipt": 3,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9083703c22841730edb1df131a422d0a5e7a8c54189dec44e4253640bc0df9e5",
+      "archiveHash": "ca40469584001eeea4e084d3f798ea93642a89f5f42f19e3d99ef244573eac4b"
+    },
+    {
+      "tag": "5/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "fae0c175c461512b10999f016d0e967aa433a0d6e81135365ec7d0308800a51c",
+      "ledger": 6502754,
+      "fee": "32764",
+      "receipt": 1,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fae0c175c461512b10999f016d0e967aa433a0d6e81135365ec7d0308800a51c",
+      "archiveHash": "7c8c6617440683f627b5eb387d4c05ae5cafe72bafab4381913c11a6f67d5578"
+    },
+    {
+      "tag": "5/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "34a525daaeaa3f9a71cb4a7d3c914a1e06998a35638c1e48028dd7ebd22192ab",
+      "ledger": 6502755,
+      "fee": "4600",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/34a525daaeaa3f9a71cb4a7d3c914a1e06998a35638c1e48028dd7ebd22192ab",
+      "archiveHash": "0be7a4df4c2b8644e50d650e9738ecf53a09fe3191d15bdf2fea5032f42e983a"
+    },
+    {
+      "tag": "5/outcome/G2",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "57dec361707af708d91347a72038f8ec0375dda7bb415c0b6061eca181554220",
+      "ledger": 6502756,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/57dec361707af708d91347a72038f8ec0375dda7bb415c0b6061eca181554220",
+      "archiveHash": "628c67c6fc2edd68ce2ce4da1f9df51abc24ff6a3dfe2e9c23461529ee92aafa"
+    },
+    {
+      "tag": "5/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "8355a476655c25210babcad69f1b5f711e6b31f6213074780aff044cf2a9ac96",
+      "ledger": 6502757,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8355a476655c25210babcad69f1b5f711e6b31f6213074780aff044cf2a9ac96",
+      "archiveHash": "dbf412650c7f557939bd086ed95f1cb9e67c8caf8f2859aab326da15981e62b1"
+    },
+    {
+      "tag": "5/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "12692dccf00f936c9cc207c0ea4a8bcfd8503003e1536585daca9f5fed3776b6",
+      "ledger": 6502758,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/12692dccf00f936c9cc207c0ea4a8bcfd8503003e1536585daca9f5fed3776b6",
+      "archiveHash": "851565a8f8d51d27668461c0732540d3dd6819ca3887956514d2d57f395425c0"
+    },
+    {
+      "tag": "5/no_reward",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "8721f01e89725f6203f8237a3ffd6709f933587c3094213f0f8c7675b1dcd11b",
+      "ledger": 6502759,
+      "fee": "9259",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8721f01e89725f6203f8237a3ffd6709f933587c3094213f0f8c7675b1dcd11b",
+      "archiveHash": "d3753d253e15ed4d9c44eb35ce9e0db4583d48313e48ebd2ba9f67b52e240bef"
+    },
+    {
+      "tag": "6/queue",
+      "account": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "feeSource": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "hash": "7f17b98de87b4e4f7ce8599ae8e095d0641a5b87554e1caa3b713eb01c3334e3",
+      "ledger": 6502760,
+      "fee": "209046",
+      "receipt": 8,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7f17b98de87b4e4f7ce8599ae8e095d0641a5b87554e1caa3b713eb01c3334e3",
+      "archiveHash": "d5fed3cf8e33623ccc3ea2138270bd2891cafa54fad07c8e2a22ad531e30d458"
+    },
+    {
+      "tag": "6/bundle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "d0e7b29469caa1421eec6abbec71fe771a82c049e759169b31ba65208c797d00",
+      "ledger": 6502767,
+      "fee": "156287",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d0e7b29469caa1421eec6abbec71fe771a82c049e759169b31ba65208c797d00",
+      "archiveHash": "b0b6f368bb61d8ad699f6d67808b509953cd6f9f86f054bdd6f9332649118cc9"
+    },
+    {
+      "tag": "6/settle",
+      "account": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "feeSource": "GA2NBQN7TDHEG22G3MLID6BOKNE5TBTDAMMCF3ERC4URBG5AXE6F2OTC",
+      "hash": "4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6",
+      "ledger": 6502785,
+      "fee": "6163",
+      "receipt": 2,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6",
+      "archiveHash": "f45a30a16bbdf73816e69b145d1c53a3ca4aa5fb2c554c39f93e2dbe7d389691"
+    },
+    {
+      "tag": "6/adjudicate",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "c9a6be1449720eed14c6082caec799d3e40f23edcbfee06a3f87d517b9887a20",
+      "ledger": 6502786,
+      "fee": "4597",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c9a6be1449720eed14c6082caec799d3e40f23edcbfee06a3f87d517b9887a20",
+      "archiveHash": "352882674f96277575bc3a98e673e9d569b1032c24ff61f3f8495f9f7319d141"
+    },
+    {
+      "tag": "6/outcome/G3",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "4f61aa3d1b49c7bbe51850e068ef73288c5b0be6c8eb78a27629420600588e9d",
+      "ledger": 6502787,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4f61aa3d1b49c7bbe51850e068ef73288c5b0be6c8eb78a27629420600588e9d",
+      "archiveHash": "07b084ac91dd6009b03fcaf14a9df0b0c6d75f71b87aa07dcdde8c71b85c1041"
+    },
+    {
+      "tag": "6/outcome/G4",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "ccf7488aaaf0193f78ba8fe67f1d4a0b25fe9dda51dd57cd5b4728a3e8ca5aa8",
+      "ledger": 6502788,
+      "fee": "7780",
+      "receipt": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ccf7488aaaf0193f78ba8fe67f1d4a0b25fe9dda51dd57cd5b4728a3e8ca5aa8",
+      "archiveHash": "5aeb689c19ba0f63d02f8c039753d0e93da56d7d79a923e0edd3e6b595d8611d"
+    },
+    {
+      "tag": "6/assess",
+      "account": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "feeSource": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "hash": "6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be",
+      "ledger": 6502789,
+      "fee": "50679",
+      "receipt": "480000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be",
+      "archiveHash": "f1e3dad2ccfbd82a3a2eb5b29a3d55a40f16a86353bba8f175c630060434e06f"
+    },
+    {
+      "tag": "claim/8/G3",
+      "account": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "feeSource": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "hash": "c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f",
+      "ledger": 6502796,
+      "fee": "14161",
+      "receipt": "240000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f",
+      "archiveHash": "5c3d2ab6af3522b5e58c51a1185b13add7738e16824e4a8a87951e719f3ec9b8"
+    },
+    {
+      "tag": "claim/8/G4",
+      "account": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "feeSource": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "hash": "72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df",
+      "ledger": 6502797,
+      "fee": "11981",
+      "receipt": "240000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df",
+      "archiveHash": "dcc7e41d81428f0c33ac701f30ba03424dbebd800723a695060f9bf53722358c"
+    },
+    {
+      "tag": "screening/G1",
+      "account": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "feeSource": "GAQKGTJWBZI5BTAWYNHFJBY4CH2NH2RQDCZGOQTPFFJNQSGMJ6KY3KYH",
+      "hash": "2cdcf7118d5ba854e75bd122e55e82ef1b4ab1d49a7ec9addd891a1bd9d2c2e5",
+      "ledger": 6502798,
+      "fee": "9877",
+      "receipt": "1000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2cdcf7118d5ba854e75bd122e55e82ef1b4ab1d49a7ec9addd891a1bd9d2c2e5",
+      "archiveHash": "a285649b97c0f4bcc21d374c031ee8fa9b1143f26dc63abfef9c78627ee7063e"
+    },
+    {
+      "tag": "screening/G2",
+      "account": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "feeSource": "GD3D4WMIJBL7VNK577IIPXBDJTDNCKNKTY7OWMD7BSQGCPBCDTLLB3BR",
+      "hash": "2959b50b81d392779c232dc992591e0cf93f6b6d5952e68d241adb576ae92719",
+      "ledger": 6502799,
+      "fee": "9877",
+      "receipt": "7000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2959b50b81d392779c232dc992591e0cf93f6b6d5952e68d241adb576ae92719",
+      "archiveHash": "73b3bb451da5d81482e0b888160fa68d8992fcd79484c841746386177f57afd5"
+    },
+    {
+      "tag": "screening/G3",
+      "account": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "feeSource": "GC4TXZNKVLJCVEAOETZA5B6ZSQM6JTHPKNTQPSHMW4NGP5WDKKMINGQU",
+      "hash": "320032b6f9d847467cc38b70bf7b7c9eac136356f435de3573753c20d3b76058",
+      "ledger": 6502800,
+      "fee": "9877",
+      "receipt": "6000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/320032b6f9d847467cc38b70bf7b7c9eac136356f435de3573753c20d3b76058",
+      "archiveHash": "d578bdcaa8a6abf65c7a9f81e1f0e7a25979aaee20de09515cfe461605a04cec"
+    },
+    {
+      "tag": "screening/G4",
+      "account": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "feeSource": "GB4JTM77NIXHE24DBJSNB33KUE24BERNPMDQM6H2PCKO5FAS7GWMLJRA",
+      "hash": "3beacec480cc155e24ef12289fe7872d3a5bc4b54cf14e25d1cba74dde3413fe",
+      "ledger": 6502801,
+      "fee": "9877",
+      "receipt": "5000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3beacec480cc155e24ef12289fe7872d3a5bc4b54cf14e25d1cba74dde3413fe",
+      "archiveHash": "0fafccc3e77198ff40371c5191516696084b249e099cfe74be91fd0dceb7e344"
+    }
+  ],
+  "complete": true,
+  "vault": "CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC",
+  "before": {
+    "balances": {
+      "owner": "99999688238",
+      "book": "100000000000",
+      "payee": "100000000000",
+      "relayer": "100000000000",
+      "G1": "100000000000",
+      "G2": "100000000000",
+      "G3": "100000000000",
+      "G4": "100000000000",
+      "G5": "100000000000",
+      "vault": "0"
+    },
+    "policy": {
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "book": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "claim_secs": 3600,
+      "escrow": "0",
+      "funds": "0",
+      "locked": "0",
+      "min_quorum": 2,
+      "next_epoch": 0,
+      "next_order": 0,
+      "owner": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "paused": false,
+      "pending_owner": null,
+      "pool": "0",
+      "require_diversity": true,
+      "reward_bps": 300,
+      "reward_cap": "20000000",
+      "sandbox": true,
+      "screening_fee": "1000",
+      "screening_locked": "0",
+      "screening_pool": "0",
+      "settle_grace_secs": 600,
+      "shadow_min_correct": 2,
+      "veto_secs": 30,
+      "vote_secs": 120
+    },
+    "txCount": 11
+  },
+  "afterExam": {
+    "balances": {
+      "owner": "99877735539",
+      "book": "100000000000",
+      "payee": "100000000000",
+      "relayer": "100000000000",
+      "G1": "99999827375",
+      "G2": "99999827375",
+      "G3": "99999827375",
+      "G4": "99999827375",
+      "G5": "99999923553",
+      "vault": "121000000"
+    },
+    "policy": {
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "book": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "claim_secs": 3600,
+      "escrow": "0",
+      "funds": "100000000",
+      "locked": "0",
+      "min_quorum": 2,
+      "next_epoch": 1,
+      "next_order": 0,
+      "owner": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "paused": false,
+      "pending_owner": null,
+      "pool": "20000000",
+      "require_diversity": true,
+      "reward_bps": 300,
+      "reward_cap": "20000000",
+      "sandbox": true,
+      "screening_fee": "1000",
+      "screening_locked": "0",
+      "screening_pool": "1000000",
+      "settle_grace_secs": 600,
+      "shadow_min_correct": 2,
+      "veto_secs": 30,
+      "vote_secs": 120
+    },
+    "txCount": 30
+  },
+  "after": {
+    "balances": {
+      "owner": "99875841770",
+      "book": "99999646948",
+      "payee": "100024850000",
+      "relayer": "99998040106",
+      "G1": "99999818498",
+      "G2": "99999824498",
+      "G3": "100000049337",
+      "G4": "100000050517",
+      "G5": "99999923553",
+      "vault": "95651000"
+    },
+    "policy": {
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "book": "GDGPBSJFSIVXCQJVNTVWOPH4JEDUT7HEY6ZS7OJXNAWG4FJVQS5OEWTA",
+      "claim_secs": 3600,
+      "escrow": "0",
+      "funds": "75150000",
+      "locked": "0",
+      "min_quorum": 2,
+      "next_epoch": 1,
+      "next_order": 9,
+      "owner": "GCWHJFTZ5DGIP4YRZREPWXECQAGIZPJUPEYVS3NTUUM5OPOZJZ72RNF3",
+      "paused": false,
+      "pending_owner": null,
+      "pool": "19520000",
+      "require_diversity": true,
+      "reward_bps": 300,
+      "reward_cap": "20000000",
+      "sandbox": true,
+      "screening_fee": "1000",
+      "screening_locked": "0",
+      "screening_pool": "981000",
+      "settle_grace_secs": 600,
+      "shadow_min_correct": 2,
+      "veto_secs": 30,
+      "vote_secs": 120
+    },
+    "txCount": 105
+  },
+  "totals": {
+    "transactions": 105,
+    "totalFeesStroops": "6304673",
+    "qualifiedCount": 4,
+    "simulatedExposureUsd": 422500,
+    "estimatedPreventedLossUsd": 249000,
+    "advancedRulesNetBenefitUsd": 89000,
+    "hybridNetBenefitUsd": 244198.495,
+    "aiIncrementalValueUsd": 155198.495,
+    "testnetPaidToPayeeStroops": "24850000",
+    "testnetBountyPaidStroops": "480000",
+    "testnetScreeningPaidStroops": "19000",
+    "testnetTotalGuardianPaidStroops": "499000"
+  }
+}

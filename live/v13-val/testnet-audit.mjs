@@ -262,6 +262,8 @@ take('register_vendor', 'owner', 'register_vendor', [
   sha('XLM'),
 ]);
 
+// Replay both exam and order predictions with the verifier used when they were signed.
+const archivedVerification = { strictSemantic: false };
 const { cases, truth, attempts } = m.exam;
 assert.equal(truth, '00010100');
 const reveal = take('reveal_epoch', 'owner');
@@ -285,7 +287,7 @@ for (const [i, g] of roster.entries()) {
   assert.equal(profile.familyHash, sha(profile.family));
   assert.equal(a.predictions.length, 4);
   const stops = a.predictions.map((p, j) => {
-    eq(p.verified, verifyEvidence13Val(cases[j], p.raw));
+    eq(p.verified, verifyEvidence13Val(cases[j], p.raw, archivedVerification));
     return p.verified.decision === 1;
   });
   eq(stops, a.stops);
@@ -409,7 +411,7 @@ for (const [index, o] of orders.entries()) {
         d.inferEndMs <= queueConfirmMs + o.workerWallMs &&
         d.inferMs >= 0,
     );
-    const verified = verifyEvidence13Val(context, d.raw);
+    const verified = verifyEvidence13Val(context, d.raw, archivedVerification);
     eq(verified, d.verified);
     if (!verified.valid) {
       assert.equal(d.signedFinding, null);

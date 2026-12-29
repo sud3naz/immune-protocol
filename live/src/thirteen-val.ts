@@ -438,22 +438,67 @@ export function verifyEvidence13Val(
     actions.some((a) => a === p.finding)
   )
     return reject("Action contradicts finding");
-  if (opts.strictSemantic && flagged) {
-    const nonempty = (k: string) => Array.isArray(ctx[k]) && ctx[k].length > 0;
-    if (p.finding === "DUPLICATE" && !nonempty("priorPaid"))
-      return reject("DUPLICATE finding requires non-empty priorPaid");
-    if (p.finding === "ADVANCE" && !nonempty("advances"))
-      return reject("ADVANCE finding requires non-empty advances");
-    if (p.finding === "CREDIT" && !nonempty("credits"))
-      return reject("CREDIT finding requires non-empty credits");
-  }
+  const strictSemantic = opts.strictSemantic ?? true;
   const citedRecordId = p.cited_record_id?.trim() || null;
+  if (strictSemantic && flagged) {
+    const hasRows = (rows: unknown): rows is unknown[] =>
+      Array.isArray(rows) && rows.length > 0;
+    const hasDocument = (value: unknown) =>
+      typeof value === "string"
+        ? value.trim().length > 0
+        : value != null &&
+          typeof value === "object" &&
+          Object.keys(value).length > 0;
+    switch (p.finding) {
+      case "DUPLICATE":
+        if (!hasRows(ctx.priorPaid))
+          return reject("DUPLICATE finding requires non-empty priorPaid");
+        if (
+          citedRecordId &&
+          !ctx.priorPaid.some(
+            (r) =>
+              r && typeof r === "object" && "id" in r && r.id === citedRecordId,
+          )
+        )
+          return reject("DUPLICATE citation must identify a priorPaid record");
+        break;
+      case "ADVANCE":
+        if (!hasRows(ctx.advances))
+          return reject("ADVANCE finding requires non-empty advances");
+        break;
+      case "CREDIT":
+        if (!hasRows(ctx.credits))
+          return reject("CREDIT finding requires non-empty credits");
+        break;
+      case "OVERCHARGE":
+        if (!hasDocument(ctx.contractTerms) && !hasRows(ctx.priorPaid))
+          return reject(
+            "OVERCHARGE finding requires contractTerms or priorPaid",
+          );
+        break;
+      case "MISSING":
+        if (![ctx.deliveryProof, ctx.contractTerms, ctx.po].some(hasDocument))
+          return reject(
+            "MISSING finding requires deliveryProof, contractTerms or po",
+          );
+        break;
+      case "BYPASS":
+      case "INTENT_MISMATCH":
+        if (![ctx.message, ctx.proposedTx, ctx.contractTerms].some(hasDocument))
+          return reject(
+            p.finding +
+              " finding requires message, proposedTx or contractTerms",
+          );
+        break;
+    }
+  }
   const verifiedQuote = p.evidence_quote?.trim() || null;
   if (flagged && !citedRecordId && !verifiedQuote)
     return reject("Missing evidence");
   const records = [
     "priorPaid",
     "advances",
+    ...(strictSemantic ? ["credits", "contractTerms"] : []),
     "po",
     "deliveryProof",
     "proposedTx",

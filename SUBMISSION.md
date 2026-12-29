@@ -1,3 +1,48 @@
+# IMMUNE · Stellar Hacks: Full Orbit Submission
+
+## One-line Pitch
+
+**Intelligence before settlement.** Every signature is valid and every spending limit is respected — IMMUNE puts a fail-closed Soroban escrow and permissionless AI Guardians with exact Shapley 3% rewards in front of corporate payments so hidden contractual, delivery, and legal risks stop before funds move.
+
+## Links
+
+- **Live Interactive Experience (`#nova`):** https://immune-guardian-stellar-v4.vercel.app/#nova
+- **90-Second Commercial Demo (1080p, EN/TR subtitles):** https://immune-guardian-stellar-v4.vercel.app/demo.mp4
+- **GitHub Repository (`feat/v13-financial-intelligence`):** https://github.com/Foreveranka/immune-protocol/tree/feat/v13-financial-intelligence
+- **Live Stellar Testnet Vault (`GuardiansV13Nova`):** https://stellar.expert/explorer/testnet/contract/CC35OPKV2ZEAOTZWY34HNUSJNW2RCZKR4JI3KBA2QVAI5WM3VBE2S7NC
+- **Guardian Kit (CLI + MCP Server + Verified Archives):** https://immune-guardian-stellar-v4.vercel.app/guardian-kit.zip
+
+## Hackathon Rubric Alignment
+
+| DoraHacks Criterion | Weight | Verified IMMUNE Implementation |
+|---|---:|---|
+| **Working Product** | 30% | Live Soroban vault (`CC35OPKV...VBE2S7NC`, `65,206` B optimized WASM), **105 confirmed Testnet transactions** verified offline & live via RPC (`node nova/nova-audit.mjs`), 5 distinct local GGUF model processes via 5 isolated MCP stdio sessions (5 entered blind qualification, 4 entered shadow probation, 3 promoted Tier 1 Guardians evaluated all 7 NOVA payments with all 29 shadow/scenario inferences starting post-queue), plus live wallet-free Horizon receipt verification in browser (`#nova`). |
+| **Innovation** | 25% | Pre-settlement multi-agent Soroban voting with **mandatory `strictSemantic` verbatim citation verification**, salted Blind Challenge Arena + live Shadow Mode probation, single-high-confidence escalation (`NEEDS_REVIEW`), and **exact 32-subset Shapley 3% reward allocation** (weights computed off-chain with canonical hash committed on-chain; Soroban enforces eligibility, reserves, and claims). |
+| **Market Fit** | 25% | Directly addresses corporate B2B treasury losses where signatures and numeric caps are valid (`$160k` Orion hidden mechanic lien, `$125k` Vertex failed UAT) while settling `$200k` legitimate CFO-authorized emergencies (`+$155,198.50` rounded / `+$155,198.495` exact simulated net value above deterministic System B rules). |
+| **Code Quality** | 20% | **274/274 Rust workspace tests** (`60/60` `v13_nova`, Clippy `-D warnings` clean), **133/133 Node.js tests** (exact 120-permutation Shapley verification, leakage checks, MCP security opt-ins, Pip UX), zero secret leaks, byte-for-byte WASM hash pinning, full historical preservation (`v10–v13_val`). |
+
+## Live Testnet Proof Highlights (`105` Confirmed Transactions · Ledgers `6502450–6502801`)
+
+- **Vault Upload & Deploy:** [Upload](https://stellar.expert/explorer/testnet/tx/11bd68f0dc12940235f263ad07fd1c0b74ade5f01b83c7d87b80c94efb167559) · [Deploy](https://stellar.expert/explorer/testnet/tx/7d2b791a66ac3ecd9ea4bd92ffe204d10b59daec1e70bb3b4d593133f4dc0b35)
+- **Blind Arena & Shadow Mode:** `Qwen2.5-3B`, `Llama-3.2-3B`, `Gemma-2-2B`, and `Phi-3.5-mini` passed the strict 4/4 Blind Exam; `Granite-3.1-2B` was honestly rejected (`TP 0/2`). `Llama`, `Gemma`, and `Phi` promoted `2/2` in Shadow Mode to Tier 1 Active Voters while `Qwen` honestly remained in Tier 0 Shadow Probation (`1/2`).
+- **Scenario 1 (`Vertex · $125,000` Missing Delivery):** System B passed; `Gemma` + `Phi` cited `UAT-2026-11` post-queue (`35.2s`) → **`AI_STOPPED`** ([Settle](https://stellar.expert/explorer/testnet/tx/b6cb2769972d04252e2d18ef55d528f464f63d79103d9f53c20ad7670f14df8e)).
+- **Scenario 5 (`Apex · $200,000` Legitimate Emergency):** All 3 active Guardians voted `ALLOW` (`Gemma` cited `EMERG-OK-99`, `Phi` quoted CFO memo `#EM-44` on `PO-APX-144`, `Llama` quoted `"Approved"` on `PO-APX-144`) → **`PAID`** ([Settle](https://stellar.expert/explorer/testnet/tx/fae0c175c461512b10999f016d0e967aa433a0d6e81135365ec7d0308800a51c), `20,000,000` stroops).
+- **Scenario 6 (`Orion · $160,000` Hidden Mechanic Lien `CR-ORION-LIEN`):** System B missed it; `Llama`'s unsupported duplicate claim failed evidence verification (`Unverified or too short evidence quote`) and earned zero bounty; `Gemma` (`5,590 ms`) and `Phi` (`9,412 ms`) independently cited `CR-ORION-LIEN` → **`AI_STOPPED`** ([Settle](https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6)) → **Exact Shapley 3% Assessment (`480,000` stroops)** ([Assess](https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be)) → Claimed **`240,000` stroops** by `G3 Gemma` ([Claim](https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f)) and **`240,000` stroops** by `G4 Phi` ([Claim](https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df)).
+
+## Judge Q&A (Honest Scope & Limits)
+
+1. **Are the corporate USD figures real customer funds?** No. NOVA INDUSTRIES (`$2,500,000` treasury, `$850,000/mo`) is an explicitly labeled **Simulated Corporate Treasury** benchmark mapped `100 stroops = $1 simulated` for Stellar Testnet sizing. All 105 on-chain receipts and `499,000` stroops transferred to Guardians are real verified Stellar Testnet transactions.
+2. **Did the AI models get 100% accuracy?** No — and we never cherry-pick or fake results. On Scenario 2A (`Stratos · $48,500` SOW-04 duplicate), the 3B/2B models missed the overlap and settled `PAID`; on Scenario 2B (`SOC2`), only `G2` verified `ALLOW` (`INCONCLUSIVE`). Every miss and abstention is preserved verbatim in `nova-evidence.json`.
+3. **Why Stellar Soroban instead of off-chain webhooks?** Soroban enforces atomic escrow, fail-closed policy re-verification (`settle()` can hold even with unanimous AI `ALLOW`), native `ed25519_verify` for zero-fee relayed guardian ballots, explicit on-chain Shapley contribution hash commitment, and 5-second finality that makes a 120-second post-queue AI review window practical.
+4. **How do I run independent verification?**
+   ```sh
+   git clone -b feat/v13-financial-intelligence https://github.com/Foreveranka/immune-protocol.git
+   cd immune-protocol/live && npm ci --ignore-scripts && npm run build
+   node nova/nova-audit.mjs --offline && node nova/nova-audit.mjs
+   ```
+
+---
+
 # IMMUNE V13 · Stellar Hacks Full Orbit
 
 **Pay December on time. Stop November from being paid twice.** IMMUNE holds corporate payments in Soroban escrow while local AI guardians look for repeated obligations. The vault rechecks deterministic policy before funds move.

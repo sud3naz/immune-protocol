@@ -2,7 +2,7 @@
 set -eu
 npm run build
 # V12 and V13 are served as native ESM. Check the modules without bundling the Stellar SDK.
-for module in desk guide v12 v13; do
+for module in desk guide v12 v13 nova; do
  node --check "site/$module.js"
 done
 for name in ten lab archive; do

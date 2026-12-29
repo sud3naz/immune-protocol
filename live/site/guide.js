@@ -66,6 +66,7 @@ const config = (vault, version = "V12") => JSON.stringify(
           IMMUNE_ALLOW_V11: "0",
           IMMUNE_ALLOW_V12: "0",
           IMMUNE_ALLOW_V13: "0",
+          IMMUNE_ALLOW_V13_NOVA: "0",
           ...(vault && { [`IMMUNE_${version}_VAULT`]: vault }),
         },
       },
@@ -190,6 +191,19 @@ const guides = {
       ${snippet(install)}`,
     ],
     [
+      "nova",
+      "Inspect the NOVA vault",
+      `
+      <p>After building the ${kit}, open a terminal in <code>immune-guardian</code>. The first command checks the archived receipts locally. The second starts a read-only MCP client and compares the recorded votes and reward claims with Stellar Testnet. Neither needs a wallet or a model.</p>
+      ${snippet("node nova/nova-audit.mjs --offline\nnode nova/inspect-mcp.mjs", "NOVA verification")}
+      <p>For a full comparison with live RPC data, run <code>node nova/nova-audit.mjs</code>. Testnet history can expire. The offline check only verifies the downloaded archive.</p>
+      <p>To explore individual orders in your own MCP client, copy the Testnet vault address from <a href="#nova">NOVA Industries</a>, replace the vault and file path below, then restart your client.</p>
+      ${snippet(config("YOUR_NOVA_VAULT_ADDRESS", "V13_NOVA"), "NOVA read-only configuration", "json")}
+      <p>Call <code>immune_v13nova_status</code> with <code>{}</code> to check the contract and policy. Use <code>immune_v13nova_order</code> with the numeric order ID, or <code>immune_v13nova_guardian</code> with a public account to inspect eligibility and reputation. Keep signing disabled for this walkthrough.</p>
+      <p>Try <code>immune_v13nova_order</code> with <code>{"id":8}</code> for scenario 6. Compare <code>reward_pool</code> and <code>paid</code> in Testnet stroops with the <a href="#records/nova-evidence.json">recorded claims</a>. The first two order IDs belong to shadow trials. Corporate dollar amounts are simulated.</p>
+      <p><code>immune_v13nova_verify_evidence</code> checks a model’s <code>rawOutput</code> against the supplied <code>context</code> locally. A rejected finding becomes an abstention.</p>`,
+    ],
+    [
       "guardian13",
       "Connect your AI to V13",
       `
@@ -290,6 +304,13 @@ const guides = {
 };
 
 const library = [
+  [
+    "NOVA Industries · Stellar Testnet",
+    [
+      ["nova-evidence.json", "NOVA payment evidence", "Scenario documents, guardian decisions, contribution weights and Stellar Testnet receipts.", "nova treasury shapley rewards claims"],
+      ["nova-archive.json", "NOVA transaction archive", "Encoded transaction envelopes, results and metadata for the offline audit.", "nova testnet xdr receipts archive"],
+    ],
+  ],
   [
     "V13 · Testnet and model benchmark",
     [
@@ -432,7 +453,7 @@ function records(root, selected) {
           `<section><h2>${group}</h2>${files
             .map(([file, title, description, keywords]) => {
               const open = file === selected;
-              const ids = group.startsWith("V") || ["history10.json", "plan10.json", "ten.json"].includes(file)
+              const ids = group.startsWith("V") || file.startsWith("nova-") || ["history10.json", "plan10.json", "ten.json"].includes(file)
                 ? ""
                 : "V10-001 V10-002 V10-003 invoice 01 invoice 02 invoice 03";
               rows.push({

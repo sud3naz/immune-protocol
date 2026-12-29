@@ -365,4 +365,6 @@ import { register13 } from "./thirteen.js";
 register13(m);
 import { register13Val } from "./thirteen-val.js";
 register13Val(m);
+import { register13Nova } from "./thirteen-nova.js";
+register13Nova(m);
 await m.connect(new StdioServerTransport());

@@ -156,8 +156,15 @@ test("V13Val allowlists all five specialties and scrubs secrets recursively", ()
   );
 });
 test("V13Val verifies both output orders, quoted text, and exact record IDs", () => {
-  for (const id of ["PAY-1", "ADV-1", "PO-1", "DEL-1", "TX-1", "STAT-1"]) {
-    const proposal = { ...output, cited_record_id: id };
+  for (const [id, finding] of [
+    ["PAY-1", "DUPLICATE"],
+    ["ADV-1", "ADVANCE"],
+    ["PO-1", "MISSING"],
+    ["DEL-1", "MISSING"],
+    ["TX-1", "BYPASS"],
+    ["STAT-1", "ANOMALY"],
+  ]) {
+    const proposal = { ...output, finding, cited_record_id: id };
     const result = verify(JSON.stringify(proposal));
     assert.equal(result.valid, true);
     assert.equal(result.decision, 1);
