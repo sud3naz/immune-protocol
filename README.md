@@ -1,19 +1,33 @@
 # IMMUNE · Payment review on Stellar
 
-**[Try the Testnet demo](https://immune-guardian-stellar-v4.vercel.app/#nova) · [Submission guide](SUBMISSION.md) · [90-second vault film](https://immune-guardian-stellar-v4.vercel.app/demo.mp4) · [Guardian Kit](https://immune-guardian-stellar-v4.vercel.app/guardian-kit.zip) · [MIT](LICENSE)**
+**[Try the Testnet demo](https://immune-full-orbit.vercel.app/#nova) · [Submission guide](SUBMISSION.md) · [90-second vault film](https://immune-full-orbit.vercel.app/demo.mp4) · [Guardian Kit](https://immune-full-orbit.vercel.app/guardian-kit.zip) · [MIT](LICENSE)**
 
-A supplier sends two invoices for the same amount. Cloud operations have already been paid. A SOC 2 audit is still under review. The second request has no purchase order number. How much can the reviewer reconcile against the correct order?
+An accounts payable team receives two invoices from one supplier for the same amount. Cloud operations have already been paid. A SOC 2 audit is still under review. The second request has no purchase order number. How much can the reviewer reconcile against the correct order?
 
 IMMUNE separates the work into two steps. Three local models suggest a purchase order from the service description. Given an exact reference, the app skips inference. A read-only Soroban contract reads the selected order from the NOVA vault and computes the remaining balance and any excess in integer stroops. A suggestion alone cannot establish a duplicate or authorize a transfer.
 
+## How to run
+
+**[Launch the interactive demo](https://immune-full-orbit.vercel.app/#nova)** or use Python 3 from the repository root. The site is prebuilt. No environment variables, wallet, API key, model files or package installation are needed for the browser demo.
+
+```sh
+git clone https://github.com/sud3naz/immune-protocol.git
+cd immune-protocol
+python3 -m http.server 8080 --bind 127.0.0.1 --directory live/site
+```
+
+Open [http://127.0.0.1:8080/#nova](http://127.0.0.1:8080/#nova). The balance check requires access to Stellar Testnet RPC. If it is unavailable, the app requests review. Archived cases and the offline audit below remain available.
+
 ## Try it in one minute
 
-Open **[Has this work already been paid for?](https://immune-guardian-stellar-v4.vercel.app/#nova)** and click **Check on Testnet**. No wallet or API key is required.
+Open **[Has this work already been paid for?](https://immune-full-orbit.vercel.app/#nova)** and click **Check on Testnet**. No wallet or API key is required.
 
 | Invoice description or reference | Requested stroops | Expected result |
 |---|---:|---|
 | Default example, “Routine database and compute fleet care…” | 4,850,000 | The panel suggests order 3. Already paid, zero remaining, 4,850,000 excess. |
-| Select `PO-STR-890` and enter `4850001` | 4,850,001 | Exact lookup of order 4. One stroop over the ceiling. The order remains under review. |
+| **One stroop over** selects `PO-STR-890` | 4,850,001 | Exact lookup of order 4. One stroop over the ceiling. The order remains under review. |
+
+Select **Unrelated purchase** to try a laptop invoice. Neither service applies. The app requests review without querying a balance. You can edit the requested amount and rerun any matched case.
 
 The hosted page replays recorded model responses. Each click with a selected order runs a **live, read-only Stellar Testnet simulation** and displays the ledger. Clicks do not create transactions. [Run fresh inference locally](reconcile/README.md) with your own synthetic description and the three model files.
 
@@ -31,11 +45,10 @@ The hosted page replays recorded model responses. Each click with a selected ord
 
 ## Verify from a clean checkout
 
-Use Node.js 24+ and npm. The following checks need no signing keys or model weights.
+Start in the cloned repository root with Node.js 24+ and npm. The following checks need no signing keys or model weights.
 
 ```sh
-git clone https://github.com/Foreveranka/immune-protocol.git
-cd immune-protocol/live
+cd live
 npm ci --ignore-scripts
 npm run build
 npm test
@@ -51,7 +64,11 @@ node nova/audit-reconcile.mjs
 node nova/nova-audit.mjs
 ```
 
-To test the contracts with stable Rust and Cargo, run `cargo test --locked --workspace` from the repository root. To serve the bundled site locally, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory live/site` from the root and open [NOVA](http://127.0.0.1:8080/#nova).
+To test the contracts with stable Rust and Cargo, run `cargo test --locked --workspace` from the repository root.
+
+## Why Stellar
+
+The NOVA vault checks signed guardian votes and payment policy before releasing escrow. The Reconcile contract reads the same vault directly. A reviewer can compare a proposed invoice against settlement state without handing a model a signing key. The [review guide](docs/HACKATHON.md) maps each claim to code and evidence.
 
 ## Evidence and limits
 
@@ -97,6 +114,6 @@ G5's score is the contract's binary STOP score. Its fourth response was invalid 
 
 ## Earlier work and license
 
-[Earlier experiments and reproduction notes](https://github.com/Foreveranka/immune-protocol/blob/7b03498422caa527dc564bfb66e8238c7282e7f8/README.md#archived-experiments) · [Prior submission drafts](https://github.com/Foreveranka/immune-protocol/blob/7b03498422caa527dc564bfb66e8238c7282e7f8/SUBMISSION.md) · [Historical handoff](HANDOFF.md)
+[Earlier experiments and reproduction notes](https://github.com/sud3naz/immune-protocol/blob/7b03498422caa527dc564bfb66e8238c7282e7f8/README.md#archived-experiments) · [Prior submission drafts](https://github.com/sud3naz/immune-protocol/blob/7b03498422caa527dc564bfb66e8238c7282e7f8/SUBMISSION.md) · [Historical handoff](HANDOFF.md)
 
 Original IMMUNE software and accompanying documentation are available under the [MIT License](LICENSE). Third-party assets and dependencies retain their respective licenses, including [Geist](live/site/geist-license.txt) and [Three.js](live/site/three-license.txt). Model weights are obtained separately under their own terms.

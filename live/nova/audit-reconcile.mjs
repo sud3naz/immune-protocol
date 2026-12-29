@@ -4,7 +4,7 @@ import { lookup, evidence } from "./reconcile-chain.mjs";
 import { score } from "./match-run.mjs";
 import { catalog } from "./match.mjs";
 import { compare } from "../site/match-compare.js";
-import { server } from "../dist/core.js";
+import { server, preflightRead } from "../dist/core.js";
 import { clean13, testnet13 } from "../dist/thirteen.js";
 import {
   Networks,
@@ -29,7 +29,7 @@ console.table({ ...results[1].scores, tfidf: lexical.scores });
 await testnet13();
 assert.deepEqual(cfg.evidence, evidence);
 for (const item of cfg.txs) {
-  const tx = await server.getTransaction(item.hash);
+  const tx = await preflightRead(() => server.getTransaction(item.hash));
   assert.equal(tx.status, "SUCCESS");
   const outer = TransactionBuilder.fromXDR(
     tx.envelopeXdr.toXdr("base64"),

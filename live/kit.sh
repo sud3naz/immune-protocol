@@ -30,6 +30,7 @@ if evidence.is_file() and json.loads(evidence.read_text()).get('complete') is Tr
 from io import BytesIO
 output=BytesIO()
 with ZipFile(output,'w',ZIP_DEFLATED) as kit:
+ kit.write('../LICENSE','immune-guardian/LICENSE')
  for name in ('immune_reconcile.wasm', 'immune_v13_val.wasm', 'immune_v13_nova.wasm'):
   kit.write('../'+name,'immune-guardian/'+name)
  if Path('../V13.md').is_file():

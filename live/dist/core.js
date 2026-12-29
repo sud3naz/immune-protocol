@@ -17,7 +17,7 @@ export function raw(account, contract, method, ...args) {
         .setTimeout(120)
         .build();
 }
-// Only calls issued by read() use this queue. Never replay signed writes.
+// Read-only RPC queries and simulations only. Never replay signed writes.
 const pendingReads = [];
 let availableReads = 4;
 export async function preflightRead(load) {
@@ -31,9 +31,13 @@ export async function preflightRead(load) {
         }
         catch (err) {
             const e = err;
-            if (attempt >= 3 ||
-                (e?.code !== -32004 &&
-                    ![429, 502, 503, 504].includes(e?.response?.status ?? 0)))
+            // The SDK calls hasOwnProperty on a missing response body before decoding JSON-RPC.
+            const emptyRpcBody = err instanceof TypeError &&
+                err.message === "Cannot convert undefined or null to object" &&
+                /rpc[/\\]jsonrpc\.js/.test(err.stack ?? "");
+            const interrupted = ["ECONNABORTED", "ETIMEDOUT", "ECONNRESET"].includes(String(e?.code));
+            const busy = e?.code === -32004 || [429, 502, 503, 504].includes(e?.response?.status ?? 0);
+            if (attempt >= 3 || !(emptyRpcBody || interrupted || busy))
                 throw err;
         }
         finally {

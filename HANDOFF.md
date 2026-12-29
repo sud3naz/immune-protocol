@@ -151,14 +151,14 @@ Depo kökünden başla. Önce [V11 kılavuzunu](V11.md), [kasa sözleşmesini](v
 
 | Kaynak | Konum ve doğrulanan durum |
 |---|---|
-| GitHub | [Foreveranka/immune-protocol](https://github.com/Foreveranka/immune-protocol) · özel depo · varsayılan dal `main` |
-| V11 öncesi taban | [1ba7e65](https://github.com/Foreveranka/immune-protocol/commit/1ba7e65a46d6715b05cd2fd8b2ad318212630a16) · V10 |
-| Vercel | [Ana site](https://immune-guardian-stellar-v4.vercel.app/) · [Fatura tekrarı](https://immune-guardian-stellar-v4.vercel.app/#demo/2) · [Simülatör](https://immune-guardian-stellar-v4.vercel.app/#lab) · [MCP rehberi](https://immune-guardian-stellar-v4.vercel.app/#mcp) |
-| V11 | [Katılım rehberi](https://immune-guardian-stellar-v4.vercel.app/#mcp/guardian11) · [Guardian Kit](https://immune-guardian-stellar-v4.vercel.app/guardian-kit.zip) · [Testnet manifesti](live/site/eleven.json) |
+| GitHub | [sud3naz/immune-protocol](https://github.com/sud3naz/immune-protocol) · varsayılan dal `main` |
+| V11 öncesi taban | [1ba7e65](https://github.com/sud3naz/immune-protocol/commit/1ba7e65a46d6715b05cd2fd8b2ad318212630a16) · V10 |
+| Vercel | [Ana site](https://immune-full-orbit.vercel.app/) · [Fatura tekrarı](https://immune-full-orbit.vercel.app/#demo/2) · [Simülatör](https://immune-full-orbit.vercel.app/#lab) · [MCP rehberi](https://immune-full-orbit.vercel.app/#mcp) |
+| V11 | [Katılım rehberi](https://immune-full-orbit.vercel.app/#mcp/guardian11) · [Guardian Kit](https://immune-full-orbit.vercel.app/guardian-kit.zip) · [Testnet manifesti](live/site/eleven.json) |
 | Kit içeriği | `live/site/guardian-kit.zip` · `0.11.0` · MCP, istemci, derlenmiş program, WASM, örnekler, işlem arşivi ve V11 kılavuzu. |
-| Sunum | `SUBMISSION.md`, [site videosu](https://immune-guardian-stellar-v4.vercel.app/demo.mp4), [V10 denetim çıktısı](https://immune-guardian-stellar-v4.vercel.app/audit10.json) V10 bağlamındadır. Başvuru gönderildiğine dair burada kanıt bulunmuyor. |
+| Sunum | `SUBMISSION.md`, [site videosu](https://immune-full-orbit.vercel.app/demo.mp4), [V10 denetim çıktısı](https://immune-full-orbit.vercel.app/audit10.json) V10 bağlamındadır. Başvuru gönderildiğine dair burada kanıt bulunmuyor. |
 
-V11 kaynak kodu ve doğrulama kayıtları bu depoda. `git clone https://github.com/Foreveranka/immune-protocol.git` ile erişim yetkisi olan bir hesap üzerinden klonla. Ayrı bir yama gerekmez. Vercel projesi `immune-guardian-stellar-v4` için yalnızca `live/site/` dizinini yayımla.
+V11 kaynak kodu ve doğrulama kayıtları bu depoda. `git clone https://github.com/sud3naz/immune-protocol.git` ile klonla. Ayrı bir yama gerekmez. Vercel projesi `immune-full-orbit` için yalnızca `live/site/` dizinini yayımla.
 
 Bağımlılıklar, özel anahtarlar, model ağırlıkları, oturum bilgileri ve film stüdyosu depo dışında tutulur. Site videosu `live/site/demo.mp4` içinde.
 

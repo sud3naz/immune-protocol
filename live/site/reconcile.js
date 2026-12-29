@@ -65,6 +65,11 @@ export async function attachReconciliation(root) {
     <div class="nv-row"><strong class="nv-kicker">Stratos · Same vendor, same amount</strong><small>Testnet · Read only</small></div>
     <h2>Has this work already been paid for?</h2>
     <p>Two orders for 4,850,000 stroops each. Three models look up the service. Soroban reads the order and calculates the balance.</p>
+    <div class="rc-examples" role="group" aria-label="Example invoices">
+      <button type="button" data-preset="paid">Already paid</button>
+      <button type="button" data-preset="over">One stroop over</button>
+      <button type="button" data-preset="unknown">Unrelated purchase</button>
+    </div>
     <div class="rc-grid">
       <div><label>Invoice description<select data-pick>
       <optgroup label="Reference available · skip inference"><option value="3">PO-STR-884 · Cloud operations</option><option value="4">PO-STR-890 · SOC2 audit</option></optgroup>
@@ -86,7 +91,7 @@ export async function attachReconciliation(root) {
     <p>20 development examples</p>${table(dev)}
     <p>Synthetic labels for two purchase orders. Each model sees both option orders. A stable two-model majority suggests a record. A short or mixed description can force review. The keyword list and these checks were tuned on the development set. TF-IDF uses character trigrams with a similarity threshold selected on development data. A wrong suggestion and a missed match have different costs. Results measure retrieval accuracy only.</p>
     <p>${txLink(cfg.txs[1].hash, "Contract deployment")} · ${txLink(cfg.txs[2].hash, "Check #3")} · ${txLink(cfg.txs[3].hash, "Check #4")} · <a href="./reconcile-models-validation.json">Validation data ↗</a></p>
-    <small>Custom text runs locally with the three GGUF files. From live/ run node nova/serve-match.mjs and open http://127.0.0.1:7497/#nova.</small>
+    <small>For custom text, follow the <a href="https://github.com/sud3naz/immune-protocol/tree/main/reconcile" target="_blank" rel="noopener">local model setup guide ↗</a>.</small>
     </details>`;
   let revision = 0;
   const pick = $("[data-pick]"),
@@ -104,15 +109,25 @@ export async function attachReconciliation(root) {
       <strong>Suggested record · ${order(result.suggestion)}</strong>`
       : "";
   }
+  const presets = {
+    paid: ["row" + (dev.rows.length + 3), "4850000"],
+    over: ["4", "4850001"],
+    unknown: ["row" + (dev.rows.length + 2), "4850000"],
+  };
+  const examples = root.querySelectorAll("[data-preset]");
   function reset() {
     revision++;
     const key = pick.value;
+    for (const example of examples) {
+      const [option, wanted] = presets[example.dataset.preset];
+      example.setAttribute("aria-pressed", String(key === option && amount.value === wanted));
+    }
     custom.hidden = key !== "custom";
     const row = key.startsWith("row") ? rows[Number(key.slice(3))] : null;
     const record = catalog.find((r) => String(r.id) === key);
     text.textContent = row?.text ?? record?.po ?? "";
     src.textContent = row
-      ? "Recorded model outputs · expected " + order(row.expected)
+      ? "Recorded model outputs · reference label: " + order(row.expected)
       : record
         ? "Exact PO lookup · AI skipped"
         : "Local inference · enter a synthetic service description";
@@ -121,7 +136,9 @@ export async function attachReconciliation(root) {
       lexical.predictions[Number(key.slice(3)) - dev.rows.length],
     );
     button.disabled = false;
-    output.textContent = "Ready to read the vault.";
+    output.textContent = row && !match(row.text, row.pairs).suggestion
+      ? "No match. Check why this request needs review."
+      : "Select Check on Testnet to read the current balance.";
   }
   async function check() {
     const at = ++revision;
@@ -175,6 +192,7 @@ export async function attachReconciliation(root) {
       output.innerHTML = `<h3>${verdict}</h3><small>${esc(item.ctx.po.id)} · ${esc(item.ctx.service)}</small>
         <p>${fmt(r.ceiling)} − ${fmt(r.paid)} = <b>${fmt(r.remaining)}</b> remaining</p>
         <p>Excess · ${fmt(r.excess)} ${BigInt(r.excess) === 1n ? "stroop" : "stroops"}</p>
+        ${r.review ? "<small>Review still required. The order is unresolved.</small>" : ""}
         <small>Live Testnet ledger ${fmt(r.ledger)} · ${txLink(item.tx, "Order #" + candidate)}</small>`;
     } catch {
       if (at === revision)
@@ -193,6 +211,12 @@ export async function attachReconciliation(root) {
       custom.focus();
     };
   button.onclick = check;
-  pick.value = "row23";
+  for (const example of examples) {
+    example.onclick = () => {
+      [pick.value, amount.value] = presets[example.dataset.preset];
+      reset();
+    };
+  }
+  [pick.value, amount.value] = presets.paid;
   reset();
 }

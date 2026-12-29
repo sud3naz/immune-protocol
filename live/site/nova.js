@@ -314,8 +314,13 @@ function summary([id, , amount, vendor, question], order) {
 
 function mount(root, initial, run) {
   root.innerHTML = `<div class="nv-row"><span class="nv-kicker">NOVA INDUSTRIES · Treasury review</span>
-      <button data-jump>Archived decisions ↓</button></div>
+      <div class="nv-resources">
+        <a href="https://github.com/sud3naz/immune-protocol" target="_blank" rel="noopener">Source ↗</a>
+        <a href="demo.mp4" target="_blank" rel="noopener">Vault film · 90s ↗</a>
+      </div></div>
     <h1>Every signature is valid. Every limit is respected. <span>Should this payment really happen?</span></h1>
+    <div class="nv-row"><small>Model votes are recorded. Balance checks read Stellar Testnet live.</small>
+      <button data-jump>Archived decisions ↓</button></div>
     <section data-reconcile>Loading payment checks…</section>
     ${trust(run)}
     <div class="nv-row"><h2>Choose a payment</h2><small>7 scenarios · Simulated USD</small></div>

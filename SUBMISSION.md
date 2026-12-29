@@ -1,6 +1,10 @@
 # IMMUNE | Stellar Hacks: Full Orbit
 
-[Live demo](https://immune-guardian-stellar-v4.vercel.app/#nova) · [Source on main](https://github.com/Foreveranka/immune-protocol) · [90-second NOVA vault film](https://immune-guardian-stellar-v4.vercel.app/demo.mp4) · [MIT License](LICENSE)
+[Live demo](https://immune-full-orbit.vercel.app/#nova) · [Source on main](https://github.com/sud3naz/immune-protocol) · [90-second NOVA vault film](https://immune-full-orbit.vercel.app/demo.mp4) · [MIT License](LICENSE)
+
+## One line
+
+IMMUNE matches invoices to Stellar payment records and flags excess requests down to the last stroop.
 
 ## Short pitch
 
@@ -14,12 +18,17 @@ When a purchase order number is present, IMMUNE uses it directly. When it is mis
 
 The vault separately demonstrates escrow, signed guardian ballots, policy checks and reward claims. A relayer submits votes. The accounting authority evaluates incident evidence and submits contribution weights. Soroban enforces eligibility and payout limits. Reconcile has read-only access and cannot authorize a payment.
 
+## Who would use this?
+
+An accounts payable reviewer handling repeat suppliers can check a payment before releasing it. A description can help locate the relevant record, but a human still has to confirm the invoice belongs to it. The pilot covers two purchase orders from one simulated supplier. It does not integrate with a live company accounting system.
+
 ## Judge walkthrough
 
-1. Open [NOVA](https://immune-guardian-stellar-v4.vercel.app/#nova). Find **Has this work already been paid for?** Leave the default database maintenance example selected and press **Check on Testnet**.
+1. Open [NOVA](https://immune-full-orbit.vercel.app/#nova). Find **Has this work already been paid for?** Leave the default database maintenance example selected and press **Check on Testnet**.
 2. The recorded votes point to order 3. Inspect the live ledger and the [paid order](https://stellar.expert/explorer/testnet/tx/a1b0295da824cd0c39a62be8c8ba53871b233e1dd72a8e081cd0a8b9011abf73). Its remaining balance is zero, so the entire 4,850,000-stroop request is excess.
-3. Choose **PO-STR-890**, enter **4850001** and run the check again. An exact reference skips AI. [Order 4](https://stellar.expert/explorer/testnet/tx/d0f0eee3447790b2750bc8d4558e2232ac03630679927fa60953b0051becbb37) is still under review. The excess is one stroop.
-4. Inspect the [original missed duplicate](https://stellar.expert/explorer/testnet/tx/52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725) and the [Orion hold](https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6). The [3% assessment](https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be) allocated 480,000 Testnet stroops. [Gemma](https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f) and [Phi](https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df) each claimed 240,000. The assessment used a simulated loss assumption. A temporary hold does not establish permanent savings.
+3. Click **One stroop over** to select **PO-STR-890** and enter **4850001** automatically. Press **Check on Testnet** again. An exact reference skips AI. [Order 4](https://stellar.expert/explorer/testnet/tx/d0f0eee3447790b2750bc8d4558e2232ac03630679927fa60953b0051becbb37) is still under review. The excess is one stroop.
+4. Try **Unrelated purchase** and press **Check on Testnet**. A laptop invoice goes to review without selecting either order.
+5. Inspect the [original missed duplicate](https://stellar.expert/explorer/testnet/tx/52bb60dfa01c6db26a166993f41995919b710afaa038544b9fb60074aa665725) and the [Orion hold](https://stellar.expert/explorer/testnet/tx/4f1a5bcf05594a4eef4310debd12988b0ac3c95810dffe13804b74c17ec3b6f6). The [3% assessment](https://stellar.expert/explorer/testnet/tx/6c0b17b6d79057973e4a83b692e596affee9677e74eef98714d68210a51ca5be) allocated 480,000 Testnet stroops. [Gemma](https://stellar.expert/explorer/testnet/tx/c3a8ab09852ed1a66a7b53d3477150ac22d2e4428297676bf3ee218a4277c43f) and [Phi](https://stellar.expert/explorer/testnet/tx/72aeafe87e947323f7d4ed963e24504f2ffe094bc87fe86c17bd61892440f1df) each claimed 240,000. The assessment used a simulated loss assumption. A temporary hold does not establish permanent savings.
 
 ## Stellar Testnet deployments
 
@@ -28,6 +37,6 @@ The vault separately demonstrates escrow, signed guardian ballots, policy checks
 
 ## Reproduction and scope
 
-[Build, test and audit from main](README.md#verify-from-a-clean-checkout) · [Run fresh inference and compare baselines](reconcile/README.md) · [Guardian Kit](https://immune-guardian-stellar-v4.vercel.app/guardian-kit.zip)
+[Build, test and audit from main](README.md#verify-from-a-clean-checkout) · [Run fresh inference and compare baselines](reconcile/README.md) · [Guardian Kit](https://immune-full-orbit.vercel.app/guardian-kit.zip)
 
 The hosted demo replays recorded model votes and performs read-only Testnet simulations on demand. The film shows the original vault experiment. All five models ran under one operator. Four passed qualification and three advanced to active voting. Company records and dollar amounts are synthetic. The 20-example validation set produced 10 correct panel matches and zero wrong suggestions, with five missed matches. These results do not establish production safety or customer savings.

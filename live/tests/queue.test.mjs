@@ -33,3 +33,23 @@ test("Saturated preflight retries a read, preserving permanent errors and a four
   );
   assert.equal(peak, 4);
 });
+
+test("read timeouts and empty SDK responses retry, unrelated TypeErrors propagate", async () => {
+  const empty = new TypeError("Cannot convert undefined or null to object");
+  empty.stack += "\n    at postObject (file:///sdk/rpc/jsonrpc.js:12:7)";
+  for (const error of [Object.assign(new Error("timeout"), { code: "ECONNABORTED" }), empty]) {
+    let calls = 0;
+    const value = await preflightRead(async () => {
+      if (++calls === 1) throw error;
+      return 42;
+    });
+    assert.equal(value, 42);
+    assert.equal(calls, 2);
+  }
+  let calls = 0;
+  await assert.rejects(preflightRead(async () => {
+    calls++;
+    throw new TypeError(empty.message);
+  }), TypeError);
+  assert.equal(calls, 1);
+});

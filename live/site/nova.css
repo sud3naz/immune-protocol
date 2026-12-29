@@ -266,3 +266,16 @@
 [data-reconcile] th:first-child {width:30%}
 [data-reconcile] td,[data-reconcile] th {border-bottom:var(--nv-rule);padding:8px 3px}
 @media(max-width:760px){.rc-grid {grid-template-columns:minmax(0,1fr)}[data-reconcile] table {font-size:12px}}
+
+.rc-examples { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; }
+.rc-examples button {
+  background:none; border:0; border-bottom:2px solid var(--line);
+  padding:4px 0; color:var(--muted); font:500 15px Geist, sans-serif;
+}
+.rc-examples button:is(:hover,[aria-pressed="true"]) {
+  color:var(--orange); border-bottom-color:currentColor;
+}
+.rc-grid [data-text] { margin:14px 0 6px; }
+.rc-check [data-output] small { margin-top:8px; }
+.nv-resources { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; font-size:14px; }
+.nv-resources a { text-decoration:underline; text-underline-offset:4px; }

@@ -1,14 +1,20 @@
 # IMMUNE Guardian Kit · NOVA on Stellar Testnet
 
-[Open the seven payment cases](https://immune-guardian-stellar-v4.vercel.app/#nova) or verify the run locally. Use Node.js 24+ from the extracted `immune-guardian` folder (or `live` in the source tree). No wallet, model weights or signer required.
+[Open the seven payment cases](https://immune-full-orbit.vercel.app/#nova) or verify the run locally. Use Node.js 24+ from the extracted `immune-guardian` folder (or `live` in the source tree). No wallet, model weights or signer required.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 node nova/nova-audit.mjs --offline
+node nova/match-run.mjs --audit validation
 node nova/inspect-mcp.mjs
+node nova/audit-reconcile.mjs
 node nova/nova-audit.mjs
 ```
+
+[Full source and browser demo setup](https://github.com/sud3naz/immune-protocol#how-to-run) · [Reconcile test and model instructions](https://github.com/sud3naz/immune-protocol/tree/main/reconcile)
+
+The matching audit replays 20 synthetic validation cases. The Reconcile audit checks four Testnet transactions and reads two vault orders.
 
 1. The offline audit checks 105 archived receipts, signatures, decision records, balances and contribution calculations against the bundled files. It works offline after installation.
 2. The MCP inspector launches the actual stdio server in read-only mode and uses seven tools to check the exam, credentials, orders, ballots and evidence. Order 8 is Orion. Verify two 240,000-stroop claims against a 480,000-stroop Testnet bounty.

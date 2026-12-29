@@ -6,7 +6,7 @@ import {
   Operation,
   nativeToScVal as v,
 } from "@stellar/stellar-sdk";
-import { addr, read } from "../dist/core.js";
+import { addr, read, preflightRead } from "../dist/core.js";
 import {
   testnet13,
   submit13,
@@ -60,9 +60,9 @@ export function bin() {
 }
 async function pin(cfg) {
   await testnet13();
-  await pinnedCode(nova, WASM13_NOVA_SHA256);
+  await preflightRead(() => pinnedCode(nova, WASM13_NOVA_SHA256));
   assert.equal(cfg.wasm, createHash("sha256").update(bin()).digest("hex"));
-  await pinnedCode(cfg.contract, cfg.wasm);
+  await preflightRead(() => pinnedCode(cfg.contract, cfg.wasm));
 }
 export async function lookup(id, amount) {
   const cfg = JSON.parse(readFileSync(file("reconcile-chain.json")));
